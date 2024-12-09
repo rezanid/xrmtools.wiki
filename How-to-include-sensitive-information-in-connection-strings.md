@@ -12,7 +12,7 @@ Url=https://myenvironment.crm4.dynamics.com;clientid=12345-12345-12345;clientsec
 Each entry in Windows Credentials Manager can have a username and a password value. You can use the following syntax to use either of them.
 
 | Token | Description |
-| ___ | ___ |
+| ——- | ——- |
 | {cred:credential-entry-name:username} | Reads the username part of the credential from Windows Credential Manager. |
 | {cred:credential—entry-name:password} | Reads the password part of the credential from Windows Credential Manager. |
 
