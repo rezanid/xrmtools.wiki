@@ -16,4 +16,10 @@ Each entry in Windows Credentials Manager can have a username and a password val
 | {cred:credential-entry-name:username} | Reads the username part of the credential from Windows Credential Manager. |
 | {cred:credential—entry-name:password} | Reads the password part of the credential from Windows Credential Manager. |
 
-To add an entry to Windows Credential Manager, just search for “credential manager” from the start menu and in the Windows Credentials tab, add a new entry. Then provide a password and optionally a username. 
+To add an entry to Windows Credential Manager, just search for “credential manager” from the start menu and in the Windows Credentials tab, add a new entry. Then provide a password and optionally a username.
+
+Example:
+```
+Url=https://myenvironment.crm4.dynamics.com;clientid=12345-12345-12345;clientsecret={cred:Env1Secret:password}
+```
+The above example reads the password part of a credential called Env1Secret.
