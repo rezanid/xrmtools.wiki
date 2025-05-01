@@ -1,4 +1,3 @@
-# Secret Management for Connection Strings
 Connection Strings in Xrm Tools are stored without encryption. In typical scenarios this is not an issue. In fact you can even opt to store them in the project file and check-in to your source repository. This way other developers or your CI/CD pipeline can benefit from them. But, you might need to rely on client secrets in circumstances that Single-Sign-On is not an option. For those scenarios, Xrm Tools supports reading values from environment variables and Windows Credential Manager.
 
 ## Using Environment Variables
