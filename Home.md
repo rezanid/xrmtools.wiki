@@ -18,4 +18,4 @@ I suggest you first read the following two pages:
 
 ## Suggested Next Reading
 
-* [Initial Setup](initial-setup.md)
+* [Initial Setup](initial-setup)
