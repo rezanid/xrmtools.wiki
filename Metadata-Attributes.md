@@ -1,7 +1,3 @@
-# Metadata Attributes
-
-[[_TOC_]]
-
 ## Purpose
 
 Xrm Tools extension expects you to install [`XrmTools.Meta.Attributes`](https://www.nuget.org/packages/XrmTools.Meta.Attributes) NuGet package that contains some attributes that help you define your intentions. This package is a source only or developer package, so it doesn't add any assembly to your plugin. 
