@@ -2,7 +2,7 @@
 
 # Registering Plugins
 
-Developing a plugin doesn't end with writing code of course. Once your plugin is ready and it's passing all its unit tests you will need to register your plugin.With the attributes that you added to your plugin in [Write a Plugin](write-a-plugin.md) Xrm Tools can figure out what's needed and take care of the registration for you.
+Developing a plugin doesn't end with writing code of course. Once your plugin is ready and it's passing all its unit tests you will need to register your plugin.With the attributes that you added to your plugin in [Write a Plugin](write-a-plugin) Xrm Tools can figure out what's needed and take care of the registration for you.
 
 ## Registering a single plugin
 
