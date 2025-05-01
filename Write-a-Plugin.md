@@ -61,7 +61,7 @@ Writing a plugin with Xrm Tools is easiler and requires less work than the tradi
 
 You will get a similar experience when entering filtering attributes. Look how those names are colored differently so you can distinguish them easily.
 
-<img src="/Volumes/[C] Windows 11/Users/reza/source/repos/rezanid/xrmtools/.media/screenshots/plugin-intellisense-attributes.png" alt="Screenshot of Intellisense in Visual Studio for filtering attributes" width=600 />
+<img src=".media/screenshots/plugin-intellisense-attributes.png" alt="Screenshot of Intellisense in Visual Studio for filtering attributes" width=600 />
 
 7. At this point your plugin code should look like the following.
 
@@ -96,7 +96,7 @@ Once you add attributes to a plugin class, Xrm Tools knows more about your inten
 
 3. Right-click on your plugin file in the Solution Explorer and select "Set as plugin definition".
 
-   <img src="/Volumes/[C] Windows 11/Users/reza/source/repos/rezanid/xrmtools/.media/screenshots/plugin-setdefinition.png" alt="Screenshot of context menu in Visual Studio showing Set as definition... highlighted in the list." width=400 />
+   <img src=".media/screenshots/plugin-setdefinition.png" alt="Screenshot of context menu in Visual Studio showing Set as definition... highlighted in the list." width=400 />
 
 4. Now you just need to save your code. Just press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save the file that contains your plugin class.
 
