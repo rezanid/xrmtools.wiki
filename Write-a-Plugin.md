@@ -40,8 +40,8 @@ Writing a plugin with Xrm Tools is easiler and requires less work than the tradi
 > Noticed how the Intellisense helps you pick the right message or when you set the message, only the entities that support the message are displayed?
 
 <div style="overflow-x: auto; white-space: nowrap;">
-  <img src=".media/screenshots/plugin-intellisense-messages.png" alt="attribute auto-completion screenshot" style="display: inline-block; width: 500px; height: auto;" />
-  <img src=".media/screenshots/plugin-intellisense-entities.png" alt="attribute auto-completion screenshot" style="display: inline-block; width: 500px; height: auto;" />
+  <img src=".media/screenshots/plugin-intellisense-messages.png" alt="attribute auto-completion screenshot" style="display: inline-block; width: 400px; height: auto;" />
+  <img src=".media/screenshots/plugin-intellisense-entities.png" alt="attribute auto-completion screenshot" style="display: inline-block; width: 400px; height: auto;" />
 </div>
 
 
