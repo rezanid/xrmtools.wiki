@@ -1,5 +1,3 @@
-[[_TOC_]]
-
 ## Initial Setup
 
 Xrm Tools is very easy to setup. You will be able to install and set it up in about a minute.
