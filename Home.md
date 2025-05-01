@@ -6,8 +6,8 @@ The code that you write or generate using Xrm Tools is still standard C# code. I
 
 I suggest you first read the following two pages:
 
-* [Initial Setup](initial-setup.md)
-* [Write a Plugin](write-a-plugin.md)
+* [Initial Setup](initial-setup)
+* [Write a Plugin](write-a-plugin)
 
 ## FAQ
 
