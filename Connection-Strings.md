@@ -27,3 +27,5 @@ The following table, lists all the supported parameters you can use when buildin
 | Thumbprint | Same as the `ClientSecret` above it is used when using an application registration for authenticating to an environment, but instead of a client secret, you provide a client certificate. This is an easier and more secure way of authenticating in many companies and preferred over the client secret. This way your administrator can install the certificate in your machine and manage it for you and your just refer to it by its thumbprint. You can find this in your `certmgr.exe` or your administrator will provide it to you. |
 | Device | NOT Currently supported! When set to `True`, Xrm Toolbox will use [Device Flow](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-device-code) to authenticate. This is useful for special scenarios and does not provide the best user experience in Visual Studio. I recommend you use the `Integrated Security` instead.
 
+## Suggested Next Reading
+* [Secret Management for Connection Strings](Secret-Management-for-Connection-Strings)
