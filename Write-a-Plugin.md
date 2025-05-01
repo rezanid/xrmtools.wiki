@@ -1,4 +1,4 @@
-Before starting to write a plugin, make sure your have done the [Initial Setup](Initial-Setup.md); as a reminder: 
+Before starting to write a plugin, make sure your have done the [Initial Setup](Initial-Setup); as a reminder: 
 
 1. You need to set your current environment.
 2. There are two NuGet packages that you need in your project before writing a plugin.
