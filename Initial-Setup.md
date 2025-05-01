@@ -35,7 +35,7 @@ The following is a comparison of possible options for "Current environment kept 
    
    <img src="./.media/screenshots/contextmenu-project-setenvironment.png" alt="Screenshot of Project context menu showing Set environment... highlighted in it." width=450 />
 
-2. You also need to install "XrmTools.Meta.Attributes" NuGet package. This is a source-only (aka developer) package that adds a few attributes to do magical things. You can read more about them in [Metadata Attributes](metadata-attribtues.md).
+2. You also need to install "XrmTools.Meta.Attributes" NuGet package. This is a source-only (aka developer) package that adds a few attributes to do magical things. You can read more about them in [Metadata Attributes](metadata-attribtues).
 
 3. (Optional) I recommend that you also install the amazing [PolySharp](https://www.nuget.org/packages/PolySharp) NuGet package. The package enables you to use several syntactic sugar from the latest versions of C# language. Just because you are developing with the old .Net Framework doesn't mean you have to write C# 7.3!
 
@@ -59,6 +59,6 @@ The following is a comparison of possible options for "Current environment kept 
 
 ## Suggested Next Readings
 
-* [Write a Plugin](write-a-plugin.md)
-* [Write a Custom API](write-a-custom-api.md)
-* [Connection Strings](connection-strings.md)
+* [Write a Plugin](write-a-plugin)
+* [Write a Custom API](write-a-custom-api)
+* [Connection Strings](connection-strings)
