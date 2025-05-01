@@ -1,7 +1,3 @@
-[[_TOC_]]
-
-# Write a Plugin
-
 Before starting to write a plugin, make sure your have done the [Initial Setup](Initial-Setup.md); as a reminder: 
 
 1. You need to set your current environment.
