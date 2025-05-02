@@ -1,5 +1,3 @@
-# Welcome to the Xrm Tools Wiki
-
 Xrm Tools is a Visual Studio extension that simplifies plugin development for Microsoft Dataverse (Power Platform). It enhances developer productivity by offering:
 
 - Attribute-driven plugin registration
