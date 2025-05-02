@@ -1,5 +1,3 @@
-# Write a Custom API
-
 Writing a Custom API is just writing a plugin. Only this time you are writing a plugin that has `CustomApiAttribute` instead of `StepAttribute`s and `ImageAttribute`s. Make sure you have already read the [Write a Plugin](write-a-plugin) page. Let's start with an example. Just skim through  it and I will break it down later.
 
 ```csharp
