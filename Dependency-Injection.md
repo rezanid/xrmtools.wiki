@@ -1,5 +1,3 @@
-# Dependency Injection
-
 XrmTools VSIX offers a simple, fast, and reflection-free **dependency injection (DI)** system for Power Platform plugin development.
 It is powered by attributes and code generation — optimized for plugin performance and debugging.
 
