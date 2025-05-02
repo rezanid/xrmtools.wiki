@@ -1,50 +1,66 @@
-## Purpose
+Xrm Tools uses a set of custom attributes (provided by the **XrmTools.Meta.Attributes** NuGet package) to let you declare how your plugin should be registered in Dataverse. By adding these attributes to your classes (and sometimes nested classes), you describe the Plugin Registration settings *in code*. Xrm Tools reads these attributes to perform automated registration and to generate useful code (like strongly-typed entity images and targets).
 
-Xrm Tools extension expects you to install [`XrmTools.Meta.Attributes`](https://www.nuget.org/packages/XrmTools.Meta.Attributes) NuGet package that contains some attributes that help you define your intentions. This package is a source only or developer package, so it doesn't add any assembly to your plugin. 
+After installing the **XrmTools.Meta.Attributes** package, you’ll have access to these key attributes:
 
-Let's look at an example.
+* **[Plugin]** – Marks a class as a plugin. Every plugin class must have this. It indicates to Xrm Tools (and to you, the developer) that this class represents a plugin that will be registered. The `[Plugin]` attribute should be placed *above all other registration attributes* on the class. It can optionally include properties like `Description` or Name (if not provided, the plugin’s name defaults to the class name).
+
+* **[Step]** – Defines a plugin step (SdkMessageProcessingStep) for a plugin class. This attribute takes parameters such as the **message name** (e.g., “Create”, “Update”, “Delete”), the **primary entity logical name** it applies to, optional **filtering attributes**, the **stage** (PreValidation, PreOperation, PostOperation), and **execution mode** (Synchronous or Asynchronous). For example:
+
+  ```csharp
+  [Plugin]
+  [Step("Create", "contact", "firstname,lastname", Stages.PostOperation, ExecutionMode.Synchronous)]
+  public partial class ContactCreatePlugin : IPlugin { }
+  ```
+
+  In this example, we declare that `ContactCreatePlugin` should run on the **Create** message of the **contact** entity, and only when the attributes “firstname” or “lastname” are in the input (filtering attributes). The plugin will run in the PostOperation stage, synchronously. You can apply multiple `[Step]` attributes to the same class if the plugin needs to handle multiple messages or entities.
+
+* **[Image]** – Defines a step image (Pre or Post image) for the preceding `[Step]`. An image captures the state of the entity either before or after the operation and passes it to the plugin. The attribute parameters include the **image type** (PreImage or PostImage) and the list of attributes to include in the image. Example: `[Image(ImageTypes.PostImage, "firstname,lastname")]`. This would register a Post-Image on the step, including the First Name and Last Name in that image. Like Step, you can have multiple images (multiple [Image] attributes) after a Step if needed, though typically one Pre and/or one Post image is used.
+
+* **[CustomApi]** – Marks a class as a Custom API plugin. Custom APIs are a way to define new messages (operations) in Dataverse. You can read about [Writing-a-Custom-API](writing-a-custom-api), but in short: if your plugin is meant to register a new message, use `[CustomApi]` on the class (in addition to `[Plugin]`). The attribute parameters define the unique name, display name, binding type (Global, Entity, EntityCollection), etc., for the Custom API. A class with `[CustomApi]` typically will not have `[Step]` attributes, because it’s defining a custom operation rather than hooking into an existing one.
+
+* **[CustomApiRequest]** – Applied to a *nested class* inside a plugin class that has `[CustomApi]`. The nested class represents the request parameters for the Custom API. All public properties of this inner class become the input parameters of the Custom API (when you register it, Xrm Tools will create corresponding request parameter definitions in Dataverse). You can only have one class marked with `[CustomApiRequest]` inside a given plugin class. If a property of the request class is a nullable type (e.g. int?, string?), it will be treated as an **optional** parameter (not required when the API is called). Non-nullable (or marked required in C# 11) properties will be treated as required parameters.
+
+* **[CustomApiResponse]** – Similar to `CustomApiRequest`, but for defining output. Apply this to one nested class inside your plugin class to represent the response returned by your Custom API. Each public property on this class becomes an output property of the Custom API. You can only have one `[CustomApiResponse]` class per plugin class.
+
+Using these attributes makes the plugin’s purpose and requirements very clear in code. Consider a simple example of a plugin with these attributes:
 
 ```csharp
-[Plugin]
-[Step("Create", "contact", "firstname,lastname", Stages.PostOperation, ExecutionMode.Synchronous)]
-[Image(ImageTypes.PostImage, "firstname,lastname")]
-public partial class ContactCreatePlugin : IPlugin { }
+[Plugin]  
+[Step("Create", "contact", "firstname,lastname", Stages.PostOperation, ExecutionMode.Synchronous)]  
+[Image(ImageTypes.PostImage, "firstname,lastname")]  
+public partial class ContactCreatePlugin : IPlugin 
+{
+    public void Execute(IServiceProvider serviceProvider)
+    {
+        // ... plugin logic ...
+    }
+}
 ```
 
-The above code shows that you have a plugin, with a step that registers it on `Create` message of `contact` entity with filtering attributes `firstname` and `lastname`. The plugin will be triggered aftter the operation, synchronously. It's shorter when it's written C# and it's more clear, right? 😝
+This code succinctly indicates: *When a Contact is created, after the operation, run this plugin, and provide a Post-Image with first name and last name.* It’s much shorter and clearer than the equivalent XML or manual registration steps.
 
-With those attributes, Xrm Tools can understand your intention, so it can register your plugin with a single click or generate part of your plugins code. For example your plugin will get a `Target` property which is a `Contact` with two columns `FirstName` and `LastName` and a `PostImage` property that is a read-only `Contact`.
+Because Xrm Tools knows your intentions from these attributes, it can do two major things:
 
-## Registration Attributes
+1. **Automatic Registration** – You can deploy (register) the plugin with one click from Visual Studio (no need to manually configure steps in the Plugin Registration Tool). Xrm Tools reads the `[Plugin]`, `[Step]`, `[Image]`, etc., and registers exactly what you declared.
 
-Registration attributes guide Xrm Tools to know what is required for registering plugins and Custom APIs. They are also used for code generation.
+2. **Code Generation** – Xrm Tools can generate additional code to make writing the plugin easier. For example, in the above plugin, since you declared a target entity (contact with certain attributes) and a post-image, Xrm Tools will generate:
 
-- `PluginAttribute`: Identifies a class as a plugin. This attribute should be the first registration attribute on the class.
-- `StepAttribute`: Defines a registration step for the plugin. This attribute must always come after the `PluginAttribute` and can be used multiple times to register multiple steps for the same plugin.
-- `ImageAttribute`: Defines an image for a registration step. This attribute must come after the `StepAttribute` and can be used multiple times to register multiple images for the same step.
-- `CustomApiAttribute`: Identifies a class as a Custom API. When creating a Custom API, you need to decorate your class with both [CustomApi] and [Plugin] attributes.
-- `CustomApiRequestAttribute`: Indentifies a class, **inside the plugin calss** as custom API's request parameters. By applying this attribute to a class **inside the plugin class**, all properties of the class will become request parameters for your custom API. This attribute can only be applied to a single class within the plugin class.
+   - A `Target` property on your plugin class of type `Contact` (a strongly-typed entity class) that has at least the FirstName and LastName properties. This represents the target entity of the operation, so you don’t have to manually cast or retrieve it from context.
+   - A `PostImage` property on your plugin class, also of type `Contact`, with FirstName and LastName, marked as read-only (since images should not be modified).
 
-> [!NOTE]
+   These generated properties allow you to access the input and images in a type-safe way, e.g. `Target.FirstName` instead of dealing with `IPluginExecutionContext.InputParameters`.
+
+> [!Note]
 >
-> By adding null annotation to a property in the request class, you can make that property an optional request parameter. For example the following request class defines two request parameters that are both optional.
->
-> ```csharp
-> //...
-> [CustomApiRequest]
-> public class Request
-> {
->   int? Age
->   string? Name
-> }
-> //...
-> ```
+> If you mark a property in a CustomApi *request* class as nullable (int?, string?, etc.), Xrm Tools interprets that as an optional parameter in the registration. This means callers of the Custom API don’t need to supply it. Non-nullable (or marked required) properties will be required parameters.
 
-* `CustomApiResponseAttribute`: Indentifies a class, **inside the plugin calss** as Custom API's response properties. By applying this attribute to a class **inside the plugin class**, all properties of the class will become response properties for your custom API. This attribute can only be applied to a single class within the plugin class.
+In summary, the metadata attributes let you define *what your plugin does and needs* in a declarative way. Xrm Tools uses this information to streamline both the registration process and your coding experience.
 
-Let's look at some examples:
 
-### Example 1: Plugin Registration
+
+## More Examples
+
+### Example 1: Simple Plugin
 ```csharp
 using Microsoft.Xrm.Sdk;
 using System;
@@ -69,7 +85,7 @@ public partial class ContactCreatePlugin : IPlugin
 }
 ```
 
-### Example 2: Plugin Registration with a PluginBase class
+### Example 2: Plugin with a base class
 ```csharp
 using Microsoft.Xrm.Sdk;
 using Microsoft.Xrm.Sdk.Extensions;
@@ -108,7 +124,7 @@ public partial class AccountCreatePlugin : PluginBase, IPlugin
 }
 ```
 
-### Example 3: Custom API Registration
+### Example 3: Custom API
 ```csharp
 using Microsoft.Xrm.Sdk;
 using System;
@@ -169,88 +185,3 @@ public partial class MyCustomApiPlugin : IPlugin
     }
 }
 ```
-
-## Dependency Injection Attributes
-
-Dependency injection attributes define what are the dependencies of your plugins so that Xrm Tools can generate dependency injection code at development time.
-
-- `DependencyAttribute`: Indicates that a property in your plugin or its dependencies is a dependency that requires its value to be injected.
-- `DependencyConstructor`: Indicates that a constructor of a dependency class needs its parameters to be passed by dependency injection. If a class has multiple constructor, the one that is marked with this attribute will be used by dependency injection to create a new instance of the class.
-- `DependencyProviderAttribute`: Indicates that a property in your plugin class or its base class can be used as value of a dependency.
-
-Let's look at some examples.
-
-### Example 1 - Dependency Injection
-
-In the following example there are three depdencies `LocalTracingService`, `ContractBuilder` and `RandomIdGenerator` that are built by the developer.
-
-* `LocalTracingService` depends only on IServiceProvider in its constructor. The value of IServiceProvider is sent to dependency injection when calling `InjectDependencies`.
-* `RandomIdGenerator` has no dependency - not even IServiceProvider.
-* `ContactBuilder` has two dependencies in its constructor and one as a property.
-
-```csharp
-public interface ILocalTracingService { /* code has been removed for brevity */ }
-
-public class LocalTracingService : ILocalTracingService 
-{
-  /* code has been removed for brevity */ 
-
-  public LocalTracingService(IServiceProvider provider)
-  {
-    // When there is only one constructor, you don't need to mark it by [DependencyConstructor].
-  }
-}
-
-public interface IRandomIdGenerator { /* code has been removed for brevity */ }
-
-public class RandomIdGenerator : IRandomIdGenerator { /* code has been removed for brevity */ }
-
-public interface IContactBuilder { /* code has been removed for brevity */ }
-
-public class ContactBuilder : IContactBuilder
-{
-  /* code has been removed for brevity */
-  
-  [Dependency]
-  IRandomIdGenerator RandomId { get; set; }
-  
-  public ContactBuilder(ILocalTracingService tracing, IServiceProvider provider)
-}
-
-public class PluginBase : IPlugin
-{
-  [DependencyProvider]
-  public ILocalTracingService Tracing { get; set; }
-  
-  public void Execute(IServiceProvider provider) 
-  {
-    LocalTracing = new LocalTracingService(provider);
-    /* code has been removed for brevity */
-  }
-}
-[Plugin]
-[Step(/* code has been removed for brevity */)]
-[Image(/* code has been removed for brevity */)]
-public partial class MyPlugin : IPlugin
-{
-  [Dependency]
-  IContactBuilder ContactBuilder { get; set;}
-  
-  [Dependency]
-  IServiceProvider Provider { get; set; }
-  
-  protected override InternalExecute(Context context)
-  {
-    // You need to call `InjectDependencies` method as the first line 
-    // in your Execute method. This method is generated for you each
-    // time you save.
-    InjectDependencies(Provider);
-    
-    /* code has been removed for brevity */
-  }
-}
-```
-
-> [!Note]
->
-> Did you notice that dependency injection needs to be explicitly called by the developer? This allows developers to opt-in to dependency injection if they choose to do so.
