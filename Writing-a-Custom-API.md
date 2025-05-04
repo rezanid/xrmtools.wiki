@@ -1,4 +1,63 @@
-Writing a Custom API is just writing a plugin. Only this time you are writing a plugin that has `CustomApiAttribute` instead of `StepAttribute`s and `ImageAttribute`s. Make sure you have already read the [Write a Plugin](write-a-plugin) page. Let's start with an example. Just skim through  it and I will break it down later.
+Dataverse Custom APIs allow you to create entirely new operations (messages) with their own request/response parameters. Traditionally, setting up a Custom API involves using the Maker portal or the Plugin Registration Tool  to define the messages and parameters, then writing a plugin to handle the logic. With Xrm Tools, you can define the Custom API entirely in code, and the extension will register everything (the message, request parameters, response, and the plugin that implements it) in one go.
+
+Writing a Custom API plugin is **very similar to writing a normal plugin**, with a few differences in the attributes used:
+
+1. **Define the plugin class with [CustomApi] instead of [Step]**: Start a class as you would for a plugin: make it partial, implement `IPlugin`, add `[Plugin]` on it. Then add a `[CustomApi(...)]` attribute to the class. The CustomApi attribute requires parameters to define the API, for example:
+
+   ```csharp
+   [Plugin]
+   [CustomApi("new_MyCustomAPI", DisplayName = "My Custom API", BindingType = BindingTypes.Global, 
+             IsFunction = false, IsPrivate = false, Description = "My Custom API")]
+   public partial class MyCustomAPIPlugin : IPlugin { ... }
+   ```
+
+   In this example:
+
+   - We give the Custom API a unique name `new_MyCustomAPI` (use a prefix as per your publisher).
+   - DisplayName is a friendly name.
+   - BindingType could be `Global` (not bound to a specific table), or `Entity` if you want the API to be bound to a particular table type (meaning it acts on a particular record, like an action on an Account record).
+   - We left `StepType = ProcessingStepTypes.None` (or omitted it) because for Custom APIs, there isn’t a traditional “step” in the plugin registration sense.
+
+2. **Define a Request class**: Inside your plugin class, create a public nested class to represent the request, and mark it with `[CustomApiRequest]`. For example:
+
+   ```csharp
+   public const string Description = "Assigns a party and returns an ID.";
+   
+   [CustomApiRequest]
+   public class AssignRequest
+   {
+       public string? Origin { get; set; }  // optional parameter (nullable)
+       public Entity ExternalIds { get; set; } 
+   }
+   ```
+
+   This defines two input parameters for the API: an optional string “Origin” and a required Entity “ExternalIds”. When Xrm Tools registers the Custom API, it will create corresponding request Parameter records:
+
+   - `Origin` (Type String, IsOptional = true)
+   - `ExternalIds` (Type Entity)
+
+   You can use many Dataverse-supported types for parameters: primitive types (string, int, bool, etc.), Entity, EntityReference, EntityCollection, Money, OptionSetValue, etc. Use nullable (Type?) to indicate optional.
+
+3. **Define a Response class** (if your API returns data): Similarly, define a nested class with `[CustomApiResponse]`:
+
+   ```csharp
+   [CustomApiResponse]
+   public class AssignResponse
+   {
+       public string PartyId { get; set; }
+       public Entity ExternalIds { get; set; }
+   }
+   ```
+
+   This means the Custom API will return two values: `PartyId` (string) and `ExternalIds` (Entity).
+
+   Just like other plugins, you can use depdendency injection attributes here as well.
+
+4. **Generate code and register**: As with normal plugins, you would enable "Plugin code generation" for this file and save to generate code. The codegen will also create the `GetRequest` and `SetResponse` methods, so you can easily read request parameters and set output parameters. Once generated, you can build and use **Register Plugin(s)** to deploy this Custom API. Xrm Tools will create the Custom API entry and hook up your plugin to it automatically.
+
+### Example
+
+Let's look at a more advanced example with dependency injection as well.
 
 ```csharp
 [Plugin(Description = Description)]
@@ -47,24 +106,27 @@ public partial class AssignPlugin : PluginBase
 }
 ```
 
-* **PluginAttribute** indicates our class is a plugin. We are just setting the Description from a constant and the name of the plugin will be the name of the class.
-* **CustomApiAttributes** indicates it is also a custom API. Like the previous attribute, the Description comes from the same constant.
-* We have a partial class called `AssignPlugin` that inherits from a base class `PluginBase`.
-* Inside the plugin class, there are two other classes:
-  * **AssignRequest** is marked with `CustomApiRequestAttribute` which makes all its properties request parameters. If you check carefully, the first property has null annotation which means it's nullable. Nullable properties become optional parameters in the API.
-  * **AssignResponse** is marked with `CustomApiResponseAttribute` which makes all its properties response properties. Nothing special here.
-* The `PartyPersistenceService` property is marked with `DependencyAttribute` which means its value will be injected automatically. Any property maked as dependency can be injected by Dependency Injection if it follows the following simple rules:
-  * It has a parameterless constructor or the constructors parameters are either:
-    * other dependencies
-    * or of type IServiceProvider.
-  * Each depdendent type could also have dependent properties. 
-* The plugin class is inheriting from `PluginBase` and overriding `ExecuteCdsPlugin` method which is called by the real `Execute` method in the base class.
-* When you save this plugin, the generated code will also add at least the following three methods:
-  * `InjectDependency` method inject all the required dependencies to the properties marked with `DependencyAttribute`. By calling this method you basically opt-in to dependency injection.
-  *  `GetRequest` and `SetReponse` methods set request parameters and response properties. you can see how they are used in the beggining and at the end of the ExecuteCdsPlugin method.
+In the above example,
 
+- **[Plugin] attribute** – indicates the class is a plugin (just like any other plugin).
+- **[CustomApi] attribute** – indicates this plugin should be registered as a Custom API. We provided a unique name and other details in it.
+- **Nested AssignRequest class with [CustomApiRequest]** – defines two input parameters (Origin and ExternalIds), one optional and one required.
+- **Nested AssignResponse class with [CustomApiResponse]** – defines the output of the API (PartyId and ExternalIds, both required in the response).
+- **[Dependency] IPartyPersistenceService** – we declared a dependency on a service for saving data; Xrm Tools will inject this for us at runtime.
+- **Constructor** – (In the code, we had public AssignPlugin() : base(nameof(AssignPlugin)) { } – often you might inherit a base plugin class for shared logic, but that’s optional.)
+- **Execute implementation** – calls InjectDependencies, uses GetRequest to retrieve parameters into a custom object, does the core work (creating/saving a Party), and calls SetResponse with the result.
 
+When you save this file, Xrm Tools will generate:
 
-## Suggested Next Reading
+- `InjectDependencies` (if needed for the dependency),
+- `GetRequest` and `SetResponse` methods inside the generated partial class.
+
+Then, registering this via right-click will not only add the plugin assembly and type but also define the Custom API in Dataverse (creating the Custom API record, request parameters, response properties, etc., under the covers). The result is that your Custom API can immediately be called (for example via a client application or cloud flow) as “test_AssignParty”.
+
+>  [!Note] 
+>
+> Custom APIs in Dataverse have many possible settings (like bound/unbound, privilege requirements, etc.). Xrm Tools’ `[CustomApi]` attribute exposes many of these as properties you can set (e.g., `BoundEntityLogicalName` if BindingType is Entity, `ExecutePrivilegeName`, etc.). Set them as needed for your scenario. If you don’t specify, it uses defaults (e.g., no special privileges required beyond standard, etc.).
+
+## Read Next
 
 * [Metadata Attributes](metadata-attributes)

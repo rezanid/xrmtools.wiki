@@ -1,132 +1,171 @@
-Before starting to write a plugin, make sure your have done the [Initial Setup](Initial-Setup); as a reminder: 
+Creating a new plugin with Xrm Tools is straightforward and unlinke the traditional approach requires almost no manual manual work. The Xrm Tools extension allows you to define the entire plugin in code – including when it should run and what data it needs – so you don’t have to jump between the code editor, Plugin Registration Tool, and web UI.
 
-1. You need to set your current environment.
-2. There are two NuGet packages that you need in your project before writing a plugin.
+Before writing a plugin, ensure you’ve followed the [Initial Setup](Initial-Setup); as a reminder: 
+
+1. Current environment is set.
+2. NuGet packages installed.
 
    * [XrmTools.Meta.Attribute](https://www.nuget.org/packages/XrmTools.Meta.Attributes) (Mandatory)
 
    * [PolySharp](https://www.nuget.org/packages/PolySharp) (Recommended)
 
 
-## How to write a Plugin
+## Creating a plugin
 
-Writing a plugin with Xrm Tools is easiler and requires less work than the traditional approach and it brings much more possibilities. Xrm Tools enables you to define and write a plugins purely in code. There is no going back and forth between Makers portal, Plugin Registration Tool or XRM Toolbox or the terminal when writing plugins. Lets write a simple plugin together so you learn the ropes.
+1. **Add a new class** to your plugin project: In Solution Explorer, right-click your project (or a folder within it) and choose **Add > Class…**. Give it a meaningful name that includes “Plugin” (this is recommended for clarity – e.g., *AccountUpdatePlugin.cs* or *ContactCreatePlugin.cs*).
 
-1. In the Solution Explorer, right-click on the project and select "Manage NuGet Packages...".
-
-3. Again in Solution Explorer, right-click on the project or any folder under it and select Add > New > Class (or simply <kbd>Shift</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd>). I recommend naming your class something that includes "Plugin" in the name.
-
-5. Make your class `partial` and add `Plugin` attribute to your class. This attribute informs Xrm Tools that this is a plugin and must be above all the other registration attributes.
+2. Open the new class file. Make the class **partial** (this allows Xrm Tools to generate another part of the class in a separate file). Also, inherit from `IPlugin` (the interface from Microsoft.Xrm.Sdk). Then add the `[Plugin]` attribute above the class declaration. Your class might start like:
 
    ```csharp
+   using Microsoft.Xrm.Sdk;
+   using XrmTools.Meta.Attributes;
+   
    [Plugin]
-   public partial class ContactCreatePlugin
+   public partial class ContactCreatePlugin : IPlugin
    {
+       public void Execute(IServiceProvider serviceProvider)
+       {
+           // To be implemented
+           throw new InvalidPluginExecutionException("Execute not implemented");
+       }
    }
    ```
 
-6. Next, we will add the `[Step]` attribute and that is where the magic starts happening! Try to add a Step attribute similar to the one below.
+   The [Plugin] attribute with no parameters is fine – it will use the class name as the name of the plugin when registering. (You can optionally specify properties like **Description** in `[Plugin]` if you want a more detailed description in the registration.)
+
+3. Next, add at least one `[Step]` attribute to the class to define when this plugin should run. For example, if this plugin should run on the **Create** of a Contact (before the operation, synchronously), you might add:
 
    ```csharp
    [Plugin]
    [Step("Create", "contact", "firstname,lastname,description", Stages.PreOperation, ExecutionMode.Synchronous)]
-   public partial class ContactCreatePlugin
-   {
-   }
+   public partial class ContactCreatePlugin : IPlugin { ... }
    ```
 
-> [!NOTE]
->
-> Noticed how the Intellisense helps you pick the right message or when you set the message, only the entities that support the message are displayed?
+Here we’ve specified:
+
+- Message: `"Create"`
+- Entity: `"contact"`
+- Filtering Attributes: `"firstname,lastname,description"` (the plugin will only fire if at least one of these fields is in the input; this is optional – you could pass an empty string or null to not filter by attributes). These attributes will also be available in Target as typed properties when you save.
+- Stage: `Stages.PreOperation` (runs before the main operation is committed, inside the transaction)
+- ExecutionMode: `ExecutionMode.Synchronous` (runs in real-time as part of the transaction; could also be Asynchronous for background operations)
+
+You can add multiple `[Step]` attributes if the plugin should handle multiple events. For example, you might handle both Create and Update with one plugin class by adding two Step attributes.
+
+4. If your plugin needs a Pre-Image or Post-Image, add an `[Image]` attribute *immediately after the Step it corresponds to*. For instance, continuing the example, if on Create we want a Post-Image of the contact’s firstname, lastname, and description fields, we could do:
+
+   ```csharp
+   [Plugin]
+   [Step("Create", "contact", "firstname,lastname,description", Stages.PreOperation, ExecutionMode.Synchronous)]
+   [Image(ImageTypes.PostImage, "firstname,lastname,description")]
+   public partial class ContactCreatePlugin : IPlugin { ... }
+   ```
+
+   You can specify **ImageTypes.PreImage** or **PostImage** depending on your needs. Ensure the image attribute comes after the step it relates to (if you have multiple steps, images will attach to the last step defined above them).
+
+5. Implement the plugin’s Execute method (from IPlugin). At minimum, put in a basic implementation so the project compiles. If you plan to use code generation for typed entities and DI, you can just throw an exception or leave it empty for now. For example, as above, we threw an `InvalidPluginExecutionException` to indicate it’s not yet implemented. After we generate code, we will fill this in.
+
+At this point, your plugin class is defined with the necessary attributes. It should resemble:
+
+```csharp
+using Microsoft.Xrm.Sdk;
+using XrmTools.Meta.Attributes;
+
+namespace MyPlugins
+{
+    [Plugin]
+    [Step("Create", "contact", "firstname,lastname,description", Stages.PreOperation, ExecutionMode.Synchronous)]
+    [Image(ImageTypes.PostImage, "firstname,lastname,description")]
+    public partial class ContactCreatePlugin : IPlugin
+    {
+        public void Execute(IServiceProvider serviceProvider)
+        {
+            throw new InvalidPluginExecutionException("Execute not implemented");
+        }
+    }
+}
+```
+
+Notice how little we had to do manually: we didn’t have to look up any message names or entity logical names outside of Visual Studio.
+
+**Xrm Tools IntelliSense:** While typing the [Step] attribute, you’ll notice that Xrm Tools enhances IntelliSense:
+
+* When typing the message name (the first argument, e.g., `"Create"`), IntelliSense shows a list of valid messages (Create, Update, Delete, etc.) so you can pick one instead of remembering the exact string.
+* After the message, when typing the entity name, IntelliSense lists entity logical names available in the environment *that support that message*. For example, if you chose “Create”, it will list all entities (tables) where a Create message is applicable. You can start typing “cont…” and it will suggest “contact”. It even provides filters for Standard vs. Activity vs. Virtual entities via quick shortcuts.
+* For filtering attributes, IntelliSense will list the fields of the entity you specified. Additionally, different kinds of suggestions might be color-coded for clarity (for instance, attribute names might appear in a different color or italics to distinguish them from other text).
 
 <div style="overflow-x: auto; white-space: nowrap;">
   <img src=".media/screenshots/plugin-intellisense-messages.png" alt="attribute auto-completion screenshot" width=450 />
   <img src=".media/screenshots/plugin-intellisense-entities.png" alt="attribute auto-completion screenshot" width=450 />
 </div>
 
-
-
-> [!NOTE]
->
-> Did you notice those buttons at the bottom of the auto-completion for entities? You can use them to filter table types. ***S**tandard*, ***A**ctivity*, ***V**irtual*, and ***E**lastic* tables are available for filtering. You can also use shortcuts to apply them. 
->
-> * <kbd>Alt</kbd> +  <kbd>S</kbd> for Standard
-> * <kbd>Alt</kbd> +  <kbd>A</kbd> for Activity
-> * <kbd>Alt</kbd> +  <kbd>V</kbd> for Virtual
-> * <kbd>Alt</kbd> +  <kbd>E</kbd> for Elastic
-
-You will get a similar experience when entering filtering attributes. Look how those names are colored differently so you can distinguish them easily.
+*Visual Studio IntelliSense showing Xrm Tools helping with Step attribute parameters. In this example, after selecting the* **Create** *message, IntelliSense suggests entity names like* **contact** *and others, filtered to those relevant to a Create. Notice the icons at the bottom for filtering entity types (Standard, Activity, Virtual, Elastic); you can toggle these or use keyboard shortcuts* (<kbd>Alt</kbd> +  <kbd>S</kbd>, <kbd>Alt</kbd> +  <kbd>A</kbd>, <kbd>Alt</kbd> +  <kbd>V</kbd>, <kbd>Alt</kbd> +  <kbd>E</kbd>) *to narrow the suggestions. Similarly, when adding filtering attributes, the suggested attribute names will be listed and visually distinguished, making it easy to pick the right ones.*
 
 <img src=".media/screenshots/plugin-intellisense-attributes.png" alt="Screenshot of Intellisense in Visual Studio for filtering attributes" width=600 />
 
-7. At this point your plugin code should look like the following.
+By taking advantage of these IntelliSense enhancements you will avoid typos in message/entity names and they let you discover metadata directly while coding.
 
-   ```csharp
-   using Microsoft.Xrm.Sdk;
-   using System;
-   using XrmTools.Meta.Attributes;
-   
-   namespace XrmGenTest;
-   
-   [Plugin]
-   [Step("Create", "contact", "firstname,lastname,description", Stages.PreOperation, ExecutionMode.Synchronous)]
-   public partial class ContactCreatePlugin : IPlugin
-   {
-       public void Execute(IServiceProvider serviceProvider)
-       {
-           throw new NotImplementedException();
-       }
-   }
-   
-   ```
+## Enabling Code Generation in a Plugin
 
-In the above code I also implemented the IPlugin interface to make this a real plugin, but we will implement the actual code in the next section.
+So far, we’ve written the basic plugin class with attributes. Xrm Tools can now use those attributes to **generate boilerplate code** that saves you time. This includes code for:
 
-## Code generation in a Plugin
+- Strongly-typed **Target** and **Image** properties (based on the entity and attributes in the Step/Image definitions).
+- Wiring for **dependency injection** (the `InjectDependencies` method).
+- Utility methods for **Custom APIs** (if `[CustomApiRequest]`/`[CustomApiResponse]` are present, it generates methods to get the request data and set the response).
+- The code generation is entirely based on Scriban templates that your can easily customize in your projects.
 
-Once you add attributes to a plugin class, Xrm Tools knows more about your intentions so it can help you even more. For example it can generate the boiler-plate code you need in your plugin with features like typed Target and Dependency Injection if you need it. To enable code generation for your plugin follow the instructions below.
+To trigger code generation for a plugin class, do the following:
 
-1. Make sure the name of your plugin file has the word "Plugin" in it. The casing doesn't matter.
+1. **Enable plugin code generation**: In Solution Explorer, right-click the C# file that contains your plugin class, and select **Plugin code generation**. This tells Xrm Tools that this file should undergo code generation according to the plugin template. You’ll notice the plugin icon in the menu gets highlighted indicating code generation is enabled.
 
-2. Make sure that your plugin class is a `partial` class. Just like the one we created in [How to write a Plugin](#how-to-write-a-Plugin).
+   <img src=".media/screenshots/plugin-codegen-enable.png" alt="Screenshot of context menu in Visual Studio showing Set as definition... highlighted in the list." width=350 />
 
-3. Right-click on your plugin file in the Solution Explorer and select "Set as plugin definition".
+2. **Save the file** (Ctrl+S). On saving, Xrm Tools will:
 
-   <img src=".media/screenshots/plugin-setdefinition.png" alt="Screenshot of context menu in Visual Studio showing Set as definition... highlighted in the list." width=400 />
+   - Read the attributes in your class (e.g., `[Step]`, `[Image]`).
+   - Connect to the Current Environment to fetch any needed metadata (like the definition of the Contact entity and the schema names for `firstname`, `lastname`, etc.).
+   - Use its Scriban templates to generate a partial class with additional code.
+   - Add this generated code as a new file nested under your plugin file in Solution Explorer. For example, you’ll see **ContactCreatePlugin.Generated.cs** appear underneath *ContactCreatePlugin.cs*.
 
-4. Now you just need to save your code. Just press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save the file that contains your plugin class.
+   <img src=".media/screenshots/plugin-code-generated.png" alt="screenshot of code, generated by XRM Tools" width=800 />
 
-Every time you save the plugin file, XRM Tools reads the attributes and the name of your class, retrieves all the necessary metadata from the environment, finds the best matching template and finally sends everything to the code generator. The generated code for your plugin will be nested under the plugin so you can always find it.
+   *Example of generated code (partial) for a plugin. The \*.Generated.cs file contains code that Xrm Tools creates – you typically should not edit this file, as it will be regenerated whenever you save the main plugin file.*
 
-<img src=".media/screenshots/plugin-code-generation.png" alt="screenshot of code, generated by XRM Tools" width=800 />
+The first time you do this in a project, Xrm Tools will also create a **CodeGenTemplates** folder in your project, populated with default templates (files ending in .sbncs). These are the templates used to generate code. They are customizable – we’ll discuss that in Advanced Topics – but you don’t need to touch them for now.
 
-The first time you set a C# file as plugin definition, XRM Tools will generate code generation templates in CodeGenTemplates folder under your project. You can easily customize these files to your liking. The language used in these templates is called Scriban, a modern, fast and safe templating language which is more capable than Liquid that you might be familiar with. It will take a couple hours to learn this simple language. You can read more about it here: [Scriban Language](https://github.com/scriban/scriban/blob/master/doc/language.md)
+3. **Implement your plugin logic using generated code**: Now that code is generated, you can open the *.Generated.cs file to see what’s been added. You should see, for example, inside ContactCreatePlugin.Generated.cs:
 
-Let's write some code for our code generated plugin. You just need to add one line to the plugin that we built in [Write a Plugin](#write-a-plugin)
+- A property like `public Contact Target { get; }` – this is your typed target entity.
+- A property like `public Contact PostImage { get; } `– this is your post-image.
+- The `InjectDependencies(IServiceProvider)` method (if any [Dependency] attributes were present; in our current example, we didn’t have one yet).
+- The `Initialize(IServiceProvider)` or similar setup code that populates Target and PostImage from the context. You will need to call this method before using any of the properties in the partial classes generated.
+
+The fact that you get two method, one for initialization and another for depdendency injection is intentional. This is to let you opt-in to depdency injection if you like. You can of course modify the code generation template "Plugin.sbncs" to call `InjectDependencies` from `Initialize`.
+
+Now replace the placeholder logic in your Execute method with actual business logic. For example:
 
 ```csharp
-using Microsoft.Xrm.Sdk;
-using System;
-using XrmTools.Meta.Attributes;
-
-namespace XrmGenTest;
-
-[Plugin]
-[Step("Create", "contact", "firstname,lastname,description", Stages.PreOperation, ExecutionMode.Synchronous)]
-public partial class ContactCreatePlugin : IPlugin
+public void Execute(IServiceProvider serviceProvider)
 {
-    public void Execute(IServiceProvider serviceProvider)
-    {
-        Target.Description = $"Hello {Target.FirstName} {Target.LastName}!";
-    }
+    // This call was generated to initialize Target and images
+    Initialize(serviceProvider);
+
+    // Use the generated Target property (which is a Contact with specified attributes)
+    Target.Description = $"Hello {Target.FirstName} {Target.LastName}!";
+
+    // For example, setting a description on create
+    // If there was a PreImage, we could access it via PreImage property (read-only)
 }
 ```
 
-You will notice that your plugin has a Target property which is a typed entity with all the filtering attributes you defined in your StepAttribute. There is a lot more to it. I let you read and discover for your self. You can even add an ImageAttribute to receive for example a PreImage property whith all the attributes you define, but read-only so you don't change their values by mistake.
+In the above snippet, `Target` is a strongly-typed Contact entity. We set its Description based on the FirstName and LastName. This is much cleaner than how you would do it without Xrm Tools (which would involve casting the context InputParameters[“Target”] to Entity, then to contact, etc.).
 
-You will find the generated code, nested under your plugin file. If you plugin file is called "Plugin.cs", the generated code will be in a file called "Plugin.Generated.cs".
+4. **Save the file again**. Every time you save the plugin file, Xrm Tools will regenerate the .Generated.cs to reflect any changes in your attributes or method signatures. You’ll notice that your manual changes in the Execute method remain intact (since that’s in your partial part), and the generated part updates separately. **Do not edit** the .Generated.cs file directly – treat it as a build artifact (like a designer file). If you need to change something about the generated code, either adjust your attributes or, for advanced scenarios, customize the template.
 
-## Suggested Next Reading
+After writing your plugin code, you can build and use **[Register Plugin(s)](registering-plugins)** to deploy it to your environment for testing.
 
-* [Metadata Attributes](metadata-attributes.md)
-* [Write a Custom API](write-a-custom-api.md)
+**Summary of code generation benefits:** By using Xrm Tools code generation, you got a Target typed as Contact and a PostImage typed as Contact without writing any extra code. You also got a robust dependency injection mechanism set up if you needed it, and if this were a Custom API, you’d have methods to get request data easily. This saves time and reduces errors, letting you focus on business logic.
+
+## Read Next:
+
+* [Metadata Attributes](metadata-attributes)
+* [Writing a Custom API](writing-a-custom-api)
