@@ -165,6 +165,10 @@ After writing your plugin code, you can build and use **[Register Plugin(s)](reg
 
 **Summary of code generation benefits:** By using Xrm Tools code generation, you got a Target typed as Contact and a PostImage typed as Contact without writing any extra code. You also got a robust dependency injection mechanism set up if you needed it, and if this were a Custom API, you’d have methods to get request data easily. This saves time and reduces errors, letting you focus on business logic.
 
+> [!NOTE]
+>
+> If you need your plugin registrations to be in a specific solution other thant the preferred solution of the environment, you can add a [Solution("Your-Solution-Unique-Name")]. Read more about it in [Assigning a Solution to Registrations](assigning-a-solution-to-registrations).
+
 ## Read Next:
 
 * [Metadata Attributes](metadata-attributes)

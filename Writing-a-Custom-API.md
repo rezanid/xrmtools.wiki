@@ -127,6 +127,10 @@ Then, registering this via right-click will not only add the plugin assembly and
 >
 > Custom APIs in Dataverse have many possible settings (like bound/unbound, privilege requirements, etc.). Xrm Tools’ `[CustomApi]` attribute exposes many of these as properties you can set (e.g., `BoundEntityLogicalName` if BindingType is Entity, `ExecutePrivilegeName`, etc.). Set them as needed for your scenario. If you don’t specify, it uses defaults (e.g., no special privileges required beyond standard, etc.).
 
+> [!NOTE]
+>
+> If you need your plugin registrations to be in a specific solution other thant the preferred solution of the environment, you can add a [Solution("Your-Solution-Unique-Name")]. Read more about it in [Assigning a Solution to Registrations](assigning-a-solution-to-registrations).
+
 ## Read Next
 
 * [Metadata Attributes](metadata-attributes)
