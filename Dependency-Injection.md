@@ -39,13 +39,13 @@ With Xrm Tools, you define dependencies by marking them in your plugin code, and
   - All of this happens in a straightforward, pre-compiled sequence of calls.
 
 
-
-Some notes and best practices for the DI system:
+## Some notes and best practices for the DI system:
 
 - The generated injection code uses **only static, compile-time knowledge**. There is no runtime scanning of types; this makes it very fast.
 - You can mix property injection and constructor injection as needed. For instance, a dependency class might require an IServiceProvider in its constructor (which Xrm Tools will pass) and also have a `[Dependency]` property that needs filling after construction.
 - Marking a base class property with `[DependencyProvider]` is a convenient way to supply common services (like a cached HttpClient or a pre-initialized BusinessLogicService) to all derived plugins.
 - If you need special logic for resolving a particular type, you can customize the DI code generation template (this is an advanced scenario covered in **Extensibility** under Advanced Topics).
+- Constructor injection is not supported in the Plugin class or its base class. The reason this is not supported is to keep the plugins stateless. It is not guaranteed in Power Platform to instantiate plugins in every request and they might get cached and reused for multiple requests even between multiple users. To read more about best practices make you sure you have read [Best practices and guidance regarding plug-in and workflow development for Microsoft Dataverse](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/best-practices/business-logic/)
 
 ## DI Attributes Summary
 
