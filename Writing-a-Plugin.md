@@ -1,6 +1,6 @@
 Creating a new plugin with Xrm Tools is straightforward and unlinke the traditional approach requires almost no manual manual work. The Xrm Tools extension allows you to define the entire plugin in code – including when it should run and what data it needs – so you don’t have to jump between the code editor, Plugin Registration Tool, and web UI.
 
-Before writing a plugin, ensure you’ve followed the [Initial Setup](Initial-Setup); as a reminder: 
+Before writing a plugin, make sure you’ve followed the [Initial Setup](Initial-Setup); as a reminder: 
 
 1. Current environment is set.
 2. NuGet packages installed.
