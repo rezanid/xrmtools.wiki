@@ -4,4 +4,4 @@ When you run **Register plugin(s)** command, by default all the registrations wi
 [assembly: Solution("Unique-Name-Of-The-Solution")]
 ```
 
-Perhaps the best place to add this property is the *AssemblyInfo.cs* file that you can find under *Properties* folder of your project in the Soltution Explorer.
+Perhaps the best place to add this attribute is the *AssemblyInfo.cs* file that you can find under *Properties* folder of your project in the Soltution Explorer.
