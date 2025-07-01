@@ -171,5 +171,6 @@ After writing your plugin code, you can build and use **[Register Plugin(s)](reg
 
 ## Read Next:
 
-* [Metadata Attributes](metadata-attributes)
+* [Dependency Injection](Dependency-Injection)
 * [Writing a Custom API](writing-a-custom-api)
+* [Metadata Attributes](metadata-attributes)
