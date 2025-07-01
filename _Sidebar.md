@@ -1,4 +1,4 @@
-* [Home](wiki)
+* [Home](/)
 * [Getting Started](wiki/Getting-started)
 * Usage Guides
   * [Writing a Plugin](wiki/Writing-a-Plugin)
