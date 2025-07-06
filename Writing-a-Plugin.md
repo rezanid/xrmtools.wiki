@@ -11,7 +11,7 @@ Before writing a plugin, make sure you’ve followed the [Initial Setup](Initial
 
 > [!Note]
 >
-> To know more about upgrading from packages.config to PackageReference, please refer to [Migrate from packages.config to PackageReference]( )https://learn.microsoft.com/en-us/nuget/consume-packages/migrate-packages-config-to-package-reference)
+> To know more about upgrading from packages.config to PackageReference, please refer to [Migrate from packages.config to PackageReference]( https://learn.microsoft.com/en-us/nuget/consume-packages/migrate-packages-config-to-package-reference)
 
 
 ## Creating a plugin
