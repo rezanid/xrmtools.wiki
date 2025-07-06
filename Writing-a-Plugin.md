@@ -7,7 +7,6 @@ Before writing a plugin, make sure you’ve followed the [Initial Setup](Initial
 2. The following NuGet packages are installed.
 
    * [XrmTools.Meta.Attribute](https://www.nuget.org/packages/XrmTools.Meta.Attributes) (Mandatory)
-
    * [PolySharp](https://www.nuget.org/packages/PolySharp) (Recommended)
 
 
