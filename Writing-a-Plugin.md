@@ -3,7 +3,7 @@ Creating a new plugin with Xrm Tools is straightforward and unlinke the traditio
 Before writing a plugin, make sure you’ve followed the [Initial Setup](Initial-Setup); as a reminder: 
 
 1. Current environment is set.
-3. Make sure you are using the modern PackageReference for NuGet packages and not packages.config file. To upgrade, right-click on your packages.config file and select "Migrate packages.config to PackageReference...".
+3. Make sure you are using the modern PackageReference for NuGet packages and not packages.config file. To upgrade, right-click on your packages.config file and select **Migrate packages.config to PackageReference...**.
 2. The following NuGet packages are installed.
 
    * [XrmTools.Meta.Attribute](https://www.nuget.org/packages/XrmTools.Meta.Attributes) (Mandatory)
