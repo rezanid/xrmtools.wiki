@@ -7,6 +7,8 @@ Before writing a plugin, make sure you’ve followed the [Initial Setup](Initial
 
    * [XrmTools.Meta.Attribute](https://www.nuget.org/packages/XrmTools.Meta.Attributes) (Mandatory)
 
+   * Make sure you are using the modern PackageReference for NuGet packages and not packages.config file. To upgrade, right-click on your packages.config file and select "Migrate packages.config to PackageReference...".
+
    * [PolySharp](https://www.nuget.org/packages/PolySharp) (Recommended)
 
 
