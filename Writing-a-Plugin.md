@@ -97,9 +97,10 @@ While you have been typing in the editor of Visual Studio, you might have notice
 - Lists fields for filtering attributes clearly along with helpful metadata.
 
 <div style="overflow-x: auto; white-space: nowrap;">
-  <img src=".media/screenshots/plugin-intellisense-messages.png" alt="attribute auto-completion screenshot" width=450 />
-  <img src=".media/screenshots/plugin-intellisense-entities.png" alt="attribute auto-completion screenshot" width=450 />
+  <img src=".media/screenshots/plugin-intellisense-messages.png" alt="attribute auto-completion screenshot" width=440 />
+  <img src=".media/screenshots/plugin-intellisense-entities.png" alt="attribute auto-completion screenshot" width=440 />
 </div>
+
 _Visual Studio IntelliSense showing Xrm Tools helping with Step attribute parameters. In this example, after selecting the  **Create**  message, IntelliSense suggests entity names like **contact** and others, filtered to those relevant to a Create. Notice the icons at the bottom for filtering entity types (Standard, Activity, Virtual, Elastic); you can toggle these or use keyboard shortcuts* (<kbd>Alt</kbd> +  <kbd>S</kbd>, <kbd>Alt</kbd> +  <kbd>A</kbd>, <kbd>Alt</kbd> +  <kbd>V</kbd>, <kbd>Alt</kbd> +  <kbd>E</kbd>) to narrow the suggestions. Similarly, when adding filtering attributes, the suggested attribute names will be listed and visually distinguished, making it easy to pick the right ones. Keep in mind adding filtering attributes to a Create message is not useful._
 
 <img src=".media/screenshots/plugin-intellisense-attributes.png" alt="Screenshot of Intellisense in Visual Studio for filtering attributes" width=600 />
