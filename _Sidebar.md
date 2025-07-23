@@ -7,6 +7,7 @@
   * [Registering Plugins](Registering-Plugins)
   * [Solution-Aware Plugins](Solution‐Aware-Plugins)
   * [Calling Custom APIs and Actions](Calling-Custom-APIs-Action-and-Other-Messages)
+  * [Enabling Xrm Tools for old plugins](Enabling-Xrm-Tools-for-Old-plugins)
 * Configuration
   * [Connection Strings](Connection-Strings)
   * [Connection String Secrets](Connection-String-Secrets)

@@ -114,4 +114,5 @@ You can also enable code generation for your plugins, further enhancing plugin d
 * [Plugin Code Generation](Plugin-Code-Generation)
 * [Dependency Injection](Dependency-Injection)
 * [Writing a Custom API](writing-a-custom-api)
+* [Enabling Xrm Tools for Old Plugins](enabling-xrm-tools-for-old-plugins)
 * [Metadata Attributes](metadata-attributes)
