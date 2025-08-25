@@ -14,13 +14,21 @@
 Properties are **non‑private, getter‑only**. The getter should call `Di<YourPlugin>.Require<T>()` (or `Di<YourPlugin>.TryGet<T>(out var _)`) to read from the current per‑execution scope.
 
 ```csharp
+[Plugin]
+[Step(...)]
 public sealed class MyPlugin : IPlugin
 {
     [Dependency]
-    protected ITracingService Trace { get => DependencyScope<MyPlugin>.Current.Require<ITracingService>(); }
+    protected ITracingService Trace
+    { 
+      	get => DependencyScope<MyPlugin>.Current.Require<ITracingService>(); 
+    }
 
     [Dependency]
-    protected IPluginExecutionContext Context { get => DependencyScope<MyPlugin>.Current.Require<IPluginExecutionContext>(); }
+    protected IPluginExecutionContext Context
+    { 
+      	get => DependencyScope<MyPlugin>.Current.Require<IPluginExecutionContext>();
+    }
 
     public void Execute(IServiceProvider serviceProvider)
     {
@@ -66,15 +74,15 @@ Do **not** add setters or write to fields for dependency values. The generator d
 
 - **[Singleton]** – (Optional) Place alongside `[Dependency]` to indicate that the dependency is a long‑lived singleton (thread‑safe/immutable). The generator will resolve it from the singleton cache and still place it into the per‑execution scope for easy access.
 
-## Example
+## Example - using [DependencyProvider] and helper methods
 
 ```csharp
 using Microsoft.Xrm.Sdk;
 
+[Plugin]
+[Step(...)]
 public sealed class SamplePlugin : IPlugin
 {
-    // Hint: You can add the following methods and the dependency providers in
-    // a base class and inherit it in your plugin.
   	private static T Require<T>() 
       => DependencyScope<TPlugin>.Current.Require<T>();
   	private static bool TryGet<T>(out T value) 
@@ -107,6 +115,111 @@ public sealed class SamplePlugin : IPlugin
     }
 }
 ```
+
+
+
+## Example - using base classes
+
+It is common to abstract common functionality into a base class and let the plugin types inherit the base class. By adding a few helper methods and your common dependency providers to the base class you can make your plugin types cleaner.
+
+```csharp
+public class PluginBase<TPlugin> : IPlugin where TPlugin : PluginBase<TPlugin>
+{
+    [DependencyProvider]
+    public ITracingService TracingService
+    {
+        get => TryGet<ITracingService>(out var tracingService)
+            ? tracingService
+            : Set(Require<IServiceProvider>().GetService(
+                typeof(ITracingService)) as ITracingService);
+    }
+
+    public void Execute(IServiceProvider serviceProvider)
+    {
+        try
+        {
+          	InternalExecute(serviceProvider);
+        }
+        catch (InvalidPluginExecutionException)
+        {
+          	throw;
+        }
+        catch (Exception ex)
+        {
+          	TracingService.Trace("Unhandled Exception: " + ex.ToString());
+          	throw new InvalidPluginExecutionException(
+            		"Something went wrong! " + ex.ToString(), ex);
+        }
+    }
+  
+    protected virtual void InternalExecute(IServiceProvider serviceProvider)
+    {
+        // This method must be overridden in derived plugins 
+        // to implement specific business logic.
+    }
+
+    protected static T Require<T>()
+      	=> DependencyScope<TPlugin>.Current.Require<T>();
+    protected static bool TryGet<T>(out T value)
+      	=> DependencyScope<TPlugin>.Current.TryGet(out value);
+    protected static T Set<T>(T instance)
+      	=> DependencyScope<TPlugin>.Current.Set(instance);
+}
+```
+
+The SamplePlugin can inherit from the base class to becomes more readable
+
+```csharp
+using Microsoft.Xrm.Sdk;
+
+[Plugin]
+[Step(...)]
+public sealed class SamplePlugin : PluginBase<SamplePlugin>, IPlugin
+{
+    [Dependency]
+    protected IBusinessService MyBusinessService
+    {
+        get => Require<IBusinessService>();
+    }
+
+    override protected void InternalExecute(IServiceProvider serviceProvider)
+    {
+        using (CreateScope(serviceProvider))
+        {
+            // Use dependency properties inside the scope
+            MyBusinessService.DoWork(Target);
+            TracingService.Trace("Work has been done successfully.")
+        }
+    }
+}
+```
+
+The MyBusinessService can look like the following.
+
+```csharp
+public interface IBusinessService
+{
+    void DoWork(Entity entity);
+}
+
+public sealed class MyBusinessService : IBusinessService
+{
+    private readonly ITracingService _tracing;
+    private readonly IOrganizationServiceFactory _orgFactory
+    MyBusinessService(ITracingService tracing, IOrganizationServiceFactory orgFactory)
+    {
+        _tracing = tracing;
+        _orgFactory = orgFactory;
+    }
+    
+    public DoWork(Entity entity)
+    {
+        // Business logic.
+    }
+}
+```
+
+
 
 ## Best Practices
 
