@@ -13,7 +13,7 @@ Depending on whether your file contains a plugin or entities, you would choose o
 
 > [!NOTE]
 >
-> Enabling code generation for a plugin will also give you the ability to register that plugin individually. This can be very usefull when you are focused on a single plugin and want to quickly deploy only assembly and register just that plugin.
+> Enabling code generation for a plugin will also give you the ability to register that plugin individually. This can be very usefull when your focus is on a single plugin and want to quickly deploy the assembly and register just that plugin.
 
 After you enable code generation for a C# file, each time you save the file, it will go through three stages:
 
@@ -83,11 +83,7 @@ By increasing the logging level to Trace, each time you save a plugin or entitie
 
 > [!WARNING]
 >
-> Do not leave the logigging level at Trace. This will reduce the performance by generating more logs and also because of the expensive serialization the input model each time you save.
-
-## Analyzing the Queries
-
-In the same options you will notice another setting "Proxy" that forces Xrm Tools to use a proxy for all its communications without changing the proxy settings of your Visual Studio. You enter the address of Fiddler or any other HTTP debugging tool to review and intercept all the queries Xrm Tools does to discover more about it. 
+> Do not leave the logigging level at Trace. This will reduce the performance by generating more logs and also because of the expensive serialization of the input model, each time you save.
 
 ## Read Next
 
