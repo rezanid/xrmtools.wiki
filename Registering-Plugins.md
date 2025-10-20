@@ -54,4 +54,4 @@ Using these integrated registration features means you can write code, hit save 
 
 > [!NOTE]
 >
-> If you need your plugin registrations to be in a specific solution other thant the preferred solution of the environment, you can add a [Solution("Your-Solution-Unique-Name")]. Read more about it in [Assigning a Solution to Registrations](assigning-a-solution-to-registrations).
+> If you need your plugin registrations to be in a specific solution other thant the preferred solution of the environment, you can add a `[Solution("Your-Solution-Unique-Name")]`. Read more about it in [Assigning a Solution to Registrations](assigning-a-solution-to-registrations).
