@@ -62,7 +62,7 @@ Xrm Tools makes it a lot easier to call Custom APIs, Actions and other requests.
 
 ### Creating Response Types
 
-Similar to requests, you need to create a class and annotate it with [ResponseProxy("my_customapi")] and generate the rest of the code using the lightbulb action.
+Similar to requests, you need to create a class and annotate it with `[ResponseProxy("my_customapi")]` and generate the rest of the code using the lightbulb action.
 
 ![Writing a typed request for an SDK Message using lightbulb action](.media/screenshots/write-typed-response.gif)
 
