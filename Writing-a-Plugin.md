@@ -52,7 +52,9 @@ public partial class ContactUpdatePlugin : IPlugin { ... }
 
 #### 3. Implement Execute
 
-Initially, add minimal logic. Detailed implementation follows after enabling code generation (Enabling Code Generation):
+You can implement the logic of your plugin like before. You can inherit from any base class of your own too. With the attribute that you have added to your plugin, you can now right-click on your project and register all your plugins that have these attributes in one go.
+
+Xrm Tools can enhance your plugins development by enabling dependency injection and single plugin registration and more if you Enabling Code Generation for your plugin.
 
 ```csharp
 public void Execute(IServiceProvider serviceProvider)
