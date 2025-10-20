@@ -129,7 +129,7 @@ Then, registering this via right-click will not only add the plugin assembly and
 
 > [!NOTE]
 >
-> If you need your plugin registrations to be in a specific solution other thant the preferred solution of the environment, you can add a [Solution("Your-Solution-Unique-Name")]. Read more about it in [Assigning a Solution to Registrations](assigning-a-solution-to-registrations).
+> If you need your plugin registrations to be in a specific solution other thant the preferred solution of the environment, you can add a `[Solution("Your-Solution-Unique-Name")]`. Read more about it in [Assigning a Solution to Registrations](assigning-a-solution-to-registrations).
 
 ## Read Next
 
