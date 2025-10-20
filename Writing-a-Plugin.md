@@ -5,40 +5,24 @@ Creating a new plugin with Xrm Tools is straightforward and requires minimal wor
 Ensure you've completed the [Getting Started](Getting-Started); as a reminder: 
 
 1. Set the **Current Environment** in Visual Studio.
-2. Use **PackageReference** instead of `packages.json`.
-
-   _If you see `packages.json` under your project tree, right-click on it → **Migrate packages.config to PackageReference...**_
-3. The following NuGet packages are installed.
-
-   * [XrmTools.Meta.Attribute](https://www.nuget.org/packages/XrmTools.Meta.Attributes) *(Mandatory)*
-   * [PolySharp](https://www.nuget.org/packages/PolySharp) *(recommended)*
-
-> [!Note]
->
-> Refer to [Migrate from packages.config to PackageReference]( https://learn.microsoft.com/en-us/nuget/consume-packages/migrate-packages-config-to-package-reference) for more details.
-
+3. Make sure `XrmTools.Meta.Attribute` NuGet package is installed.
 
 ## Creating the Plugin Class
 
 ### 1. Add a Class and Annotate it
 
-* **Create a new class**:right-click your project in Solution Explorer → **Add > Class…**
-
+* **Create a new class** - right-click your project in Solution Explorer → **Add > Class…**
 * Name it clearly (e.g., *ContactUpdatePlugin.cs*).
-
 * Make the class **partial** and inherit from `IPlugin`.
-
-* Give it a meaningful name that includes “Plugin” (this is recommended for clarity – e.g., *AccountUpdatePlugin.cs* or *ContactUpdatePlugin.cs*).
-
-* Make the class **partial** and inherit from `IPlugin`.
-
-* Add the `[Plugin]` attribute:
+* Add the `[Plugin]` attribute. You can optionally provide a description in the [Plugin] attribute if needed.
+* Add the `[Step]` attribute to declare when and how your plugin is triggered.
 
 ```csharp
 using Microsoft.Xrm.Sdk;
 using XrmTools.Meta.Attributes;
 
 [Plugin]
+[Step("Update", "contact", "firstname,lastname,description", Stages.PreOperation, ExecutionMode.Synchronous)]
 public partial class ContactUpdatePlugin : IPlugin
 {
     public void Execute(IServiceProvider serviceProvider)
@@ -48,26 +32,14 @@ public partial class ContactUpdatePlugin : IPlugin
     }
 }
 ```
-
-* Optionally, specify properties like **Description** in `[Plugin]`.
-
-### 2. Define Steps
-
-Use `[Step]` to specify when the plugin runs, on which entity and other required details:
-
-```csharp
-[Plugin]
-[Step("Update", "contact", "firstname,lastname,description", Stages.PreOperation, ExecutionMode.Synchronous)]
-public partial class ContactUpdatePlugin : IPlugin { ... }
-```
-
+In the above example:
 - Message: Operation (`"Update"`)
 - Entity: Target entity (`"contact"`)
 - Filtering Attributes: Optional, specifies fields triggering the plugin.
 - Stage: At which stage in the execution pipeline your plugin executes (`Stages.PreOperation` )
 - ExecutionMode: Synchronous vs Asynchronous.
 
-#### 3. Images (Optional)
+### 2. Images (Optional)
 
 Add `[Image]` immediately after `[Step]` to get Pre/Post Images for that step:
 
@@ -78,7 +50,7 @@ Add `[Image]` immediately after `[Step]` to get Pre/Post Images for that step:
 public partial class ContactUpdatePlugin : IPlugin { ... }
 ```
 
-#### 4. Implement Execute
+#### 3. Implement Execute
 
 Initially, add minimal logic. Detailed implementation follows after enabling code generation (Enabling Code Generation):
 
