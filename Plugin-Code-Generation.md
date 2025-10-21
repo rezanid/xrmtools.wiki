@@ -5,8 +5,8 @@ Xrm Tools leverages your plugin definitions to automatically generate boilerplat
 - Typed entities for Target/Image
 - Dependency injection
 - Utility methods for Custom APIs
-- Customizable Scriban templates
-- Single plugin registration
+- Customizable [Scriban](https://deepwiki.com/scriban/scriban) templates
+- Single-plugin registration
 
 ### How to Enable Code Generation
 
