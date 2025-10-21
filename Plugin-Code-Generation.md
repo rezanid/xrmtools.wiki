@@ -10,13 +10,13 @@ Xrm Tools leverages your plugin definitions to automatically generate boilerplat
 
 ### How to Enable Code Generation
 
-#### 1. Enable Generation
+#### 1. Enable code generation
 
 Right-click your plugin class file → **Enable Xrm Plugin Code Generation** to enable.
 
 <img src=".media/screenshots/plugin-codegen-enable.png" alt="Screenshot of context menu in Visual Studio showing Set as definition... highlighted in the list." width=350 />
 
-#### 2. Save to Trigger
+#### 2. Save, to generate code
 
 Upon saving (`Ctrl+S`), Xrm Tools generates:
 
