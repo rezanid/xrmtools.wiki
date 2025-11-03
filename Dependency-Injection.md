@@ -61,7 +61,7 @@ Do **not** add setters or write to fields for dependency values. The generator d
 
 ### `DependencyAttribute`
 
-- **[Dependency]** – Mark a **getter‑only** property that represents a service you want to consume. The getter should call `Di<YourPlugin>.Require<TService>()` (or `TryGet<TService>(out var)` if optional).
+- **[Dependency]** – Mark a **getter‑only** property that represents a service you want to consume. The getter should call `Require<T>()` (or `TryGet<T>(out var _)` if optional).
 
 ### `DependencyConstructorAttribute`
 
@@ -69,7 +69,19 @@ Do **not** add setters or write to fields for dependency values. The generator d
 
 ### `DependencyProviderAttribute`
 
-- **[DependencyProvider]** – Mark a **getter‑only** property that exposes an externally provided instance to the graph (advanced override). The getter should return a value from `Di<YourPlugin>.TryGet<T>(out var value)`; if no override is provided in the scope it returns `null` and the generator falls back to the default resolution.
+- **[DependencyProvider]** – Mark a **getter‑only** property that exposes an externally provided instance to the graph. Apply this attribute on a property when you need your own custom logic to provide a dependency. Example:
+```csharp
+[Dependency]
+IOrganizationServiceFactory { get => Requrie<IOrganizationServiceFactory>(); }
+
+[DependencyProvider]
+IOrganizationService OrganizationService
+{
+    get => TryGet<IOrganizationService>(out var service)
+        ? service
+        : Set(OrgServiceFactory.Create(null));
+}
+```
 
 ### `SingletonAttribute` Not Supported Yet
 
