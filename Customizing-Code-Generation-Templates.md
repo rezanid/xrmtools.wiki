@@ -75,8 +75,8 @@ By reviewing the default templates you can learn a lot about the available value
 
 You might want to know what data is available for your template to generate code. You can easily ask Xrm Tools to store the input model as a JSON file beside your input file. To do so:
 
-1. Go to Tools menu and select ":gear: Options..."
-2. Scroll all the way down to the bottom and find Xrm Tools (or your could just type).
+1. Go to Tools menu and select :gear: **Options...**
+2. Scroll all the way down to the bottom and find Xrm Tools (or you could just type).
 3. Increase the logging level to "Trace".
 
 By increasing the logging level to Trace, each time you save a plugin or entities file, a JSON file will be generated that represent the in-memory model injected to your plugin.
