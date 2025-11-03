@@ -12,12 +12,16 @@ Xrm Tools is a Visual Studio extension that simplifies plugin development for Mi
 
 Xrm Tools **does not impose any particular framework or base class** for your plugins – you can structure your code as you wish. The only requirement is to use certain attributes in your code to declaratively specify plugin registration details (and optionally to enable advanced features like dependency injection). These attributes are *design-time annotations* and have no effect on the actual runtime behavior of your plugin assemblies. 
 
-To get started, see:
+To get started, read:
 
 * [Installation and Setup](installation-and-setup)
 * [Writing a Plugin](writing-a-plugin)
 * [Writing a Custom API](writing-a-custom-api)
 * [Metadata Attributes](metadata-attributes)
+
+of watch:
+* [Writing a Hello World Plugin](https://www.youtube.com/watch?v=6E2AE8vrEbI)
+* [Enabling Code Generation and Dependency Injection](https://www.youtube.com/watch?v=C6XR08AckP0)
 
 ## FAQ
 
