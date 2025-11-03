@@ -8,10 +8,10 @@
 
 ## How It Works
 
-**TL;DR:** Declare *getter‑only* properties with `[Dependency]` / `[Singleton]` that read from the per‑execution scope, then call `using (CreateScope(serviceProvider)) { … }` at the top of `Execute` and use your properties inside the block.
+**TL;DR:** Declare *getter‑only* properties with `[Dependency]` that read from the per‑execution scope, then call `using (CreateScope(serviceProvider)) { … }` at the top of `Execute` and use your properties inside the block.
 
 ### 1) Declare dependency properties (getter‑only)
-Properties are **non‑private, getter‑only**. The getter should call `Di<YourPlugin>.Require<T>()` (or `Di<YourPlugin>.TryGet<T>(out var _)`) to read from the current per‑execution scope.
+Properties are **non‑private, getter‑only**. The getter should call `Require<T>()` (or `TryGet<T>(out var _)`) to read from the current per‑execution scope.
 
 ```csharp
 [Plugin]
