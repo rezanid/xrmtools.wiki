@@ -19,7 +19,7 @@ To get started, read:
 * [Writing a Custom API](writing-a-custom-api)
 * [Metadata Attributes](metadata-attributes)
 
-of watch:
+or watch:
 * [Writing a Hello World Plugin](https://www.youtube.com/watch?v=6E2AE8vrEbI)
 * [Enabling Code Generation and Dependency Injection](https://www.youtube.com/watch?v=C6XR08AckP0)
 
