@@ -79,7 +79,7 @@ IOrganizationService OrganizationService
 {
     get => TryGet<IOrganizationService>(out var service)
         ? service
-        : Set(OrgServiceFactory.Create(null));
+        : Set(OrgServiceFactory.CreateOrganizationService(null));
 }
 ```
 
@@ -96,11 +96,12 @@ public interface IBusinessService
 public sealed class MyBusinessService : IBusinessService
 {
   private readonly ITracingService _tracing;
-  private readonly IOrganizationServiceFactory _orgFactory
-  MyBusinessService(ITracingService tracing, IOrganizationServiceFactory orgFactory)
+  private readonly IOrganizationService _orgService
+
+  MyBusinessService(ITracingService tracing, IOrganizationService orgService)
   {
     _tracing = tracing;
-    _orgFactory = orgFactory;
+    _orgService = orgService;
   }
     
   public DoWork(Entity entity)
@@ -118,14 +119,16 @@ using Microsoft.Xrm.Sdk;
 [Plugin]
 [Step(...)]
 public sealed class SamplePlugin : IPlugin
-{ 
+{
+    [Dependency]
+    public IOrganizationServiceFactory OrganizationServiceFactory { get => Require<IOrganizationServiceFactory>(); }
+    
     [DependencyProvider]
-    public IOrganizationServiceFactory OrganizationServiceFactory
+    public IOrganizationService OrganizationService
     {
-        get => TryGet<IOrganizationServiceFactory>(out var organizationService)
-            ? organizationService
-            : Set(Require<IServiceProvider>().GetService(
-              	typeof(IOrganizationServiceFactory)) as IOrganizationServiceFactory);
+        get => TryGet<IOrganizationService>(out var service)
+            ? service
+            : Set(OrganizationServiceFactory.CreateOrganizationService(null));
     }
 
     [Dependency]
@@ -147,7 +150,7 @@ public sealed class SamplePlugin : IPlugin
 
 ## Named Dependencies
 
-Dependencies can be named as well. This can be useful when you need two or more different flavors of the same time. For example two instances of IOrganizationService, one representing current user and the other the system user. `Set` and `Require` methods and `[Dependency]` and `[DependencyProvider]` can all accept names for this purpose.
+Dependencies can be named as well. This can be useful when you need different flavors of the same type. For example two instances of IOrganizationService, one representing current user and the other the system user. `Set` and `Require` methods and `[Dependency]` and `[DependencyProvider]` can all accept names for this purpose.
 
 ### Example - named dependencies
 
@@ -156,20 +159,23 @@ Dependencies can be named as well. This can be useful when you need two or more 
 [Step(...)]
 public sealed class SamplePlugin : IPlugin
 {
-    public IOrganizationServiceFactory OrgServiceFactory
+    [Dependency]
+    public IOrganizationServiceFactory OrganizationServiceFactory { get => Require<IOrganizationServiceFactory>(); }
+    
+    [DependencyProvider]
+    public IOrganizationService OrganizationService
     {
-        get => TryGet<IOrganizationServiceFactory>(out var organizationService)
-            ? organizationService
-            : Set(Require<IServiceProvider>().GetService(
-              	typeof(IOrganizationServiceFactory)) as IOrganizationServiceFactory);
+        get => TryGet<IOrganizationService>(out var service)
+            ? service
+            : Set(OrganizationServiceFactory.CreateOrganizationService(null));
     }
-  
-		[DependencyProvider("User")]
+
+    [DependencyProvider("User")]
     public IOrganizationService UserOrgService
     {
       get => TryGet<IOrganizationService>(out var service)
         ? service
-        : Set(OrgServiceFactory.CreateOrganizationService(Context.UserId));
+        : Set(OrganizationServiceFactory.CreateOrganizationService(Context.UserId));
     }
       
     [DependencyProvider("System")]
