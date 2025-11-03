@@ -119,7 +119,7 @@ using Microsoft.Xrm.Sdk;
 [Step(...)]
 public sealed class SamplePlugin : IPlugin
 { 
-		[DependencyProvider]
+    [DependencyProvider]
     public IOrganizationServiceFactory OrganizationServiceFactory
     {
         get => TryGet<IOrganizationServiceFactory>(out var organizationService)
