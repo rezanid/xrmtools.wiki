@@ -171,21 +171,13 @@ public sealed class SamplePlugin : IPlugin
     }
 
     [DependencyProvider("User")]
-    public IOrganizationService UserOrgService
+    public IOrganizationService UserOrganizationService
     {
       get => TryGet<IOrganizationService>(out var service)
         ? service
         : Set(OrganizationServiceFactory.CreateOrganizationService(Context.UserId));
     }
       
-    [DependencyProvider("System")]
-    public IOrganizationService SysOrgService
-    {
-      get => TryGet<IOrganizationService>(out var service)
-        ? service
-        : Set(OrgServiceFactory.CreateOrganizationService());
-    }
-
     [Dependency]
     protected IContactBusinessService MyBusinessService
     {
@@ -205,40 +197,51 @@ public sealed class SamplePlugin : IPlugin
 
 ## Example - using base classes
 
-It is common to abstract common functionality into a base class and let the plugin types inherit the base class. All inherited plugins will have to the dependency providers in the base class. 
-
-> [!Note]
->
-> By addinng a few helper methods and your common dependency providers to the base class you can make your plugin types cleaner.
+It is common to abstract common functionality into a base class and let the plugin types inherit the base class. All inherited plugins can benefit from the dependencies and dependency providers in the base class.
 
 ```csharp
 public class PluginBase<TPlugin> : IPlugin where TPlugin : PluginBase<TPlugin>
 {
-  
-  [DependencyProvider]
-  public ITracingService TracingService
-  {
-    get => TryGet<ITracingService>(out var tracingService)
-        ? tracingService
-        : Set(Require<IServiceProvider>().GetService(
-            typeof(ITracingService)) as ITracingService);
-  }
+    [Dependency]
+    ITracingService Tracing { get => Require<ITracingService>(); }
 
-  public void Execute(IServiceProvider serviceProvider)
-  {
-    try
+    [Dependency]
+    public IOrganizationServiceFactory OrganizationServiceFactory 
     {
-      InternalExecute(serviceProvider);
+        get => Require<IOrganizationServiceFactory>();
     }
-    catch (InvalidPluginExecutionException)
+    
+    [DependencyProvider]
+    public IOrganizationService OrganizationService
     {
-      throw;
+        get => TryGet<IOrganizationService>(out var service)
+            ? service
+            : Set(OrganizationServiceFactory.CreateOrganizationService(null));
     }
-    catch (Exception ex)
+
+    [DependencyProvider("User")]
+    public IOrganizationService UserOrganizationService
     {
-      TracingService.Trace("Unhandled Exception: " + ex.ToString());
-        throw new InvalidPluginExecutionException(
-          "Something went wrong! " + ex.ToString(), ex);
+      get => TryGet<IOrganizationService>(out var service)
+        ? service
+        : Set(OrganizationServiceFactory.CreateOrganizationService(Context.UserId));
+    }
+
+    public void Execute(IServiceProvider serviceProvider)
+    {
+        try
+        {
+            InternalExecute(serviceProvider);
+        }
+        catch (InvalidPluginExecutionException)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+             Tracing.Trace("Unhandled Exception: " + ex.ToString());
+             throw new InvalidPluginExecutionException(
+                 "Something went wrong! " + ex.ToString(), ex);
     }
   }
   
@@ -252,14 +255,14 @@ public class PluginBase<TPlugin> : IPlugin where TPlugin : PluginBase<TPlugin>
   // they will not be generated in the code-behind of your plugins
   // hence keeping them less cluttered.
   protected static T Require<T>()
-    => DependencyScope<CleanAccountPostOperation>.Current.Require<T>();
+    => DependencyScope<TPlugin>.Current.Require<T>();
   protected static T Require<T>(string name)
-    => DependencyScope<CleanAccountPostOperation>.Current.Require<T>(name);
+    => DependencyScope<TPlugin>.Current.Require<T>(name);
 
   protected static bool TryGet<T>(out T instance)
-    => DependencyScope<CleanAccountPostOperation>.Current.TryGet(out instance);
+    => DependencyScope<TPlugin>.Current.TryGet(out instance);
   protected static bool TryGet<T>(string name, out T instance)
-    => DependencyScope<CleanAccountPostOperation>.Current.TryGet(name, out instance);
+    => DependencyScope<TPlugin>.Current.TryGet(name, out instance);
 
   protected static T Set<T>(T instance)
     => DependencyScope<CleanAccountPostOperation>.Current.Set(instance);
@@ -292,7 +295,7 @@ public sealed class SamplePlugin : PluginBase<SamplePlugin>, IPlugin
         {
             // Use dependency properties inside the scope
             MyBusinessService.DoWork(Target);
-            TracingService.Trace("Work has been done successfully.")
+            Tracing.Trace("Work has been done successfully.")
         }
     }
 }
@@ -300,12 +303,11 @@ public sealed class SamplePlugin : PluginBase<SamplePlugin>, IPlugin
 
 ## Best Practices
 
-- **Always call `CreateScope` at the start of `Execute`.** Use the `using` pattern to ensure everything is disposed at the end of execution.
+- **Always call `CreateScope` at the start of `Execute`.** Use the `using` pattern.
 - **Only access `[Dependency]` properties inside the `using (CreateScope(...)) { ... }` block.**
-- **Do not add setters or instance fields** for dependencies; let the generator wire everything into the per-execution scope.
-- **Keep plugins lean.** Put business logic into separate handler or service classes that receive their dependencies through constructors. This makes them fully unit-testable.
+- **Do not add setters or instance fields** for dependencies; let the generator wire everything into the per-execution dependency scope.
+- **Keep plugins lean.** Put business logic in separate handler or service classes that receive their dependencies through constructors. This makes them fully unit-testable.
 - **Use `[DependencyProvider]`** only for advanced overrides; otherwise rely on generated resolution.
-- **Use `[Singleton]`** sparingly, only for immutable or thread-safe components like caches.
 
 ## Read Next
 
