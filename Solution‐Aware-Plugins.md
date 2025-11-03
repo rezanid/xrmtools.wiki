@@ -10,3 +10,8 @@ using XrmTools.Meta.Attributes;
 [assembly: Solution("Test")]
 
 ```
+
+## Read Next:
+
+* [Writing a Plugin](Writing-a-Plugin)
+* [Metadata Attributes](metadata-attributes)
