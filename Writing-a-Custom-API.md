@@ -123,7 +123,7 @@ When you save this file, Xrm Tools will generate:
 
 Then, registering this via right-click will not only add the plugin assembly and type but also define the Custom API in Dataverse (creating the Custom API record, request parameters, response properties, etc., under the covers). The result is that your Custom API can immediately be called (for example via a client application or cloud flow) as “test_AssignParty”.
 
->  [!Note] 
+>  [!NOTE] 
 >
 > Custom APIs in Dataverse have many possible settings (like bound/unbound, privilege requirements, etc.). Xrm Tools’ `[CustomApi]` attribute exposes many of these as properties you can set (e.g., `BoundEntityLogicalName` if BindingType is Entity, `ExecutePrivilegeName`, etc.). Set them as needed for your scenario. If you don’t specify, it uses defaults (e.g., no special privileges required beyond standard, etc.).
 
