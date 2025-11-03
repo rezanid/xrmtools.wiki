@@ -83,10 +83,6 @@ IOrganizationService OrganizationService
 }
 ```
 
-### `SingletonAttribute` Not Supported Yet
-
-- **[Singleton]** – (Optional) Place alongside `[Dependency]` to indicate that the dependency is a long‑lived singleton (thread‑safe/immutable). The generator will resolve it from the singleton cache and still place it into the per‑execution scope for easy access.
-
 ## Examples
 
 Let's assume we have a business logic service like the following.
