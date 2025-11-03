@@ -129,7 +129,7 @@ Then, registering this via right-click will not only add the plugin assembly and
 
 > [!NOTE]
 >
-> If you need your plugin registrations to be in a specific solution other thant the preferred solution of the environment, you can add a `assembly: [Solution("Your-Solution-Unique-Name")]`. Read more about it in [Solution Aware Plugins](solution‐aware-plugins).
+> If you need your plugin registrations to be in a specific solution other than the preferred solution of the environment, you can add a `assembly: [Solution("Your-Solution-Unique-Name")]` to your `AssemblyInfo.cs` or any other `.cs` so all your plugins are assigned to any solution you like. Read more about it in [Solution Aware Plugins](solution‐aware-plugins).
 
 ## Read Next
 
