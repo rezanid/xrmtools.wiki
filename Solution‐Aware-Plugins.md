@@ -19,4 +19,4 @@ using XrmTools.Meta.Attributes;
 ## Read Next:
 
 * [Writing a Plugin](Writing-a-Plugin)
-* [Metadata Attributes](metadata-attributes)
+* [Registration Attributes](registration-attributes)
