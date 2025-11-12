@@ -1,4 +1,4 @@
-**Xrm Tools provides a simple, fast, and reflection-free Dependency Injection (DI) system** for Dataverse plugins. It achieves this via code generation and attributes, ensuring that no reflection is needed at runtime and keeping plugin execution efficient. Make sure you have read [Dependency Injection](Dependency-Injection) to understand how the mechanism works.
+**Xrm Tools provides a simple, fast, and reflection-free Dependency Injection (DI)** for Dataverse plugins. It achieves this via code generation and attributes, ensuring that no reflection is needed at runtime and keeping plugin execution efficient. Make sure you have read [Dependency Injection](Dependency-Injection) to understand how the mechanism works.
 
 As you may already know, configuration and secure configuration is passed to plugins through constructor methods by Power Platform. To receive them you will need a constructor in your plugin to receive two string parameters.
 
