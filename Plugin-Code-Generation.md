@@ -76,5 +76,5 @@ After implementation, deploy your plugin via **[Register Plugin(s)](registering-
 
 - [Dependency Injection](Dependency-Injection)
 - [Writing a Custom API](writing-a-custom-api)
-- [Metadata Attributes](metadata-attributes)
+- [Registration Attributes](registration-attributes)
 - [Creating a Plugin with Xrm Tools](Writing-a-Plugin)
