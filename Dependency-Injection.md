@@ -10,12 +10,44 @@
 If you prefer you can watch the following walkthrough video in YouTube:
 [How to Use Dependency Injection in Power Platform Plugins](https://youtu.be/lceVNZ6MDzI)
 
-## How It Works
+## How to use Dependency Injection
 
-**TL;DR:** Declare *getter‑only* properties with `[Dependency]` that read from the per‑execution scope, then call `using (CreateScope(serviceProvider)) { … }` at the top of `Execute` and use your properties inside the block.
+1. Enable Plugin Code Generation.
+2. Declare a dependency property (getter-only).
+3. Create a dependency scope in `Execute`.
 
-### 1) Declare dependency properties (getter‑only)
-Properties are **non‑private, getter‑only**. The getter should call `Require<T>()` (or `TryGet<T>(out var _)`) to read from the current per‑execution scope.
+### 1) Enable Plugin Code Generation
+If you haven't already, you need to right-click on your plugin file in the Solution Explorer and "Enable Plugin Code Generation".
+
+### 2) Declare a dependency property (getter‑only)
+In your plugin, create a get-only property and in the `get` method, call either of `Require<T>()` or `TryGet<T>(out var instance)`. Both of these methods get the desired type from the current dependency scope. The only difference is that `Require` will throw an exception if it 
+doesn't find the requested type, but `TryGet` will return `false`.
+
+```csharp
+[Dependency]
+public ITracingService Tracing
+{
+    get => Require<ITracingService>();
+}
+
+[Dependency]
+public IMyCustomService MyService
+{
+    get => Require<IMyCustomService>();
+}
+```
+
+
+> [!Note]
+> You can ask for any native service of Power Platform available to plugins or your own custom types in dependency properties.
+
+### 3) Create a dependency scope in Execute
+
+Call `CreateScope(serviceProvider)` at the start of `Execute` and wrap the logic that needs any dependency in a `using` block. This creates a **per‑execution scope** and disposes it at the end of the pipeline run.
+
+### Example 1:
+
+In the following example `MyPlugin` is asking for `ITracingService` and `IPluginExecutionContext` dependencies.
 
 ```csharp
 [Plugin]
@@ -23,13 +55,13 @@ Properties are **non‑private, getter‑only**. The getter should call `Require
 public sealed class MyPlugin : IPlugin
 {
     [Dependency]
-    protected ITracingService Trace
+    public ITracingService Trace
     { 
       	get => Require<ITracingService>(); 
     }
 
     [Dependency]
-    protected IPluginExecutionContext Context
+    public IPluginExecutionContext Context
     { 
       	get => Require<IPluginExecutionContext>();
     }
@@ -46,22 +78,167 @@ public sealed class MyPlugin : IPlugin
 }
 ```
 
-### 2) Start a scope in `Execute`
+## Custom Instantiation
 
-Call `CreateScope(serviceProvider)` at the very start of `Execute` and wrap the rest of your logic in a `using` block. This creates a **per‑execution scope** and disposes it at the end of the pipeline run.
+Some times you need to provide dependencies using your own custom logic. For example, if you have a dependency on IOrganizationService, to obtain it, you should call `Create` method of `IOrganizationServiceFactory`. For these scenarios you should apply `[DependencyProvider]` instead of `[Dependency]` on your properties.
 
-### 3) No setters, no instance fields
-Do **not** add setters or write to fields for dependency values. The generator does **not** assign into your plugin instance. All values live in the per‑execution scope and are read via the getters above.
+### Example 2:
+
+In the following example `MyPlugin` is providing an `IOrganizationService` that impersonates the SYSTEM user.
+
+```csharp
+[Plugin]
+[Step(...)]
+public sealed class MyPlugin : IPlugin
+{
+    [Dependency]
+    public IOrganizationServiceFactory OrganizationServiceFactory
+    { 
+      	get => Require<IOrganizationServiceFactory>(); 
+    }
+
+    [DependencyProvider]
+    public IOrganizationService SystemOrganizationService
+    { 
+      	get => TryGet<IOrganizationService>(out var instance)
+            ? instance
+            : Set<IOrganizationService>(OrganizationServiceFactory.Create(null));
+    }
+
+    public void Execute(IServiceProvider serviceProvider)
+    {
+        using (CreateScope(serviceProvider))
+        {
+            // Safe to use dependency properties here
+            // ...
+        }
+    }
+}
+
+```
+
+## Named Dependencies
+
+Some times you need to provide different instances for the same type of dependency. For example you might need an `IOrganizationService` that impersonates the SYSTEM user and another that impersonates the current user. For these scenarios you will need to assign a name to the dependency provider and refer to the same name in your dependency.
+
+### Example 3:
+
+In the following example `MyPlugin` is providing an `IOrganizationService` that impersonates the SYSTEM user and another instance of `IOrganizationService` that impersonates the current user.
+
+```csharp
+[Plugin]
+[Step(...)]
+public sealed class MyPlugin : IPlugin
+{
+    [Dependency]
+    public IPluginExecutionContext ExecutionContext
+    {
+        get => Require<IOrganizationServiceFactory>();
+    }
+
+    [Dependency]
+    public IOrganizationServiceFactory OrganizationServiceFactory
+    { 
+      	get => Require<IOrganizationServiceFactory>(); 
+    }
+
+    [DependencyProvider]
+    public IOrganizationService SystemOrganizationService
+    { 
+      	get => TryGet<IOrganizationService>(out var instance)
+            ? instance
+            : Set<IOrganizationService>(OrganizationServiceFactory.Create(null));
+    }
+
+    [DependencyProvider("User")]
+    public IOrganizationService CurrentOrganizationService
+    { 
+      	get => TryGet<IOrganizationService>(out var instance)
+            ? instance
+            : Set<IOrganizationService>(OrganizationServiceFactory.Create(ExecutionContext.CurrentUserId));
+    }
+
+    public void Execute(IServiceProvider serviceProvider)
+    {
+        using (CreateScope(serviceProvider))
+        {
+            // Safe to use dependency properties here
+            // ...
+        }
+    }
+}
+
+```
+
+## Custom Services as Dependencies
+
+Xrm Tools can create instances of your custom services as well and it will hold on to them until the dependency scope is active. If you service needs other services in its constructor, those dependencies will be passed to it when a new instance is being created.
+
+## Example 4:
+
+In the following example `MyPlugin` is asking for a custom dependency of type `ICustomService`.
+
+```csharp
+[Plugin]
+[Step(...)]
+public sealed class MyPlugin : IPlugin
+{
+    [Dependency]
+    public ICustomService MyCustomService
+    {
+        get => Require<ICustomService>();
+    }
+
+    public void Execute(IServiceProvider serviceProvider)
+    {
+        using (CreateScope(serviceProvider))
+        {
+            // Safe to use dependency properties here
+            // ...
+            MyCustomService.DoWork();
+        }
+    }
+}
+
+public interface ICustomService
+{
+    void DoWork();
+}
+
+public MyFancyService : ICustomService
+{
+    private readonly ITracingService tracing;
+
+    MyFancyService(ITracingService tracingService)
+    {
+        tracing = tracingService;
+    }
+    
+    public void DoWork()
+    {
+        tracing.Trace("Worked!");
+    }
+}
+
+```
+
+## Disambiguating Constructors
+
+When a dependency has more than one constructor, Dependency Injection will use the constructor with least number of parameters. To make sure 
+the Dependency Injection uses the constructor that you want it to use, always apply `[DependencyConstructor]` to your constructor.
+
+
 
 ## Some notes and best practices for the DI system:
 
+- One advantage of design-time dependency injection is that you can see how your dependency graph will be built before the run-time. Make sure you always check the code-behind of your plugin to ensure the dependency graph is built how you want it.
+
 - The generated scope creation code uses **only static, compile-time knowledge**. There is no runtime scanning of types; this makes it very fast.
-- Currently you can't mix property scope creation and constructor scope creation, but your dependencies can require other types in their constructor that will be passed to them. For instance, a dependency class might require an IServiceProvider in its constructor (which Xrm Tools will pass) and also another argument of type ITracingService.
-- Marking a base class property with `[DependencyProvider]` is a convenient way to supply common services (like a cached HttpClient or a pre-initialized BusinessLogicService) to all derived plugins.
-- If you need special logic for resolving a particular type, you can customize the DI code generation template (this is an advanced scenario covered in **Extensibility** under Advanced Topics).
+- The code generated by dependency injection is standard C# code and follows the best practices. It does not need any external assemblies to run and will continue to work even if you uninstall Xrm Tools extension from Visual Studio.
+- You can also receive Config and SecureConfig in the constructor of your services are dependencies. To know more, read [Using Config and SecureConfig in Dependencies](Using-Config-and-SecureConfig-in-Dependencies).
 - Constructor scope creation is not supported in the Plugin class or its base class. The reason this is not supported is to keep the plugins stateless. It is not guaranteed in Power Platform to instantiate plugins in every request and they might get cached and reused for multiple requests even between multiple users. To read more about best practices make you sure you have read [Best practices and guidance regarding plug-in and workflow development for Microsoft Dataverse](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/best-practices/business-logic/)
 
-## DI Attributes Summary
+## DI Attributes List
 
 ### `DependencyAttribute`
 
@@ -73,19 +250,7 @@ Do **not** add setters or write to fields for dependency values. The generator d
 
 ### `DependencyProviderAttribute`
 
-- **[DependencyProvider]** – Mark a **getter‑only** property that exposes an externally provided instance to the graph. Apply this attribute on a property when you need your own custom logic to provide a dependency. Example:
-```csharp
-[Dependency]
-IOrganizationServiceFactory { get => Requrie<IOrganizationServiceFactory>(); }
-
-[DependencyProvider]
-IOrganizationService OrganizationService
-{
-    get => TryGet<IOrganizationService>(out var service)
-        ? service
-        : Set(OrgServiceFactory.CreateOrganizationService(null));
-}
-```
+- **[DependencyProvider]** – Mark a **getter‑only** property that exposes an externally provided instance to the graph. Apply this attribute on a property when you need your own custom logic to provide a dependency.
 
 ## Examples
 
