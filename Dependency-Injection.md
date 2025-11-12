@@ -8,7 +8,7 @@
 
 ## Prefer Video?
 If you prefer you can watch the following walkthrough video in YouTube:
-https://youtu.be/lceVNZ6MDzI
+[Xrm Tools Dependency Injection](https://youtu.be/lceVNZ6MDzI)
 
 ## How It Works
 
