@@ -16,6 +16,6 @@
   * [Using Base Classes for Plugins](Using-Base-Classes-for-Plugins)
   * [Dependency Injection](Dependency-Injection)
   * [Using Config and SecureConfig in Dependencies](Using-Config-and-SecureConfig-in-Dependencies)
-  * [Registration Attributes](Metadata-Attributes)
+  * [Registration Attributes](registration-attributes)
   * [Typed Entities](Typed-Entities)
   * [Customizing Code Generation Templates](Customizing-Code-Generation-Templates)
