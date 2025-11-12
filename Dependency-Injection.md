@@ -381,4 +381,4 @@ public sealed class SamplePlugin : PluginBase<SamplePlugin>, IPlugin
 - [User Config and SecureConfig in Dependencies](User-Config-and-SecureConfig-in-Dependencies)
 - [Writing a Plugin](writing-a-plugin)
 - [Writing a Custom API](writing-a-custom-api)
-- [Metadata Attributes](metadata-attributes)
+- [Registration Attributes](registration-attributes)
