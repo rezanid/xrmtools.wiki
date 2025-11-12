@@ -87,4 +87,4 @@ By increasing the logging level to Trace, each time you save a plugin or entitie
 
 ## Read Next
 
-- [Metadata Attributes](metadata-attributes)
+- [Registration Attributes](registration-attributes)
