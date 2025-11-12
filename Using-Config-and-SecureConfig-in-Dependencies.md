@@ -70,4 +70,4 @@ public class MyBusinessService : IBusinessService
 ## Read Next
 
 - [Dependency Injection](Dependency-Injection)
-- Metadata Attributes](metadata-attributes)
+- [Registration Attributes](registration-attributes)
