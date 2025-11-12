@@ -15,7 +15,7 @@ public class MyPlugin : IPlugin
 }
 ```
 
-If you assign them to properties to string properties with the names `Config` and `SecureConfig` they will receive special treatment from Dependency Injection - just like the following example.
+If you assign them to two string properties with the names `Config` and `SecureConfig` they will receive special treatment from Dependency Injection - just like the following example.
 
 ```csharp
 public class MyPlugin : IPlugin
