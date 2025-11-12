@@ -1,4 +1,4 @@
-**Xrm Tools provides a simple, fast, and reflection-free Dependency Injection (DI) system** for Dataverse plugins. It achieves this via code generation and attributes, ensuring that no reflection is needed at runtime and keeping plugin execution efficient.
+**Xrm Tools provides a simple, fast, and reflection-free Dependency Injection (DI)** for Dataverse plugins. It achieves this via code generation and attributes, ensuring that no reflection is needed at runtime and keeping plugin execution efficient.
 
 **Why use Xrm Tools’ DI model?** Some key advantages include:
 - **No Reflection** – The injected assignments are done via generated code, so there are no runtime Type lookups or Invoke calls.
