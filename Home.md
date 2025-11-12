@@ -17,7 +17,7 @@ To get started, read:
 * [Installation and Setup](installation-and-setup)
 * [Writing a Plugin](writing-a-plugin)
 * [Writing a Custom API](writing-a-custom-api)
-* [Metadata Attributes](metadata-attributes)
+* [Registration Attributes](registration-attributes)
 
 or watch:
 * [Writing a Hello World Plugin](https://www.youtube.com/watch?v=6E2AE8vrEbI)
