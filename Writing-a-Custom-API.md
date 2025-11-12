@@ -134,5 +134,5 @@ Then, registering this via right-click will not only add the plugin assembly and
 ## Read Next
 
 * [Dependency Injection](Dependency-Injection)
-* [Metadata Attributes](metadata-attributes)
+* [Registration Attributes](registration-attributes)
 * [Solution Aware Plugins](solution‐aware-plugins)
