@@ -6,6 +6,10 @@
 - **Explicit and Design-Time** – You declare dependencies with attributes, and the wiring is generated at design time. This makes it clear which services are needed and avoids hidden magic.
 - **Opt-in** – Dependency scope creation is optional. If you want to use it, you call the scope creation method in your code. You can still choose not to use DI for certain plugins or parts of code.
 
+## Prefer Video?
+If you prefer you can watch the following walkthrough video in YouTube:
+https://youtu.be/lceVNZ6MDzI
+
 ## How It Works
 
 **TL;DR:** Declare *getter‑only* properties with `[Dependency]` that read from the per‑execution scope, then call `using (CreateScope(serviceProvider)) { … }` at the top of `Execute` and use your properties inside the block.
