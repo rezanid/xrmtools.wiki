@@ -1,6 +1,6 @@
-Dataverse Custom APIs allow you to create entirely new operations (messages) with their own request/response parameters. Traditionally, setting up a Custom API involves using the Maker portal or the Plugin Registration Tool  to define the messages and parameters, then writing a plugin to handle the logic. With Xrm Tools, you can define the Custom API entirely in code, and the extension will register everything (the message, request parameters, response, and the plugin that implements it) in one go.
+Dataverse Custom APIs allow you to create entirely new operations (messages) with their own request/response parameters. Traditionally, setting up a Custom API involves using the Maker portal or the Plugin Registration Tool to define the messages and parameters, then writing a plugin to handle the logic. With Xrm Tools, you can define the Custom API entirely in code, and the extension will register everything (the message, request parameters, response, and the plugin that implements it) in one go.
 
-Writing a Custom API plugin is **very similar to writing a normal plugin**, with a few differences in the attributes used:
+Writing a Custom API plugin is very similar to writing any other plugin, with a few differences in the attributes used:
 
 1. **Define the plugin class with [CustomApi] instead of [Step]**: Start a class as you would for a plugin: make it partial, implement `IPlugin`, add `[Plugin]` on it. Then add a `[CustomApi(...)]` attribute to the class. The CustomApi attribute requires parameters to define the API, for example:
 
@@ -8,15 +8,17 @@ Writing a Custom API plugin is **very similar to writing a normal plugin**, with
    [Plugin]
    [CustomApi("new_MyCustomAPI", DisplayName = "My Custom API", BindingType = BindingTypes.Global, 
              IsFunction = false, IsPrivate = false, Description = "My Custom API")]
-   public partial class MyCustomAPIPlugin : IPlugin { ... }
+   public partial class MyCustomApiPlugin : IPlugin { ... }
    ```
 
    In this example:
 
-   - We give the Custom API a unique name `new_MyCustomAPI` (use a prefix as per your publisher).
-   - DisplayName is a friendly name.
-   - BindingType could be `Global` (not bound to a specific table), or `Entity` if you want the API to be bound to a particular table type (meaning it acts on a particular record, like an action on an Account record).
-   - We left `StepType = ProcessingStepTypes.None` (or omitted it) because for Custom APIs, there isn’t a traditional “step” in the plugin registration sense.
+   - We give the Custom API a unique name `new_MyCustomAPI` (use the prefix the publisher assigned to your solution).
+   - DisplayName is set to a friendly name.
+   - BindingType is set to `Global` (not bound to a specific table). It could be set to `Entity` if we wanted to bind the API to a particular table (meaning it acts on a particular record, like an action on an Account record).
+   - IsFunction is set to false (POST should be used to call it instead of GET).
+   - IsPrivate is set to false. This makes the API discoverable.
+   - Description is set to "My Custom API". Use Description as small documentation to explain the purpose of API.
 
 2. **Define a Request class**: Inside your plugin class, create a public nested class to represent the request, and mark it with `[CustomApiRequest]`. For example:
 
@@ -31,7 +33,7 @@ Writing a Custom API plugin is **very similar to writing a normal plugin**, with
    }
    ```
 
-   This defines two input parameters for the API: an optional string “Origin” and a required Entity “ExternalIds”. When Xrm Tools registers the Custom API, it will create corresponding request Parameter records:
+   The above example defines two input parameters for the API: an optional string “Origin” and a required Entity “ExternalIds”. When Xrm Tools registers the Custom API, it will create corresponding request Parameter records:
 
    - `Origin` (Type String, IsOptional = true)
    - `ExternalIds` (Type Entity)
