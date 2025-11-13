@@ -13,7 +13,7 @@ Writing a Custom API plugin is very similar to writing any other plugin, with a 
 
    In this example:
 
-   - We give the Custom API a unique name `new_MyCustomAPI` (use the prefix the publisher assigned to your solution).
+   - Custom API has the unique name `new_MyCustomAPI` (use the publisher prefix of your solution).
    - DisplayName is set to a friendly name.
    - BindingType is set to `Global` (not bound to a specific table). It could be set to `Entity` if we wanted to bind the API to a particular table (meaning it acts on a particular record, like an action on an Account record).
    - IsFunction is set to false (POST should be used to call it instead of GET).
