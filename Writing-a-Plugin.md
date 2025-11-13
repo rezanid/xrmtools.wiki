@@ -1,4 +1,4 @@
-Creating a new plugin with Xrm Tools is straightforward and requires minimal work to setup. Xrm Tools lets you define your entire plugin—including when it should run and what data it needs — directly in code, so you avoid switching between the code editor, Plugin Registration Tool, and web UI.
+Creating a new plugin with Xrm Tools is straightforward and requires minimal work to setup. Xrm Tools lets you define your entire plugin — including when it should run and what data it needs — directly in code, so you avoid switching between the code editor, Plugin Registration Tool, and web UI.
 
 ## Prerequisites
 
