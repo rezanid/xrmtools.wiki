@@ -35,7 +35,7 @@ Generated code is nested under your original plugin file (e.g., *ContactCreatePl
 
 #### 3. Implement Business Logic
 
-Now that you have enabled code generation for your plugin, any time you need to test it, you can just right click on the plugin file in the Solution Explorer and register it. This will build the project and deploy the assembly, but only register the current plugin.
+Now that you have enabled code generation for your plugin, any time you need to test it, you can just right click on the plugin file in the Solution Explorer and register it. This will build the project if needed and deploy the assembly, but only register the current plugin.
 
 The generated code will give your plugin a typed `Target` property. You can only access the `Target` in a using block, like the following example.
 
@@ -61,13 +61,13 @@ Each time you save, the generated code updates automatically, reflecting attribu
 
 Templates for code generation can be customized. You can customize these templates to fit more advanced scenarios or to make it easier for other developers to follow the patterns and guidelines of your team. To know more about code generation and how to customize it, read [Customizing Code Generation Templates](customizing-code-generation-templates)
 
-### Deploying and Further Reading
-
-After implementation, deploy your plugin via **[Register Plugin(s)](registering-plugins)**. If you forget to build your project, Xrm Tools will build it only if there has been a change and then deploy and register it. The change detection relies on Visual Studio's internal services and is reliable.
-
 ### Assign Plugins to a Power Platform Solution
 
 I strongly recommend that you create a solution for all your customizations and plugins before you start. Once you have a solution in your development environment, you can assign all the plugins within a project to the solution using `[assembly: Solution("Your-Solution-Unique-Name")]`. Refer to [Solution-Aware-Plugins](Solution-Aware-Plugins)
+
+### Deploying and Further Reading
+
+After implementation, deploy your plugin via **[Register Plugin(s)](registering-plugins)**. If you forget to build your project, Xrm Tools will build it only if there has been a change and then deploy and register it. The change detection relies on Visual Studio's internal services and is reliable.
 
 #### Read Next:
 
