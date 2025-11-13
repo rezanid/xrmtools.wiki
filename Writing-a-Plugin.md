@@ -2,7 +2,7 @@ Creating a new plugin with Xrm Tools is straightforward and requires minimal wor
 
 ## Prerequisites
 
-Ensure you've completed the [Getting Started](Getting-Started); as a reminder: 
+Make sure you've completed the [Getting Started](Getting-Started); as a reminder: 
 
 1. Set the **Current Environment** in Visual Studio.
 3. Make sure `XrmTools.Meta.Attribute` NuGet package is installed.
