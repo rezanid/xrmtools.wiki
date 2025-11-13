@@ -1,8 +1,10 @@
-Dataverse Custom APIs allow you to create entirely new operations (messages) with their own request/response parameters. Traditionally, setting up a Custom API involves using the Maker portal or the Plugin Registration Tool to define the messages and parameters, then writing a plugin to handle the logic. With Xrm Tools, you can define the Custom API entirely in code, and the extension will register everything (the message, request parameters, response, and the plugin that implements it) in one go.
+Custom APIs allow you to create your own APIs in Dataverse. You can call them from almost everywhere inside and outside of Power Platform.  Read more about them in [the official documentation](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/custom-api).
 
-Writing a Custom API plugin is very similar to writing any other plugin, with a few differences in the attributes used:
+Traditionally, setting up a Custom API involves using the Maker portal or the Plugin Registration Tool to define the messages and parameters, then writing a plugin to handle the logic. With Xrm Tools, you can define the Custom API entirely in code, and the extension will register everything (the message, request parameters, response, and the plugin that implements it) in one go.
 
-1. **Define the plugin class with [CustomApi] instead of [Step]**: Start a class as you would for a plugin: make it partial, implement `IPlugin`, add `[Plugin]` on it. Then add a `[CustomApi(...)]` attribute to the class. The CustomApi attribute requires parameters to define the API, for example:
+With Xrm Tools Writing a Custom API is very similar to writing any other plugin, with a few differences in the attributes used:
+
+1. **Define the plugin class with [Plugin] and [CustomApi]**: Start a class as you would for a plugin: make it partial, implement `IPlugin`, add `[Plugin]` on it. Then add a `[CustomApi(...)]` attribute to the class. The CustomApi attribute requires parameters to define the API, for example:
 
    ```csharp
    [Plugin]
@@ -35,10 +37,13 @@ Writing a Custom API plugin is very similar to writing any other plugin, with a 
 
    The above example defines two input parameters for the API: an optional string “Origin” and a required Entity “ExternalIds”. When Xrm Tools registers the Custom API, it will create corresponding request Parameter records:
 
-   - `Origin` (Type String, IsOptional = true)
-   - `ExternalIds` (Type Entity)
+   - `Origin` (Type: String, IsOptional: true)
+   - `ExternalIds` (Type: Entity)
 
    You can use many Dataverse-supported types for parameters: primitive types (string, int, bool, etc.), Entity, EntityReference, EntityCollection, Money, OptionSetValue, etc. Use nullable (Type?) to indicate optional.
+
+> [!NOTE]
+> You need to set the <LangVersion> of your project to 8.0 or higher to be able to use nullable annotation (question mark) for reference types like `string` or `EntityReference` otherwise you can make a request parameter optional by adding a `[RequestInputParameter]` on it.
 
 3. **Define a Response class** (if your API returns data): Similarly, define a nested class with `[CustomApiResponse]`:
 
@@ -55,7 +60,7 @@ Writing a Custom API plugin is very similar to writing any other plugin, with a 
 
    Just like other plugins, you can use depdendency injection attributes here as well.
 
-4. **Generate code and register**: As with normal plugins, you would enable "Plugin code generation" for this file and save to generate code. The codegen will also create the `GetRequest` and `SetResponse` methods, so you can easily read request parameters and set output parameters. Once generated, you can build and use **Register Plugin(s)** to deploy this Custom API. Xrm Tools will create the Custom API entry and hook up your plugin to it automatically.
+4. **Generate code and register**: As with other plugins, you can enable "Plugin code generation" for yourCustom API and save to generate code. The codegen will also create the `GetRequest` and `SetResponse` methods, so you can easily read request parameters and set output parameters. Once generated, you can build and use **Register Plugin(s)** to deploy the Custom API. Xrm Tools will create the Custom API entry and hook up your plugin to it automatically.
 
 ### Example
 
