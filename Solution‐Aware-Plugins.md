@@ -13,7 +13,7 @@ using XrmTools.Meta.Attributes;
 
 ```
 
-> [Note!]
+> [!NOTE]
 > The IntelliSense will help you find the name of the solution from the current environment. Start typing `[assembly: Solution("` and the code completion will show up with the list of environments to choose from.
 
 ## Read Next:
