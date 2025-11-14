@@ -2,9 +2,17 @@ Custom APIs allow you to create your own APIs in Dataverse. You can call them fr
 
 Traditionally, setting up a Custom API involves using the Maker portal or the Plugin Registration Tool to define the messages and parameters, then writing a plugin to handle the logic. With Xrm Tools, you can define the Custom API entirely in code, and the extension will register everything (the message, request parameters, response, and the plugin that implements it) in one go.
 
-With Xrm Tools Writing a Custom API is very similar to writing any other plugin, with a few differences in the attributes used:
+## Defining a Custom API
 
-1. **Define the plugin class with [Plugin] and [CustomApi]**: Start a class as you would for a plugin: make it partial, implement `IPlugin`, add `[Plugin]` on it. Then add a `[CustomApi(...)]` attribute to the class. The CustomApi attribute requires parameters to define the API, for example:
+With Xrm Tools Writing a Custom API is very similar to [writing any other plugin](Writing-a-Plugin), with a few differences in the attributes used:
+
+1. [Define the plugin](#1.-Define-the-Plugin)
+2. [Define a Request class](#2.-Define-a-Request-class)
+3. [Define a Response class](#3.-Define-a-Response-class)
+
+### 1. Define the Plugin
+
+To write a Custom API, just like a plugin, you will first define a class, make it partial, implement `IPlugin`, add `[Plugin]` on it. Then add a `[CustomApi(...)]` attribute to the class. The `CustomApi` attribute requires parameters to define the API, for example:
 
    ```csharp
    [Plugin]
@@ -22,92 +30,133 @@ With Xrm Tools Writing a Custom API is very similar to writing any other plugin,
    - IsPrivate is set to false. This makes the API discoverable.
    - Description is set to "My Custom API". Use Description as small documentation to explain the purpose of API.
 
-2. **Define a Request class**: Inside your plugin class, create a public nested class to represent the request, and mark it with `[CustomApiRequest]`. For example:
+## 2. Define a Request class
 
-   ```csharp
-   public const string Description = "Assigns a party and returns an ID.";
-   
-   [CustomApiRequest]
-   public class AssignRequest
-   {
-       public string? Origin { get; set; }  // optional parameter (nullable)
-       public Entity ExternalIds { get; set; } 
-   }
-   ```
+To define the request parameters of your API, you will need to create a public class **inside your plugin class** and add `[CustomApiRequest]` attribute on it. All the properties of this class will become request parameters when you register your API. For example:
 
-   The above example defines two input parameters for the API: an optional string “Origin” and a required Entity “ExternalIds”. When Xrm Tools registers the Custom API, it will create corresponding request Parameter records:
+```csharp
+[CustomApiRequest]
+public class AssignLocationRequest
+{
+   // Latitude and Longitude are both optional, hence nullable.
+   public double? Latitude { get; set; }
+   public double? Longitude { get; set; }
+   public Entity Address { get; set; }
+   public EntityReference Target { get; set; } 
+}
+```
 
-   - `Origin` (Type: String, IsOptional: true)
-   - `ExternalIds` (Type: Entity)
+The above example translates to four input parameters for the API. When Xrm Tools registers the Custom API, it will create corresponding request Parameters:
 
-   You can use many Dataverse-supported types for parameters: primitive types (string, int, bool, etc.), Entity, EntityReference, EntityCollection, Money, OptionSetValue, etc. Use nullable (Type?) to indicate optional.
+ - `Latitude` (Type: Float, IsOptional: true)
+ - `Longitude` (Type: Float, IsOptional: true)
+ - `Address` (Type: Entity)
+ - `Target` (Type: EntityReference)
+
+You can use many Dataverse-supported types for parameters: primitive types (string, int, bool, etc.), Entity, EntityReference, EntityCollection, Money, OptionSetValue, etc. Use nullable (Type?) to indicate optional. To know the full list of types that you can use and their mapping read the table [C# Type Mapping to Custom API Parameters](C_-Type-Mapping-to-Custom-API-Parameters#)
 
 > [!NOTE]
-> You need to set the <LangVersion> of your project to 8.0 or higher to be able to use nullable annotation (question mark) for reference types like `string` or `EntityReference` otherwise you can make a request parameter optional by adding a `[RequestInputParameter]` on it.
+> You need to set the <LangVersion> of your project to 8.0 or higher to be able to use nullable annotation (question mark) for reference types like `string` or `EntityReference` otherwise you can make a request parameter optional by adding a `[RequestInputParameter(IsOptional = true)]` on it.
 
-3. **Define a Response class** (if your API returns data): Similarly, define a nested class with `[CustomApiResponse]`:
+3. **Define a Response class**
+If your API returns data, to define the response properties of your API, you will need to create a public class **inside your plugin class** and add `[CustomApiResponse]` attribute on it. All the properties of this class will become response properties when you register your API. For example:
 
-   ```csharp
-   [CustomApiResponse]
-   public class AssignResponse
-   {
-       public string PartyId { get; set; }
-       public Entity ExternalIds { get; set; }
-   }
-   ```
+```csharp
+[CustomApiResponse]
+public class AssignLocationResponse
+{
+    public EntityReference Address { get; set; }
+    public EntityReference Coordinate { get; set; }
+}
+```
 
-   This means the Custom API will return two values: `PartyId` (string) and `ExternalIds` (Entity).
+The above example translates to two response properties for the API. When Xrm Tools registers the Custom API, it will create corresponding response properties:
 
-   Just like other plugins, you can use depdendency injection attributes here as well.
+ - `Address` (Type: EntityReference)
+ - `Coordinate` (Type: EntityReference)
 
-4. **Generate code and register**: As with other plugins, you can enable "Plugin code generation" for yourCustom API and save to generate code. The codegen will also create the `GetRequest` and `SetResponse` methods, so you can easily read request parameters and set output parameters. Once generated, you can build and use **Register Plugin(s)** to deploy the Custom API. Xrm Tools will create the Custom API entry and hook up your plugin to it automatically.
+### Enabling Code Generation
+
+You can also enable code generation for your Custom API just like other plugins. Learn how to [enable plugin code generation](Plugin-Code-Generation) next.
+
+> [!NOTE]
+>
+> If you need your plugin registrations to be in a specific solution other than the preferred solution of the environment, you can add a `assembly: [Solution("Your-Solution-Unique-Name")]` to your `AssemblyInfo.cs` or any other `.cs` so all your plugins are assigned to any solution you like. Read more about it in [Solution Aware Plugins](solution‐aware-plugins).
+
+## C# Type Mapping to Custom API Parameters
+
+The following table is used for deciding the type of the parameter either for request or response of Custom APIs.
+
+| .Net Type          | Custom API Request Parameter / Response Property |
+|--------------------|--------------------------------------------------|
+| bool               | Boolean                                          |
+| DateTime           | DateTime                                         |
+| decimal            | Decimal                                          |
+| * Entity           | Entity                                           |
+| * EntityCollection | EntityCollection                                 |
+| double             | Float                                            |
+| int                | Integer                                          |
+| Money              | Money                                            |
+| OptionSetValue     | PickList                                         |
+| enum               | PickList                                         |
+| string             | String                                           |
+| string[]           | StringArray                                      |
+| Guid               | Guid                                             |
+
+(*) Any type that inherits from Entity will be mapped to Entity and any type that looks like an IEnumerable of any type that inherits from Entity will be mapped to entity and the code behind will take care of (de)serialization for you.
 
 ### Example
 
-Let's look at a more advanced example with dependency injection as well.
+Let's look at a complete example that also uses dependency injection.
 
 ```csharp
 [Plugin(Description = Description)]
-[CustomApi("test_AssignParty", DisplayName = "Assign a Party", BindingType = BindingTypes.Global, StepType = ProcessingStepTypes.None, Description = Description)]
-public partial class AssignPlugin : PluginBase
+[CustomApi("test_AssignLocation", DisplayName = "Assign a location to a target record", BindingType = BindingTypes.Global, StepType = ProcessingStepTypes.None, Description = Description)]
+public partial class AssignPlugin : PluginBase<IAssignPlugin>, IPlugin
 {
-    public const string Description = "Creates a new Party record in the system and assigns external identifiers and a UUIDv5.";
+    public const string Description = "Assigns an address and optionally a coordinate to a target record.";
 
     [CustomApiRequest]
-	  public class AssignRequest
-	  {
-        public string? Origin { get; set; }
-        public required Entity ExternalIds { get; set; }
+    public class Request
+    {
+        // Latitude and Longitude are both optional, hence nullable.
+        public double? Latitude { get; set; }
+        public double? Longitude { get; set; }
+        public Entity Address { get; set; }
+        public EntityReference Target { get; set; } 
     }
 
-	  [CustomApiResponse]
-  	public class AssignResponse
-	  {
-        public required string PartyId { get; set; }
-        public required Entity ExternalIds { get; set; }
+    [CustomApiResponse]
+    public class Response
+    {
+        public EntityReference Address { get; set; }
+        public EntityReference Coordinate { get; set; }
     }
+    
+    [Dependency]
+    IPluginExecutionContext Context { get => Require<IPluginExecutionContext>(); }
 
     [Dependency]
-    IPartyPersistenceService PartyPersistenceService { get; set; } = null!;
+    IValidationService ValidationService { get => Require<IValidationService>(); }
+    
+    [Dependency]
+    IAddressService AddressService { get => Require<IAddressService>(); }
 
-    public AssignPlugin() : base(nameof(AssignPlugin)) { }
-
-    internal override void ExecuteCdsPlugin(ILocalPluginContext context)
+    internal override void ExecuteInternal(IServiceProvider serviceProvider)
     {
-        InjectDependencies(context.ServiceProvider);
-        var request = GetRequest(context.PluginExecutionContext);
-        var service = context.GetOrganizationServiceAsSystemUser();
+        using var scope = CreateScope();
 
-        var party = PartyBuilder
-            .FromEntityAttributesAsExternalIDs(request.ExternalIds, request.Origin)
-            .Build();
+        var request = GetRequest(Context);
 
-        PartyPersistenceService.Save(party);
+        if (ValidationService.TryValidate(request, out var validationResult))
+            throw new InvalidPluginExecutionContext(...);
 
-        SetResponse(context.PluginExecutionContext, new AssignResponse
+        var addressResult = AddressService.AssignAddress(request);
+       
+        SetResponse(Context, new AssignResponse
         {
-            PartyId = party.Id.ToString(),
-            ExternalIds = request.ExternalIds
+            Address = addressResult.Address,
+            Coordinate = request.Coordinate
         });
     }
 }
@@ -117,22 +166,17 @@ In the above example,
 
 - **[Plugin] attribute** – indicates the class is a plugin (just like any other plugin).
 - **[CustomApi] attribute** – indicates this plugin should be registered as a Custom API. We provided a unique name and other details in it.
-- **Nested AssignRequest class with [CustomApiRequest]** – defines two input parameters (Origin and ExternalIds), one optional and one required.
-- **Nested AssignResponse class with [CustomApiResponse]** – defines the output of the API (PartyId and ExternalIds, both required in the response).
-- **[Dependency] IPartyPersistenceService** – we declared a dependency on a service for saving data; Xrm Tools will inject this for us at runtime.
-- **Constructor** – (In the code, we had public AssignPlugin() : base(nameof(AssignPlugin)) { } – often you might inherit a base plugin class for shared logic, but that’s optional.)
-- **Execute implementation** – calls InjectDependencies, uses GetRequest to retrieve parameters into a custom object, does the core work (creating/saving a Party), and calls SetResponse with the result.
+- **Nested Request class with [CustomApiRequest]** – defines four request parameters.
+- **Nested Response class with [CustomApiResponse]** – defines two response properties.
+- **Context, ValidationService and AddressService** – are dependencies that will be injected by code-behind.
 
-When you save this file, Xrm Tools will generate:
+> [!NOTE}
+> Code generation should be enabled for this example to work, because it is using Dependency Injection.
 
-- `InjectDependencies` (if needed for the dependency),
-- `GetRequest` and `SetResponse` methods inside the generated partial class.
-
-Then, registering this via right-click will not only add the plugin assembly and type but also define the Custom API in Dataverse (creating the Custom API record, request parameters, response properties, etc., under the covers). The result is that your Custom API can immediately be called (for example via a client application or cloud flow) as “test_AssignParty”.
 
 >  [!NOTE] 
 >
-> Custom APIs in Dataverse have many possible settings (like bound/unbound, privilege requirements, etc.). Xrm Tools’ `[CustomApi]` attribute exposes many of these as properties you can set (e.g., `BoundEntityLogicalName` if BindingType is Entity, `ExecutePrivilegeName`, etc.). Set them as needed for your scenario. If you don’t specify, it uses defaults (e.g., no special privileges required beyond standard, etc.).
+> Custom APIs in Dataverse have many possible settings (like bound/unbound, privilege requirements, etc.). Xrm Tools’ `[CustomApi]` attribute exposes many of these as properties you can set (e.g., `BoundEntityLogicalName` if BindingType is Entity, `ExecutePrivilegeName`, etc.). Set them as needed for your scenario. If you don’t specify, default values will be used (e.g., no special privileges required beyond standard, etc.).
 
 > [!NOTE]
 >
