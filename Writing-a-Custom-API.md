@@ -178,6 +178,10 @@ In the above example,
 
 Custom APIs have many possible settings (like bound/unbound, privilege requirements, etc.). `[CustomApi]` attribute exposes them as properties you can set (e.g., `BoundEntityLogicalName` if BindingType is Entity, `ExecutePrivilegeName`, etc.). Set them as needed for your APIs. If you don’t specify the settings, default values will be used (e.g., no special privileges required beyond standard, etc.).
 
+There are two more settings your can do:
+* Add `[CustomApiRequestParameter]` on properties in your request class to specify more settings. For example you can make a request parameter optional if the C# language your project is using is older than 8.0.
+* Add `[CustomApiResponseProperty]` on properties in your response class to specify more settings.
+
 ## Include your APIs in a Power Platform Solution
 If you need your plugin registrations to be in a specific solution other than the preferred solution of the environment, you can add a `[assembly: Solution("Your-Solution-Unique-Name")]` to your `AssemblyInfo.cs` or any other `.cs` so all your plugins are assigned to your solution. Read more about it in [Solution Aware Plugins](solution‐aware-plugins).
 
