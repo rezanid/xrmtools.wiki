@@ -10,7 +10,7 @@ With Xrm Tools Writing a Custom API is very similar to [writing any other plugin
 2. [Define a Request class](#2-define-a-request-class)
 3. [Define a Response class](#3-define-a-response-class)
 
-## 1. Define the Plugin
+### 1. Define the Plugin
 
 To write a Custom API, just like a plugin, you will first define a class, make it partial, implement `IPlugin`, add `[Plugin]` on it. Then add a `[CustomApi(...)]` attribute to the class. The `CustomApi` attribute requires parameters to define the API, for example:
 
@@ -30,7 +30,7 @@ To write a Custom API, just like a plugin, you will first define a class, make i
    - IsPrivate is set to false. This makes the API discoverable.
    - Description is set to "My Custom API". Use Description as small documentation to explain the purpose of API.
 
-## 2. Define a Request class
+### 2. Define a Request class
 
 To define the request parameters of your API, you will need to create a public class **inside your plugin class** and add `[CustomApiRequest]` attribute on it. All the properties of this class will become request parameters when you register your API. For example:
 
@@ -58,7 +58,7 @@ You can use many Dataverse-supported types for parameters: primitive types (stri
 > [!NOTE]
 > You need to set the <LangVersion> of your project to 8.0 or higher to be able to use nullable annotation (question mark) for reference types like `string` or `EntityReference` otherwise you can make a request parameter optional by adding a `[RequestInputParameter(IsOptional = true)]` on it.
 
-## 3. Define a Response class
+### 3. Define a Response class
 If your API returns data, to define the response properties of your API, you will need to create a public class **inside your plugin class** and add `[CustomApiResponse]` attribute on it. All the properties of this class will become response properties when you register your API. For example:
 
 ```csharp
@@ -75,7 +75,7 @@ The above example translates to two response properties for the API. When Xrm To
  - `Address` (Type: EntityReference)
  - `Coordinate` (Type: EntityReference)
 
-### Enabling Code Generation
+## Enabling Code Generation
 
 You can also enable code generation for your Custom API just like other plugins. Learn how to [enable plugin code generation](Plugin-Code-Generation) next.
 
