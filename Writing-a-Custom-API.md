@@ -164,8 +164,8 @@ public partial class AssignPlugin : PluginBase<IAssignPlugin>, IPlugin
 
 In the above example,
 
-- **[Plugin] attribute** – indicates the class is a plugin (just like any other plugin).
-- **[CustomApi] attribute** – indicates this plugin should be registered as a Custom API. We provided a unique name and other details in it.
+- **`[Plugin]` attribute** – indicates the class is a plugin (just like any other plugin).
+- **`[CustomApi]` attribute** – indicates this plugin should be registered as a Custom API. We provided a unique name and other details in it.
 - **Nested Request class with [CustomApiRequest]** – defines four request parameters.
 - **Nested Response class with [CustomApiResponse]** – defines two response properties.
 - **Context, ValidationService and AddressService** – are dependencies that will be injected by code-behind.
