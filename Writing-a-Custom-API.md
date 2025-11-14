@@ -58,7 +58,7 @@ You can use many Dataverse-supported types for parameters: primitive types (stri
 > [!NOTE]
 > You need to set the <LangVersion> of your project to 8.0 or higher to be able to use nullable annotation (question mark) for reference types like `string` or `EntityReference` otherwise you can make a request parameter optional by adding a `[RequestInputParameter(IsOptional = true)]` on it.
 
-3. **Define a Response class**
+## 3. Define a Response class
 If your API returns data, to define the response properties of your API, you will need to create a public class **inside your plugin class** and add `[CustomApiResponse]` attribute on it. All the properties of this class will become response properties when you register your API. For example:
 
 ```csharp
