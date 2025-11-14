@@ -53,7 +53,7 @@ The above example translates to four input parameters for the API. When Xrm Tool
  - `Address` (Type: Entity)
  - `Target` (Type: EntityReference)
 
-You can use many Dataverse-supported types for parameters: primitive types (string, int, bool, etc.), Entity, EntityReference, EntityCollection, Money, OptionSetValue, etc. Use nullable (Type?) to indicate optional. To know the full list of types that you can use and their mapping read the table [C# Type Mapping to Custom API Parameters](C_-Type-Mapping-to-Custom-API-Parameters#)
+You can use many Dataverse-supported types for parameters: primitive types (string, int, bool, etc.), Entity, EntityReference, EntityCollection, Money, OptionSetValue, etc. Use nullable (Type?) to indicate optional. To know the full list of types that you can use and their mapping read the table [C# Type Mapping to Custom API Parameters](#c-type-mapping-to-custom-api-parameters)
 
 > [!NOTE]
 > You need to set the <LangVersion> of your project to 8.0 or higher to be able to use nullable annotation (question mark) for reference types like `string` or `EntityReference` otherwise you can make a request parameter optional by adding a `[RequestInputParameter(IsOptional = true)]` on it.
