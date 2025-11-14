@@ -170,17 +170,16 @@ In the above example,
 - **Nested Response class with [CustomApiResponse]** – defines two response properties.
 - **Context, ValidationService and AddressService** – are dependencies that will be injected by code-behind.
 
-> [!NOTE}
+> [!NOTE]
 > Code generation should be enabled for this example to work, because it is using Dependency Injection.
 
 
->  [!NOTE] 
->
-> Custom APIs in Dataverse have many possible settings (like bound/unbound, privilege requirements, etc.). Xrm Tools’ `[CustomApi]` attribute exposes many of these as properties you can set (e.g., `BoundEntityLogicalName` if BindingType is Entity, `ExecutePrivilegeName`, etc.). Set them as needed for your scenario. If you don’t specify, default values will be used (e.g., no special privileges required beyond standard, etc.).
+## Need More Settings?
 
-> [!NOTE]
->
-> If you need your plugin registrations to be in a specific solution other than the preferred solution of the environment, you can add a `assembly: [Solution("Your-Solution-Unique-Name")]` to your `AssemblyInfo.cs` or any other `.cs` so all your plugins are assigned to any solution you like. Read more about it in [Solution Aware Plugins](solution‐aware-plugins).
+Custom APIs have many possible settings (like bound/unbound, privilege requirements, etc.). `[CustomApi]` attribute exposes them as properties you can set (e.g., `BoundEntityLogicalName` if BindingType is Entity, `ExecutePrivilegeName`, etc.). Set them as needed for your APIs. If you don’t specify the settings, default values will be used (e.g., no special privileges required beyond standard, etc.).
+
+## Include your APIs in a Power Platform Solution
+If you need your plugin registrations to be in a specific solution other than the preferred solution of the environment, you can add a `[assembly: Solution("Your-Solution-Unique-Name")]` to your `AssemblyInfo.cs` or any other `.cs` so all your plugins are assigned to your solution. Read more about it in [Solution Aware Plugins](solution‐aware-plugins).
 
 ## Read Next
 
