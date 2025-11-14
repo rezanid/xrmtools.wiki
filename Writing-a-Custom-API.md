@@ -6,9 +6,9 @@ Traditionally, setting up a Custom API involves using the Maker portal or the Pl
 
 With Xrm Tools Writing a Custom API is very similar to [writing any other plugin](Writing-a-Plugin), with a few differences in the attributes used:
 
-1. [Define the plugin](#1.-Define-the-Plugin)
-2. [Define a Request class](#2.-Define-a-Request-class)
-3. [Define a Response class](#3.-Define-a-Response-class)
+1. [Define the plugin](#1-define-the-plugin)
+2. [Define a Request class](#2-define-a-request-class)
+3. [Define a Response class](#3-define-a-response-class)
 
 ## 1. Define the Plugin
 
