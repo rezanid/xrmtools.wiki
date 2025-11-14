@@ -83,9 +83,8 @@ _Visual Studio IntelliSense showing Xrm Tools helping with Step attribute parame
 
 You can also enable code generation for your plugins, further enhancing plugin development experience and saving time. Learn how to [enable plugin code generation](Plugin-Code-Generation) next.
 
-> [!NOTE]
->
-> If you need your plugin registrations to be in a specific solution other than the preferred solution of the environment, you can add a `assembly: [Solution("Your-Solution-Unique-Name")]` to your `AssemblyInfo.cs` or any other `.cs` so all your plugins are assigned to any solution you like. Read more about it in [Solution Aware Plugins](solution‐aware-plugins).
+## Include your APIs in a Power Platform Solution
+If you need your plugin registrations to be in a specific solution other than the preferred solution of the environment, you can add a `[assembly: Solution("Your-Solution-Unique-Name")]` to your `AssemblyInfo.cs` or any other `.cs` so all your plugins are assigned to your solution. Read more about it in [Solution Aware Plugins](solution‐aware-plugins).
 
 ## Read Next:
 
