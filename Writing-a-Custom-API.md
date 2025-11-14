@@ -10,7 +10,7 @@ With Xrm Tools Writing a Custom API is very similar to [writing any other plugin
 2. [Define a Request class](#2.-Define-a-Request-class)
 3. [Define a Response class](#3.-Define-a-Response-class)
 
-### 1. Define the Plugin
+## 1. Define the Plugin
 
 To write a Custom API, just like a plugin, you will first define a class, make it partial, implement `IPlugin`, add `[Plugin]` on it. Then add a `[CustomApi(...)]` attribute to the class. The `CustomApi` attribute requires parameters to define the API, for example:
 
