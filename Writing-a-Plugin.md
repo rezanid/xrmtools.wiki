@@ -55,7 +55,7 @@ public partial class ContactUpdatePlugin : IPlugin { ... }
 
 ### 3. Implement Execute
 
-You can implement the logic of your plugin like before. Either implement the `IPlugin` directly or through a base class.
+You can implement the logic of your plugin like before. Either implement the `IPlugin` directly or [using a base class](Using-Base-Classes-for-Plugins).
 
 ## Registering Plugins
 When you are ready to register your plugins, you can right-click on your project and select "Register Plugins(s)" in one go. This will connect to your environment and check if the plugins in your project exist and reviews the current state of their registrations. Then it will create a single transaction to deploy your assembly and plugins. In case of dependent assemblies, there will be more than one transaction.
