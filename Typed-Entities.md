@@ -1,5 +1,8 @@
 **Typed Entities** refer to actual C# classes that represent Dataverse entities (tables) with proper properties for each attribute, instead of using the generic Entity class with string keys. Xrm Tools can **auto-generate these classes** for you based on your Dataverse environment’s metadata.
 
+## Prefer a Video?
+If you prefer you can watch the following walkthrough video in YouTube: [Generate Typed Entities (early-bound) for Power Platform Plugins in Visual Studio](https://youtu.be/suJ3au-EKOg)
+
 To generate typed entity classes, you simply add an **assembly-level attribute** to your project listing the entities (and optionally which attributes) you want to generate. For example, create a new C# file in your project (you might call it *Entities.cs*) and add:
 
 ```csharp
