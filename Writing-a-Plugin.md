@@ -10,7 +10,7 @@ Creating a new plugin with Xrm Tools is straightforward and requires minimal wor
 With Xrm Tools, you are still creating a standard Power Platform plugin. The only difference is you add the registration steps as attributes to your plugin. In other words, to create a plugin:
 1. [Define the Plugin and its Steps](#1-define-the-plugin-and-its-steps)
 2. [Optionally add Images](#2-optionally-add-images)
-3. [Implement Execute](#2-implement-execute)
+3. [Implement Execute](#3-implement-execute)
 
 ### 1. Define the Plugin and its Steps
 
