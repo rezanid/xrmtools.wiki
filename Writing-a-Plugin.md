@@ -6,6 +6,9 @@ Creating a new plugin with Xrm Tools is straightforward and requires minimal wor
 > 1. Set the **Current Environment** in Visual Studio.
 > 3. Make sure `XrmTools.Meta.Attribute` NuGet package is installed.
 
+## Prefer a Video?
+If you prefer you can watch the following walkthrough video in YouTube: [How to register Power Platform plugin from Visual Studio](https://youtu.be/6E2AE8vrEbI)
+
 ## Creating the Plugin Class
 
 With Xrm Tools, you are still creating a standard Power Platform plugin. The only difference is you add the registration steps as attributes to your plugin. In other words, to create a plugin:
