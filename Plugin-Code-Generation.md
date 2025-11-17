@@ -1,22 +1,25 @@
 Xrm Tools leverages your plugin definitions to automatically generate boilerplate code, simplifying development.
 
-### Benefits
+## Benefits
 
 - Typed entities for Targets/Images
 - Dependency injection
 - Utility methods for Custom APIs
-- Customizable [Scriban](https://deepwiki.com/scriban/scriban) templates for code generation
-- Single-plugin registration
+- Customizable code generation templates using [Scriban](https://deepwiki.com/scriban/scriban)
+- Possibility to register single plugins
 
-### How to Enable Code Generation
+## Prefer a Video
+If you prefer you can watch the following walkthrough video in YouTube: [How to Enable Code Generation for Power Platform Plugins in Visual Studio](https://youtu.be/C6XR08AckP0)
 
-#### 1. Enable code generation
+## How to Enable Code Generation
+
+### 1. Enable code generation
 
 Right-click on your plugin file in the Solution Explorer → **Enable Xrm Plugin Code Generation** to enable.
 
 <img src=".media/screenshots/plugin-codegen-enable.png" alt="Screenshot of context menu in Visual Studio showing Set as definition... highlighted in the list." width=350 />
 
-#### 2. Save, to generate code
+### 2. Save, to generate code
 
 Upon saving (`Ctrl+S`), Xrm Tools generates:
 
@@ -33,7 +36,7 @@ Generated code is nested under your original plugin file (e.g., *ContactCreatePl
 > [!Warning]
 > **Do not manually edit the generated `.g.cs` file.** Treat it as a build artifact.
 
-#### 3. Implement Business Logic
+### 3. Implement Business Logic
 
 Now that you have enabled code generation for your plugin, any time you need to test it, you can just right click on the plugin file in the Solution Explorer and register it. This will build the project if needed and deploy the assembly, but only register the current plugin.
 
@@ -53,23 +56,23 @@ You might be wondering why we have a `using` block that calls `CreateScope` meth
 
 I encourage you to read the generated code to better understand and use it.
 
-### Regeneration
+## Regeneration
 
 Each time you save, the generated code updates automatically, reflecting attribute or signature changes without altering your custom logic.
 
-### Customizing Code Generation
+## Customizing Code Generation
 
 Templates for code generation can be customized. You can customize these templates to fit more advanced scenarios or to make it easier for other developers to follow the patterns and guidelines of your team. To know more about code generation and how to customize it, read [Customizing Code Generation Templates](customizing-code-generation-templates)
 
-### Assign Plugins to a Power Platform Solution
+## Assign Plugins to a Power Platform Solution
 
 I strongly recommend that you create a solution for all your customizations and plugins before you start. Once you have a solution in your development environment, you can assign all the plugins within a project to the solution using `[assembly: Solution("Your-Solution-Unique-Name")]`. Refer to [Solution-Aware-Plugins](Solution-Aware-Plugins)
 
-### Deploying and Further Reading
+## Deploying and Further Reading
 
 After implementation, deploy your plugin via **[Register Plugin(s)](registering-plugins)**. If you forget to build your project, Xrm Tools will build it only if there has been a change and then deploy and register it. The change detection relies on Visual Studio's internal services and is reliable.
 
-#### Read Next:
+## Read Next:
 
 - [Dependency Injection](Dependency-Injection)
 - [Writing a Custom API](writing-a-custom-api)
