@@ -17,23 +17,25 @@ With Xrm Tools Writing a Custom API is very similar to [writing any other plugin
 
 ### 1. Define the Plugin
 
-To write a Custom API, just like a plugin, you will first define a class, make it partial, implement `IPlugin`, add `[Plugin]` on it. Then add a `[CustomApi(...)]` attribute to the class. The `CustomApi` attribute requires parameters to define the API, for example:
+To write a Custom API, just other plugins, you will first define a class, make it partial, implement `IPlugin`, add `[Plugin]` on it. Then add a `[CustomApi(...)]` attribute to the class. The `CustomApi` attribute requires parameters to define the API, for example:
 
-   ```csharp
-   [Plugin]
-   [CustomApi("new_MyCustomAPI", DisplayName = "My Custom API", BindingType = BindingTypes.Global, 
-       IsFunction = false, IsPrivate = false, Description = "My Custom API")]
-   public partial class MyCustomApiPlugin : IPlugin { ... }
-   ```
+```csharp
+using Microsoft.Xrm.Sdk;
+using XrmTools.Meta.Attributes;
+[Plugin]
+[CustomApi("new_MyCustomAPI", DisplayName = "My Custom API", BindingType = BindingTypes.Global, 
+    IsFunction = false, IsPrivate = false, Description = "My Custom API")]
+public partial class MyCustomApiPlugin : IPlugin { ... }
+```
 
-   In this example:
+In the above example:
 
-   - Custom API has the unique name `new_MyCustomAPI` (use the publisher prefix of your solution).
-   - DisplayName is set to a friendly name.
-   - BindingType is set to `Global` (not bound to a specific table). It could be set to `Entity` if we wanted to bind the API to a particular table (meaning it acts on a particular record, like an action on an Account record).
-   - IsFunction is set to false (POST should be used to call it instead of GET).
-   - IsPrivate is set to false. This makes the API discoverable.
-   - Description is set to "My Custom API". Use Description as small documentation to explain the purpose of API.
+- Custom API has the unique name `new_MyCustomAPI` (use the publisher prefix of your solution).
+- DisplayName is set to a friendly name.
+- BindingType is set to `Global` (not bound to a specific table). It could be set to `Entity` if we wanted to bind the API to a particular table (meaning it acts on a particular record, like an action on an Account record).
+- IsFunction is set to false (POST should be used to call it instead of GET).
+- IsPrivate is set to false. This makes the API discoverable.
+- Description is set to "My Custom API". Use Description as small documentation to explain the purpose of API.
 
 ### 2. Define a Request class
 
