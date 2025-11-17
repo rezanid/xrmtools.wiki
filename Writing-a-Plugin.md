@@ -7,13 +7,14 @@ Creating a new plugin with Xrm Tools is straightforward and requires minimal wor
 
 ## Creating the Plugin Class
 
-### 1. Add a Class and Annotate it
+With Xrm Tools, you are still creating a standard Power Platform plugin. The only difference is you add the registration steps as attributes to your plugin. In other words, to create a plugin:
+1. [Define the Plugin and its Steps](#define-the-plugin-and-its-steps)
+2. [Optionally add Images](#optionally-add-images)
+3. [Implement Execute](implement-execute)
 
-* **Create a new class** - right-click your project in Solution Explorer → **Add > Class…**
-* Name it clearly (e.g., *ContactUpdatePlugin.cs*).
-* Make the class **partial** and inherit from `IPlugin`.
-* Add the `[Plugin]` attribute. You can optionally provide a description in the [Plugin] attribute if needed.
-* Add the `[Step]` attribute to declare when and how your plugin is triggered.
+### 1. Define the Plugin and its Steps
+
+To write a plugin, you will first define a class, make it partial, implement `IPlugin` interface, add `[Plugin]` on it. Then add a `[Step]` attribute **right after the `[Plugin]`**. For example:
 
 ```csharp
 using Microsoft.Xrm.Sdk;
@@ -30,16 +31,20 @@ public partial class ContactUpdatePlugin : IPlugin
     }
 }
 ```
+
 In the above example:
-- Message: Operation (`"Update"`)
-- Entity: Target entity (`"contact"`)
-- Filtering Attributes: Optional, specifies fields triggering the plugin.
-- Stage: At which stage in the execution pipeline your plugin executes (`Stages.PreOperation` )
-- ExecutionMode: Synchronous vs Asynchronous.
+- `[Plugin]` has no parameters, so the plugin will have the name "ContactUpdatePlugin".
+- `[Step]` has the following arguments:  
+  - Message: "Update" operation
+  - PrimayEntity: "contact" which will be the `Target` of the plugin.
+  - FilteringAttributes: "firstname,lastname,description"
+  - Stage: will be `PreOperation`.
+  - ExecutionMode:  will be Synchronous (vs Asynchronous).
 
-### 2. Images (Optional)
+There are many other parameters you can set in the registration attributes. They mirror what is available in Microsoft's Plugin Registration Tool.
 
-Add `[Image]` immediately after `[Step]` to get Pre/Post Images for that step:
+### 2. Optionally add Images
+Add `[Image]` immediately after `[Step]` to declare Pre/Post Images for that step:
 
 ```csharp
 [Plugin]
@@ -48,9 +53,15 @@ Add `[Image]` immediately after `[Step]` to get Pre/Post Images for that step:
 public partial class ContactUpdatePlugin : IPlugin { ... }
 ```
 
-#### 3. Implement Execute
+### 3. Implement Execute
 
-You can implement the logic of your plugin like before. You can inherit from any base class of your own too. With the attribute that you have added to your plugin, you can now right-click on your project and register all your plugins that have these attributes in one go.
+You can implement the logic of your plugin like before. Either implement the `IPlugin` directly or through a base class.
+
+## Registering Plugins
+When you are ready to register your plugins, you can right-click on your project and select "Register Plugins(s)" in one go. This will connect to your environment and check if the plugins in your project exist and reviews the current state of their registrations. Then it will create a single transaction to deploy your assembly and plugins. In case of dependent assemblies, there will be more than one transaction.
+
+> [!Hint]
+> You can check the Output window to see the important logs. You can also increase the level of logging in the Tools -> Options. 
 
 Xrm Tools can enhance your plugins development by enabling dependency injection and single plugin registration and more if you Enabling Code Generation for your plugin.
 
