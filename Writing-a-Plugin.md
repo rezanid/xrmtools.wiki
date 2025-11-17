@@ -60,19 +60,14 @@ You can implement the logic of your plugin like before. Either implement the `IP
 ## Registering Plugins
 When you are ready to register your plugins, you can right-click on your project and select "Register Plugins(s)" in one go. This will connect to your environment and check if the plugins in your project exist and reviews the current state of their registrations. Then it will create a single transaction to deploy your assembly and plugins. In case of dependent assemblies, there will be more than one transaction.
 
-> [!Hint]
-> You can check the Output window to see the important logs. You can also increase the level of logging in the Tools -> Options. 
+> [!NOTE]
+> You can check the Output window to see the important logs. You can also increase the level of logging in the Tools -> Options.
 
-Xrm Tools can enhance your plugins development by enabling dependency injection and single plugin registration and more if you Enabling Code Generation for your plugin.
+## Enabling Code Generation
 
-```csharp
-public void Execute(IServiceProvider serviceProvider)
-{
-    throw new InvalidPluginExecutionException("Execute not implemented");
-}
-```
+You can also enable code generation for your plugins. Enabling code generation enables features like dependency injection. It has the side effect of letting you register a single plugin as well. Learn how to [enable plugin code generation](Plugin-Code-Generation) next.
 
-### Enhanced IntelliSense
+## Enhanced IntelliSense
 
 While you have been typing in the editor of Visual Studio, you might have noticed that, Xrm Tools enhances IntelliSense:
 
@@ -88,11 +83,7 @@ _Visual Studio IntelliSense showing Xrm Tools helping with Step attribute parame
 
 <img src=".media/screenshots/plugin-intellisense-attributes.png" alt="Screenshot of Intellisense in Visual Studio for filtering attributes" width=600 />
 
-### Enabling Code Generation
-
-You can also enable code generation for your plugins, further enhancing plugin development experience and saving time. Learn how to [enable plugin code generation](Plugin-Code-Generation) next.
-
-## Include your APIs in a Power Platform Solution
+## Include your Plugins in a Power Platform Solution
 If you need your plugin registrations to be in a specific solution other than the preferred solution of the environment, you can add a `[assembly: Solution("Your-Solution-Unique-Name")]` to your `AssemblyInfo.cs` or any other `.cs` so all your plugins are assigned to your solution. Read more about it in [Solution Aware Plugins](solution‐aware-plugins).
 
 ## Read Next:
