@@ -2,6 +2,11 @@ Custom APIs allow you to create your own APIs in Dataverse. You can call them fr
 
 Traditionally, setting up a Custom API involves using the Maker portal or the Plugin Registration Tool to define the messages and parameters, then writing a plugin to handle the logic. With Xrm Tools, you can define the Custom API entirely in code, and the extension will register everything (the message, request parameters, response, and the plugin that implements it) in one go.
 
+> [!NOTE]
+> If you haven't already, please read the [Getting Started](Getting-Started) first. TL;DR:
+> 1. Set the **Current Environment** in Visual Studio.
+> 3. Make sure `XrmTools.Meta.Attribute` NuGet package is installed.
+
 ## Defining a Custom API
 
 With Xrm Tools Writing a Custom API is very similar to [writing any other plugin](Writing-a-Plugin), with a few differences in the attributes used:
