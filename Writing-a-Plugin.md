@@ -1,9 +1,5 @@
 Creating a new plugin with Xrm Tools is straightforward and requires minimal work to setup. Xrm Tools lets you define your entire plugin — including when it should run and what data it needs — directly in code, so you avoid switching between the code editor, Plugin Registration Tool, and web UI.
 
-## Prerequisites
-
-Make sure you've completed the [Getting Started](Getting-Started); as a reminder: 
-
 > [!NOTE]
 > If you haven't already, please read the [Getting Started](Getting-Started) first. TL;DR:
 > 1. Set the **Current Environment** in Visual Studio.
