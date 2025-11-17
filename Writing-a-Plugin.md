@@ -2,6 +2,7 @@ Creating a new plugin with Xrm Tools is straightforward and requires minimal wor
 
 > [!NOTE]
 > If you haven't already, please read the [Getting Started](Getting-Started) first. TL;DR:
+>
 > 1. Set the **Current Environment** in Visual Studio.
 > 3. Make sure `XrmTools.Meta.Attribute` NuGet package is installed.
 
@@ -40,6 +41,7 @@ In the above example:
   - FilteringAttributes: "firstname,lastname,description"
   - Stage: will be `PreOperation`.
   - ExecutionMode:  will be Synchronous (vs Asynchronous).
+- The plugin class is `partial` which allows the [code generation](Plugin-Code-Generation) to be enabled later on.
 
 There are many other parameters you can set in the registration attributes. They mirror what is available in Microsoft's Plugin Registration Tool.
 
