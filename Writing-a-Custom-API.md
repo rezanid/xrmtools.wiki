@@ -26,6 +26,7 @@ To write a Custom API, just other plugins, you will first define a class, make i
 ```csharp
 using Microsoft.Xrm.Sdk;
 using XrmTools.Meta.Attributes;
+
 [Plugin]
 [CustomApi("new_MyCustomAPI", DisplayName = "My Custom API", BindingType = BindingTypes.Global, 
     IsFunction = false, IsPrivate = false, Description = "My Custom API")]
