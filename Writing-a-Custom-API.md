@@ -24,9 +24,6 @@ With Xrm Tools Writing a Custom API is very similar to [writing any other plugin
 To write a Custom API, just other plugins, you will first define a class, make it partial, implement `IPlugin`, add `[Plugin]` on it. Then add a `[CustomApi(...)]` attribute to the class. The `CustomApi` attribute requires parameters to define the API, for example:
 
 ```csharp
-using Microsoft.Xrm.Sdk;
-using XrmTools.Meta.Attributes;
-
 [Plugin]
 [CustomApi("new_MyCustomAPI", DisplayName = "My Custom API", BindingType = BindingTypes.Global, 
     IsFunction = false, IsPrivate = false, Description = "My Custom API")]
