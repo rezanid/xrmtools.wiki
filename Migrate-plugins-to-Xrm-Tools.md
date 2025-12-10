@@ -2,8 +2,8 @@ You don't have to write plugins from scratch to enable features like code-genera
 
 To help you quickly and with virtually no error, add these attributes, Xrm Tools comes with two light bulb actions that generates them with one click.
 
-* Plugin Registration Refactoring Action
-* Custom API Registration Refactoring Action
+* [Plugin Registration Refactoring Action](#Plugin-Registration-Refactoring-Action)
+* [Custom API Registration Refactoring Action](#Custom-API-Registration-Refactoring-Action)
 
 ## Plugin Registration Refactoring Action
 
