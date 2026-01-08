@@ -8,6 +8,7 @@
   * [Solution-Aware Plugins](Solution‐Aware-Plugins)
   * [Calling Custom APIs and Actions](Calling-Custom-APIs-Action-and-Other-Messages)
   * [Migrate plugins to Xrm Tools](Migrate-plugins-to-Xrm-Tools)
+  * [Writing FetchXML Queries](Writing-FetchXML-Queries)
 * Configuration
   * [Connection Strings](Connection-Strings)
   * [Connection String Secrets](Connection-String-Secrets)
