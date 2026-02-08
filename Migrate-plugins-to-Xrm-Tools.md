@@ -1,7 +1,9 @@
-You don't have to write plugins from scratch to enable features like code-generation or qucik registration. By adding registration attributes like [Plugin], [Step], [Image] and [CustomApi] to any plugin you can enable these features. However, it can be tedious to add these attributes when you already have several old plugins. There is also a chance to make errors or miss something like a filtering attribute, even with the code completion that comes with Xrm Tools. To help you qucikly and with virtually no error, add these attributes, Xrm Tools comes with two light bulb actions that generates them with one click.
+You don't have to write plugins from scratch to enable features like code-generation or qucik registration. By adding registration attributes like `[Plugin]`, `[Step]`, `[Image]` and `[CustomApi]` to any plugin you can enable these features. However, it can be tedious to add these attributes when you already have several old plugins. There is also a chance to make errors or miss something like a filtering attribute, even with the code completion that comes with Xrm Tools. 
 
-* Plugin Registration Refactoring Action
-* Custom API Registration Refactoring Action
+To help you quickly and with virtually no error, add these attributes, Xrm Tools comes with two light bulb actions that generates them with one click.
+
+* [Plugin Registration Refactoring Action](#Plugin-Registration-Refactoring-Action)
+* [Custom API Registration Refactoring Action](#Custom-API-Registration-Refactoring-Action)
 
 ## Plugin Registration Refactoring Action
 

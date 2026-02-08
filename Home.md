@@ -10,20 +10,22 @@ Xrm Tools is a Visual Studio extension that simplifies plugin development for Mi
 >
 > Xrm Tools is a development-time tool. Your compiled plugin assemblies do not depend on it. You can build, deploy, and execute your plugins without Xrm Tools installed.
 
-Xrm Tools **does not impose any particular framework or base class** for your plugins – you can structure your code as you wish. The only requirement is to use certain attributes in your code to declaratively specify plugin registration details (and optionally to enable advanced features like dependency injection). These attributes are *design-time annotations* and have no effect on the actual runtime behavior of your plugin assemblies. 
+Xrm Tools **does not impose any particular framework or base class** for your plugins – you can structure your code as you wish. The only requirement is to use certain attributes in your code to declaratively specify plugin registration details (and optionally to enable advanced features like dependency injection). These attributes are *design-time annotations* and have no effect on the actual runtime behavior of your plugin assemblies.
 
-To get started, read:
+## 📖 Read  
+
+To get started, read the following wiki pages:
 
 * [Installation and Setup](installation-and-setup)
 * [Writing a Plugin](writing-a-plugin)
 * [Writing a Custom API](writing-a-custom-api)
 * [Registration Attributes](registration-attributes)
 
-or watch:
-* [Writing a Hello World Plugin](https://www.youtube.com/watch?v=6E2AE8vrEbI)
-* [Enabling Code Generation and Dependency Injection](https://www.youtube.com/watch?v=C6XR08AckP0)
+## 🎥 Watch
 
-## FAQ
+You can also watch the videos in [Using Xrm Tools in Visual Studio](https://www.youtube.com/playlist?list=PLejZuRVoZE_InjLPQhjE2PV0f7z3Oa2RZ) playlist in YouTube.
+
+## ❓ FAQ
 
 * Q: What happens if a developer who doesn't have Xrm Tools, opens the project I have written with the help of Xrm Tools?
 * A: Even if a developer doesn't have the Xrm Tools extension. They will be able to build and register plugins as usual using any other tool. However they will lose the productivity features that come with Xrm Tool.

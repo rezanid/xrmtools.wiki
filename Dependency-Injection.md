@@ -6,7 +6,7 @@
 - **Explicit and Design-Time** – You declare dependencies with attributes, and the wiring is generated at design time. This makes it clear which services are needed and avoids hidden magic.
 - **Opt-in** – Dependency scope creation is optional. If you want to use it, you call the scope creation method in your code. You can still choose not to use DI for certain plugins or parts of code.
 
-## Prefer Video?
+## Prefer a Video?
 If you prefer you can watch the following walkthrough video in YouTube:
 [How to Use Dependency Injection in Power Platform Plugins](https://youtu.be/lceVNZ6MDzI)
 

@@ -7,6 +7,10 @@ Traditionally, setting up a Custom API involves using the Maker portal or the Pl
 > 1. Set the **Current Environment** in Visual Studio.
 > 3. Make sure `XrmTools.Meta.Attribute` NuGet package is installed.
 
+## Prefer a Video
+
+If you prefer you can watch the following walkthrough video in YouTube: [define, code and deploy Power Platform Custom API without leaving Visual Studio](https://youtu.be/VkbgbgRRD5I)
+
 ## Defining a Custom API
 
 With Xrm Tools Writing a Custom API is very similar to [writing any other plugin](Writing-a-Plugin), with a few differences in the attributes used:
@@ -20,8 +24,6 @@ With Xrm Tools Writing a Custom API is very similar to [writing any other plugin
 To write a Custom API, just other plugins, you will first define a class, make it partial, implement `IPlugin`, add `[Plugin]` on it. Then add a `[CustomApi(...)]` attribute to the class. The `CustomApi` attribute requires parameters to define the API, for example:
 
 ```csharp
-using Microsoft.Xrm.Sdk;
-using XrmTools.Meta.Attributes;
 [Plugin]
 [CustomApi("new_MyCustomAPI", DisplayName = "My Custom API", BindingType = BindingTypes.Global, 
     IsFunction = false, IsPrivate = false, Description = "My Custom API")]
