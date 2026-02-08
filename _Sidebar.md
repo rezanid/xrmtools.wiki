@@ -20,3 +20,4 @@
   * [Registration Attributes](registration-attributes)
   * [Typed Entities](Typed-Entities)
   * [Customizing Code Generation Templates](Customizing-Code-Generation-Templates)
+  * [Analyzers](Analyzers)
