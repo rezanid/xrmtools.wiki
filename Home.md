@@ -6,6 +6,8 @@ Xrm Tools is a Visual Studio extension that simplifies plugin development for Mi
 - Context-aware IntelliSense for Dataverse entities and messages and other metadata.
 - FetchXML editor with full IntelliSense support.
 - Automatic code generation for early-bound entities, messages, custom APIs and more.
+- Code analyzers to catch issues before deployment
+- Code fixers that correct human errors
 
 > [!Note]
 >
