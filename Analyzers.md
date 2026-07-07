@@ -1,5 +1,3 @@
-# XrmTools analyzers and code fixes
-
 This document describes the Roslyn analyzers and code fixes shipped in `XrmTools.Analyzers`. They focus on plugin dependency properties (`Require<T>()` facades), plugin type attributes, and dependency scope usage.
 
 ## Analyzer summary
