@@ -11,6 +11,7 @@ This document describes the Roslyn analyzers and code fixes shipped in `XrmTools
 | `XrmTools003` | Plugin type has invalid attribute combination | A plugin type has `[Plugin]` but has neither (or both) `[Step]` and `[CustomApi]`. | None. |
 | `XrmTools004` | Plugin attribute order is invalid | `[Plugin]` appears after `[Step]`/`[CustomApi]`, or `[Image]` appears before the first `[Step]`. | None. |
 | `XrmTools005` | Dependency property accessed outside `CreateScope` | A dependency property is read outside a `CreateScope(serviceProvider)` scope that is reachable from `Execute`. | None. |
+| `XrmTools006` | Step attribute has invalid stage and mode combination | A `[Step]` uses `ExecutionMode.Asynchronous` together with `Stages.PreValidation` or `Stages.PreOperation`. | None. |
 | `XrmTools010` | Assembly missing ProxyTypesAssemblyAttribute | An assembly contains classes that derive from `Microsoft.Xrm.Sdk.Entity` but is missing `[assembly: ProxyTypesAssemblyAttribute]`. | None. |
 
 ## `XrmTools001` - Missing `[Dependency]`
@@ -187,6 +188,54 @@ public sealed class MyPlugin : PluginBase
 ```
 
 If a helper method is reachable both inside and outside a scope, any dependency reads inside that helper will still be flagged because the access is not guaranteed to be scoped.
+
+## `XrmTools006` - Invalid step stage and mode combination
+
+**Trigger**: A `[XrmTools.Meta.Attributes.Step]` attribute uses `ExecutionMode.Asynchronous` with `Stages.PreValidation` or `Stages.PreOperation`. This is checked across all supported `StepAttribute` constructor overloads, and also when `Mode` is overridden as a named argument.
+
+**Noncompliant**
+
+```csharp
+[XrmTools.Meta.Attributes.Plugin]
+[XrmTools.Meta.Attributes.Step("Create", XrmTools.Meta.Attributes.Stages.PreValidation, XrmTools.Meta.Attributes.ExecutionMode.Asynchronous)]
+public sealed class MyPlugin : PluginBase
+{
+}
+```
+
+```csharp
+[XrmTools.Meta.Attributes.Plugin]
+[XrmTools.Meta.Attributes.Step("Update", "account", XrmTools.Meta.Attributes.Stages.PreOperation, XrmTools.Meta.Attributes.ExecutionMode.Asynchronous)]
+public sealed class MyPlugin : PluginBase
+{
+}
+```
+
+```csharp
+[XrmTools.Meta.Attributes.Plugin]
+[XrmTools.Meta.Attributes.Step("Update", XrmTools.Meta.Attributes.Stages.PreOperation, XrmTools.Meta.Attributes.ExecutionMode.Synchronous, Mode = XrmTools.Meta.Attributes.ExecutionMode.Asynchronous)]
+public sealed class MyPlugin : PluginBase
+{
+}
+```
+
+**Compliant**
+
+```csharp
+[XrmTools.Meta.Attributes.Plugin]
+[XrmTools.Meta.Attributes.Step("Create", XrmTools.Meta.Attributes.Stages.PreValidation, XrmTools.Meta.Attributes.ExecutionMode.Synchronous)]
+public sealed class MyPlugin : PluginBase
+{
+}
+```
+
+```csharp
+[XrmTools.Meta.Attributes.Plugin]
+[XrmTools.Meta.Attributes.Step("Create", XrmTools.Meta.Attributes.Stages.PostOperation, XrmTools.Meta.Attributes.ExecutionMode.Asynchronous)]
+public sealed class MyPlugin : PluginBase
+{
+}
+```
 
 ## `XrmTools010` - Missing `[assembly: ProxyTypesAssemblyAttribute]`
 
