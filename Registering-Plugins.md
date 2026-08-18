@@ -1,57 +1,86 @@
-[[_TOC_]]
+# Register and unregister plugins
 
-# Registering Plugins
+Xrm Tools can reconcile one plugin file or an entire plugin project with the active Dataverse environment.
 
-Developing a plugin doesn’t end with writing code – you must register the plugin in the Dataverse environment so that it actually executes. With Xrm Tools, the registration process is integrated into Visual Studio, meaning you can register or update plugins with a right-click, without using the separate Plugin Registration Tool.
+## Before registering
 
-## Registering a single plugin
+1. Check the active environment in the Xrm Tools toolbar.
+2. Build the project, or let Xrm Tools build it when Visual Studio reports it is out of date.
+3. Review `[Plugin]`, `[Step]`, `[Image]`, `[CustomApi]`, and `[Solution]` declarations.
+4. Save generated-code-enabled files so committed `.g.cs` output matches the definitions.
 
-If you have just created or modified one plugin class and want to register it:
+## Register plugins from one file
 
-1. **Right-click** on the C# file containing the plugin class in **Solution Explorer**.
-2. Choose **Register Plugin(s)** from the context menu.
+Right-click a plugin C# file and select **Register Plugin(s)**.
 
-<img src="https://github.com/user-attachments/assets/20bd65f7-2bbf-4598-8381-c27548225a8b" alt="Screenshot of context menu of CS file in Visual Studio Solution Explorer" width=450 />
+Xrm Tools processes the plugin types defined in that file. It can:
 
-This command will build the project (if it’s not up to date) and then connect to the Current Environment. Xrm Tools will compare the plugin(s) defined in that file with what’s already registered in the environment. For example for classical plugins:
+- Create or update the plugin assembly.
+- Create or update the selected plugin types.
+- Create, update, or remove their steps and images to match the attributes.
+- Create or update a Custom API and its parameters.
 
-* If the assembly is not yet registered, it will create a new assembly record.
-* It will register the plugin type(s) (the classes with `[Plugin]`) in that file.
-* It will create or update the steps and images as defined by your attributes.
-* It will delete steps and images of the plugin type if they don't exit anymore.
-* All these operations happen **in a single transaction**. If any step fails (for example, a security role issue or a missing dependency in Dataverse), the entire operation rolls back, leaving the environment unchanged (still in its last known good state).
+File-level registration is ideal for the edit-save-deploy loop. It does not treat plugin types elsewhere in the project as removed.
 
-After the operation, a Visual Studio Output pane will typically show what actions were taken (e.g., “Assembly updated, Step X created/updated”). If your .cs file contained multiple plugin classes, all of them are processed by that one “Register Plugin(s)” action on the file.
+## Register the entire project
 
->  [!NOTE]
->
-> If the file contains more than one plugin class, the context menu action will register *all* of them. This is usually convenient – e.g., if you have a plugin file with a base class and a nested plugin class or multiple related plugins, you can register them together.
+Right-click the plugin project and select **Register Plugin(s)**.
 
-## Registering all plugins in a project
+Project-level registration reconciles the complete compiled assembly. In addition to creating and updating components, it identifies registered plugin types that no longer exist in code—for example after a class is renamed or deleted.
 
-If you want to register every plugin in the project (for example, on initial deployment of a new plugin library or after making changes across multiple plugin classes), you can:
+By default, Xrm Tools prompts before deleting those stale registrations. Review the listed plugin types, step counts, and API counts carefully:
 
-1. **Right-click** on the **project** in Solution Explorer (the project that contains your plugins).
-2. Select **Register Plugin(s)** from the context menu.
+- Choose **Delete** to make Dataverse match the compiled project.
+- Choose **Cancel** if the removal is accidental or the project is incomplete.
 
-<img src="https://github.com/user-attachments/assets/5c67ee94-cc77-43e2-abb0-4d4c82a6eebb" alt="Screenshot of context menu of project in Visual Studio Solution Explorer" width=500 />
+The prompt can be configured under **Tools > Options > Xrm Tools > General > Plugin Registration**. Keeping it enabled is recommended.
 
-When you run the register command at the project level, Xrm Tools will:
+> [!IMPORTANT]
+> Project registration treats the compiled assembly as the intended complete state. Use file-level registration when working with only part of a legacy or shared registration set.
 
-- Build the project if needed.
-- Go through all plugin classes in the project (all classes with the `[Plugin]` attribute) and ensure they are registered in the Current Environment. This includes creating the assembly if not present, and creating/updating all plugin types, steps, and images as necessary.
-- Just like the single plugin case, everything is done in one transaction for classical plugins. If something fails, none of the changes are applied (so you won’t end up with a partially registered assembly or half-created steps).
+## Registration consistency
 
-**What Xrm Tools handles automatically during registration:**
+For classical plugin assemblies, Xrm Tools submits the assembly and registration changes as one Dataverse transaction. A failure rolls back the transaction rather than leaving half-applied steps and images.
 
-- It checks if the assembly in the environment needs to be updated (e.g., if you changed the version number or added new plugins). It will upload the new assembly if required.
-- It adds any new plugin types (classes) that aren’t registered yet, and updates existing ones if needed.
-- It adds new steps or updates existing steps (for example, if you changed a step’s filtering attributes or stage, Xrm Tools will apply those changes).
-- If you removed a `[Step]` attribute from code, Xrm Tools will detect that and can remove the corresponding registration from the server.
-- All operations occur within one Dataverse transaction for consistency.
+## Packaged plugins and dependencies
 
-Using these integrated registration features means you can write code, hit save (to generate code), build, and deploy to Dataverse all from Visual Studio. This tight loop can greatly speed up development and testing of plugins.
+If the plugin project is configured to generate a NuGet package, Xrm Tools can register it as a plugin package. This supports dependent assemblies packaged with the plugin. When a target `[Solution]` is declared, Xrm Tools can use that solution’s publisher prefix for the package name.
 
-> [!NOTE]
->
-> If you need your plugin registrations to be in a specific solution other thant the preferred solution of the environment, you can add a `[Solution("Your-Solution-Unique-Name")]`. Read more about it in [Assigning a Solution to Registrations](assigning-a-solution-to-registrations).
+Package deployment may require more than one Dataverse transaction because package and assembly operations have different lifecycles.
+
+## Unregister an assembly or package
+
+Right-click the plugin project and select **Unregister from Dataverse**. Xrm Tools asks for confirmation, then removes the matching plugin assembly or plugin package and its registrations from the active environment.
+
+> [!CAUTION]
+> Unregistration is destructive. Confirm both the selected project and toolbar environment before continuing.
+
+## Use a specific solution
+
+Without `[Solution]`, new registration components use the environment’s preferred solution behavior. To select an existing unmanaged solution explicitly:
+
+```csharp
+[assembly: Solution("contoso_core")]
+```
+
+See [Solution-aware plugin registration](Solution-Aware-Plugins).
+
+## Monitor progress
+
+Registration status appears in the Visual Studio status bar and Xrm Tools Output pane. Increase **Logging Level** under **Tools > Options > Xrm Tools > General** when diagnosing failures. Return the level from `Trace` after troubleshooting because trace logging can generate extra model files and affect save performance.
+
+<!-- VIDEO PLACEHOLDER
+Title: File registration versus project reconciliation
+Suggested length: 90–120 seconds
+Show: register one plugin file, then rename a second plugin and run project registration to demonstrate the removed-plugin confirmation dialog.
+-->
+
+> [!TIP]
+> **Video placeholder — File versus project registration.** Emphasize the safety implications of project-level reconciliation.
+
+## Next steps
+
+- [Write a plugin](Writing-a-Plugin)
+- [Write a Custom API](Writing-a-Custom-API)
+- [Solution-aware plugin registration](Solution-Aware-Plugins)
+- [Troubleshooting registration](Troubleshooting#plugin-registration)

@@ -1,90 +1,87 @@
-Xrm Tools uses **Scriban** templates (a powerful templating language) to generate code. Scriban is a fast, powerful, safe and lightweight language that is very easy to learn. Scriban is also compatible with `liquid`, but it's richer and more powerful. To learn more about Scriban, please visit [Scriban GitHub Repo](https://github.com/scriban/scriban?tab=readme-ov-file#documentation).
+# Customize code-generation templates
 
-## How does code generation work in Xrm Tools
+Xrm Tools generates plugin, entity, global option-set, and FetchXML code with Scriban templates. Override templates when your team needs different base classes, naming, helper methods, output shapes, or conventions.
 
-Code generation is an opt-in feature in Xrm Tools. You can enable code generation for your plugins and entities in Visual Studio. After installing Xrm Tools, if you right click on any C# file in the Solution Explorer, you will notice the following two new commands in the context menu.
+## Before customizing
 
-* Enable Xrm Plugin Code Generation
-* Enable Xrm Entity Code Generation
+Open the generated `.g.cs` file and confirm the desired result cannot be achieved with an attribute or project setting. Template overrides become code your team must review and update when Xrm Tools changes its default templates.
 
-<img src=".media/screenshots/plugin-codegen-enable.png" alt="Screenshot of context menu in Visual Studio showing Set as definition... highlighted in the list." width=350 />
+## Template selection order
 
-Depending on whether your file contains a plugin or entities, you would choose one.
+For plugin, entity, and FetchXML generation, Xrm Tools selects the first available template:
 
-> [!NOTE]
->
-> Enabling code generation for a plugin will also give you the ability to register that plugin individually. This can be very usefull when your focus is on a single plugin and want to quickly deploy the assembly and register just that plugin.
+1. A file-specific `.sbncs` beside the input file.
+2. The relevant template in the project’s `CodeGenTemplates` folder.
+3. The relevant template in the solution’s `CodeGenTemplates` folder.
+4. The default template installed with Xrm Tools.
 
-After you enable code generation for a C# file, each time you save the file, it will go through three stages:
+The main defaults are:
 
-1. Analysis
-2. Augmentation
-3. Code Generation
+| Output | Main template |
+| --- | --- |
+| Plugin and Custom API code-behind | `Plugin.sbncs` |
+| Early-bound entity definitions | `Entity.sbncs` |
+| Shared global option sets | `GlobalOptionSets.sbncs` |
+| FetchXML execution code | `FetchXml.sbncs` |
 
-### Analysis
+Main templates include smaller templates for individual column types, targets, images, step inputs, and dependency injection.
 
-Xrm Tools will analyze your file to know the plugins or entities defined in that file and to discover the intention of your plugin based on the registration attributes, the type information, what are its dependencies (for potential dependency injection) and more. You can even inject some configuration to be used later on for code generation. All the information collected at this stage will create a meta model in memory.
+## Customize a project or solution
 
-### Augmentation
+Right-click the project or solution and use the Xrm Tools template commands to create its `CodeGenTemplates` folder. Xrm Tools copies the current defaults into that scope.
 
-After knowing all about your plugin or entities, Xrm Tools will query the current environment to augment the information about your plugin with the metadata that can be usefull later for code generation. For example if your plugin is supposed to register on `Update` of `Account` and needs a `PreImage` with specific  attributes. All the metadata of Account and its attributes will be added to the meta model.
+Edit only the templates required by your convention. Keeping unrelated defaults unchanged makes later comparison easier.
 
-### Code Generation
+## Override one definition file
 
-At this stage, XrmTools will look for the most relevant plugin generation for your plugin or entity in the following order:
+Place a template beside the input with the same base name and the `.sbncs` extension:
 
-1. A template file with the exact name of your file, but with ".sbncs" extension.
-2. A template file with the name "Plugin.sbncs" or "Entity.sbncs" under "CodeGenTemplates" folder in the project that your file belongs to.
-3. A template file with the name "Plugin.sbncs" or "Entity.sbncs" under "CodeGenTemplates" folder in your solution.
-4. The default template that comes with the current version of your Xrm Tools.
+```text
+NormalizeAccountName.cs
+NormalizeAccountName.sbncs
+```
 
->  [!NOTE]
->
-> The template matching process will give you the chance to customize the code generation plugin at any level and override it at a lower level. For example your can use the default template for all the projects, but customize it for a particular project.
+This is useful for an exceptional plugin without changing generation across a project.
 
-When the template is foud the in-memory model that was built during analysis and augmentation will be injected into the template to generate a C# file.
+## Inspect the input model
 
-<img src="./.media/diagrams/xrmtools-codegen-process.png" />
-
-The result file will be nested under the input file with the same name as the input file but with ".Generated" suffix to make it easily noticable.
-
-<img src="./.media/screenshots/xrmtools-codegen-codebehinds.png" alt="Screenshot of Solution Explorer showing two plugin files with their code-behind files" width=300/>
-
-## Customizing Templates
-
-If you need to customize code generation templates at your project or solution level, you can just right-click on the solution or project and select "Customize code generation templates" command. This will create the "CodeGenTemplates" at your desired level and all the templates under it.
-
-## Resetting Templates
-
-If you ever change your mind about customizing templates and wanted to go back, you can just delete the "CodeGenTemplates" folder.
-
-If you just want to reset the templates at project or solution level, just to customize them again, you can right click on the project or solution and select "Reset code generation templates" command. This will just reset the file to their default in the current version of Xrm Tools.
-
-> [!NOTE]
->
-> When you customize the templates, you will not benefir from the future versions of the template that might come in later versions of Xrm Tools. Each time you update Xrm Tools, by resetting the templates you can update your templates you can get the latest files and use GIT to compare the changes and update your customized templates manually.
-
-## Troubleshooting Templates
-
-By reviewing the default templates you can learn a lot about the available values in the input model that's injected to them and this model is used to generate code. I recommend the following guidelines to keep your templates healthy and upgradable.
-
-* Keep in mind that every time you save a file, your template code will be executed. When customizing templates be vary of the performance and Save different plugins to verify the impact.
-* When customizing templates try to isolate your customizations so if you later want to upgrade them according to the latest versions of Xrm Tools, it is easy to do so by a simple GIT compare.
-
-## Analyzing the Input Model
-
-You might want to know what data is available for your template to generate code. You can easily ask Xrm Tools to store the input model as a JSON file beside your input file. To do so:
-
-1. Go to Tools menu and select :gear: **Options...**
-2. Scroll all the way down to the bottom and find Xrm Tools (or you could just type).
-3. Increase the logging level to "Trace".
-
-By increasing the logging level to Trace, each time you save a plugin or entities file, a JSON file will be generated that represent the in-memory model injected to your plugin.
+Set **Tools > Options > Xrm Tools > General > Logging Level** to `Trace`, then save a generated-code-enabled input. Xrm Tools writes the analysis model as JSON beside the input so you can inspect the values available to Scriban.
 
 > [!WARNING]
->
-> Do not leave the logigging level at Trace. This will reduce the performance by generating more logs and also because of the expensive serialization of the input model, each time you save.
+> Return logging to `Information` after inspecting the model. Trace-level serialization and extra files can slow repeated saves and expose metadata that should not be committed unintentionally.
 
-## Read Next
+The high-level model combines:
 
-- [Registration Attributes](registration-attributes)
+- C# syntax and symbols discovered during analysis.
+- Registration attributes and code-generation settings.
+- Dataverse metadata retrieved from the active environment.
+- Input-file and project configuration.
+
+## Reset templates
+
+Use **Reset code generation templates** on the project or solution to replace customized copies with defaults from the installed Xrm Tools version. Compare changes in Git and reapply intentional customizations.
+
+Deleting an override makes Xrm Tools fall back to the next template scope.
+
+## Maintainable customization practices
+
+- Keep changes small and comment the reason, not the Scriban syntax.
+- Test a representative synchronous plugin, asynchronous plugin, Custom API, entity file, and FetchXML query.
+- Include nullable-enabled and older-language projects if your repository supports both.
+- Compare regenerated output before committing a new Xrm Tools version.
+- Avoid expensive template loops or repeated transformations because generation runs on save.
+
+<!-- VIDEO PLACEHOLDER
+Title: Override a Scriban template safely
+Suggested length: 120–180 seconds
+Show: create project templates, inspect a trace model, make one naming change, regenerate two files, and compare the diff before resetting.
+-->
+
+> [!TIP]
+> **Video placeholder — Customize and upgrade a template.** Include the Git comparison workflow that keeps overrides maintainable.
+
+## Next steps
+
+- [Generated code reference](Generated-Code-Reference)
+- [Code-generation settings](Code-Generation-Settings)
+- [Troubleshooting generated code](Troubleshooting#generated-code)

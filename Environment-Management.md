@@ -1,25 +1,71 @@
-The new environment management makes connecting to environments and switching between them a lot easier.
+# Manage Dataverse environments
 
-## Adding a new environment
+The environment dropdown in the Xrm Tools toolbar is the main place to add, edit, remove, test, and switch Dataverse connections.
 
-To add a new environment, you just need to open the Environment drop-down menu from the toolbar and select "Manage Environments..."
+## Open the environment manager
 
-> [!NOTE]
->
-> If you don't see the Environment drop-down list in your toolbar, make sure that Xrm Tool toobar is not hidden, by right-clicking on the toolbar and making sure Xrm Tools is selected in the list of toolbars.
+1. Find the **Xrm Tools** toolbar.
+2. Open its environment dropdown.
+3. Select **Manage Environments…**.
 
-<img src=".media/screenshots/xrmtools-environment-management.gif" />
+If the toolbar is not visible, right-click the Visual Studio toolbar area and enable **Xrm Tools**.
 
-## Switching between environments
+In the manager you can:
 
-To switch to another environment, you just need to click on the Environment drop-down menu in the toolbar and select a different environment.
+- Add an environment.
+- Change its friendly name or connection string.
+- Test authentication and connectivity.
+- Remove an environment you no longer use.
+- Choose the active environment.
 
-<img src=".media/screenshots/xrmtools-environment-switch.gif" />
+![Manage environments from the toolbar](.media/screenshots/xrmtools-environment-management.gif)
 
-Depending on the scope that you have selected for your environment management, the current environment will be stored the moment you choose a new environment from the list.
+<!-- VIDEO PLACEHOLDER
+Title: Manage several development environments
+Suggested length: 75–120 seconds
+Show: add Development and Test, edit one connection, test it, remove an unused environment, and explain which action changes the active environment.
+-->
 
-## New environment detection
+> [!TIP]
+> **Video placeholder — Manage several environments.** Demonstrate add, edit, test, delete, and active-environment selection from the toolbar.
 
-Whenever you open a solution that is bound to an unfamiliar environment, you'll notice a notification bar at the top of Visual Studio informing about it. If you click on "Add Environment" button, the new environment will be prefilled for you to add it to the list.
+## Switch environments
 
-<img src=".media/screenshots/xrmtools-environment-detection.gif" />
+Open the toolbar dropdown and select another environment. The new selection immediately becomes the metadata and deployment target used by Xrm Tools.
+
+![Switch the active environment](.media/screenshots/xrmtools-environment-switch.gif)
+
+> [!WARNING]
+> Check the selected environment before generating metadata-dependent code, previewing FetchXML, registering plugins, or running Dataverse solution commands.
+
+## Choose where the selection is remembered
+
+The **Current Environment Scope** setting controls where Xrm Tools stores the URL of the active environment.
+
+| Scope | Where the selection lives | Typical use |
+| --- | --- | --- |
+| Visual Studio options | Your Visual Studio profile | One private default across solutions |
+| Solution | Shared solution settings | Everyone working in a solution uses the same development URL |
+| Solution user | User-specific solution data | A private override for one solution |
+| Project | The project file | Different projects target different development environments |
+| Project user | User-specific project data | A private override for one project |
+
+Only the environment URL is stored with a solution or project. Authentication credentials and tokens are not written there.
+
+Configure the scope under **Tools > Options > Xrm Tools > General**, then choose the environment from the toolbar. For solution- or project-based scopes, **Set Dataverse Environment…** is also available from the relevant context menu.
+
+## Open a solution that names an unknown environment
+
+If a solution refers to an environment URL that is not in your local list, Xrm Tools displays an information bar. Select **Add Environment** to open the manager with the URL prefilled, then provide a friendly name and authenticate.
+
+![Add an environment detected from a solution](.media/screenshots/xrmtools-environment-detection.gif)
+
+## The Options-based editor
+
+The environment collection is also available under **Tools > Options > Xrm Tools > General > Environments**. This is the older entry point. Use it when already changing general settings; otherwise the toolbar workflow is faster and clearer.
+
+## Next steps
+
+- [Connection strings](Connection-Strings)
+- [Protect connection-string secrets](Connection-String-Secrets)
+- [Troubleshooting](Troubleshooting)

@@ -1,88 +1,122 @@
-With XRM Tools writing FetchXML queries is very easy. You can just create .fetch queries in Visual Studio with live preview and call them directly from your code - no more shuffling external tools and string manipulations anymore.
+# Write FetchXML queries
 
-Think of .fetch files as strongly-integrated, executable FetchXML assets—edited, previewed, and consumed directly from your code.
+Xrm Tools treats a `.fetch` file as an executable project asset: Visual Studio supplies Dataverse-aware completion and validation, shows query results in a preview, and generates an `IOrganizationService` extension method when the file is saved.
 
-## Prefer a Video?
-If you prefer you can watch the following walkthrough video in YouTube: [How to Build FetchXML Queries in Visual Studio (With Live Preview)](https://youtu.be/FHKNbbjpJcs). The video walks through creating a query, using live preview, and calling it from code.
+## Create a query
 
-## Writing a FetchXML Query
-1. Right-click in Solution Explorer and select Add > New FetchXml file in the context menu.
-2. Write your FetchXML query in the editor. Each time you save your query, it will be executed and the result will be displayed side-by-side with your query. Saving your query will also generate the necessary code to run your query.
-3. Call your query from anywhere in your code using the extension method generate for you. For example:
+Choose either route:
+
+- Right-click the project and select **New FetchXML file…**.
+- Use **Add > New Item…** and choose the Xrm Tools FetchXML item template.
+
+Write a query using logical table and column names:
+
+```xml
+<fetch top="25"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="../.xrmtools/schemas/Fetch.xsd">
+  <entity name="contact">
+    <attribute name="contactid" />
+    <attribute name="fullname" />
+    <order attribute="fullname" />
+  </entity>
+</fetch>
+```
+
+Completion is based on the active environment. The schema installed by `XrmTools.Meta.Attributes` also validates Xrm Tools parameter elements.
+
+## Preview results
+
+By default, saving executes the query and refreshes the preview beside the editor. Preview behavior is configurable under **Tools > Options > Xrm Tools > FetchXML**:
+
+- Enable or hide preview.
+- Place it beside or below the editor.
+- Execute manually, on save, or when the query changes.
+- Execute when a document opens.
+
+The preview always runs against the environment selected in the toolbar.
+
+> [!CAUTION]
+> Queries run with your active environment identity. Use sensible filters and limits while editing queries against large tables.
+
+## Execute the generated query
+
+Saving also runs the **XrmTools FetchXML Generator** and creates a nested `.g.cs` file. The default template generates an extension method for `IOrganizationService`:
 
 ```csharp
-var result = MyOrganizationService.ExecuteMyQuery();
+var contacts = organizationService.QueryActiveContacts();
 ```
 
-## Parametric Queries
-Sometimes you need to build parametric queries that can be passed values at runtime. There are two ways you can build parametric queries.
-1. Parametric attribute values
-2. Parametric query parts
+The exact method name and return shape follow the filename, selected columns, aliases, aggregates, parameters, and Scriban template. Open the generated file to see the signature.
 
-Use parametric attribute values when only values change; use parametric query parts when structure needs to change.
+## Parameterize attribute values
 
-### Parametric attribute values
-If you only need to make an attribute value in your query parametric, you just need to replace the value with `{{parameter:default-value}}` syntax.
-
-You don't need to define a default value for your parameter, but having one will let you test your query in the live preview smoothly.
-
-In the following example, the aggregate attribute is parametric and it has a default value "count". 
+Use `{{name:default-value}}` when only an XML attribute value changes:
 
 ```xml
-<fetch aggregate="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../.xrmtools/schemas/Fetch.xsd">
+<fetch>
   <entity name="account">
-    <attribute name="accountid" aggregate="{{aggregate:count}}" alias="account_aggregate"/>
+    <attribute name="accountid" aggregate="{{aggregate:count}}" alias="account_count" />
   </entity>
 </fetch>
 ```
 
-### Parametric query parts
-If you need to make a part of your query parametric, you will need to use `<param name="parameter-name">` element.
+The default is used by the editor preview. Generated code exposes the value as a method parameter.
 
-In the following example, the entire filter part is parametric and can be replaced at runtime.
+If no preview default is useful, omit the part after the colon:
 
 ```xml
-<fetch distinct="false" aggregate="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../.xrmtools/schemas/Fetch.xsd">
-  <entity name="account">
-    <attribute name="accountid" aggregate="count" alias="account_count"/>
-    <param name="filterXml"/>
-  </entity>
-</fetch>
+<condition attribute="statecode" operator="eq" value="{{stateCode}}" />
 ```
 
-If you prefer to provide a default value, you'll just need to add the default value as the content of `<param>` element - like the following example:
+## Parameterize an XML fragment
+
+Use `<param>` when an entire query fragment changes:
 
 ```xml
-<fetch distinct="false" aggregate="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../.xrmtools/schemas/Fetch.xsd">
+<fetch>
   <entity name="account">
-    <attribute name="accountid" aggregate="count" alias="account_count"/>
-    <param name="filterXml"/>
+    <attribute name="accountid" />
+    <param name="filterXml">
       <filter type="and">
-        <condition attribute="name" operator="like" value="a%" />
+        <condition attribute="statecode" operator="eq" value="0" />
       </filter>
     </param>
   </entity>
 </fetch>
 ```
 
-## Customizing FetchXML Editor
+The content of `<param>` is the preview default. At runtime, the generated method can replace the complete parameter element with the supplied fragment.
 
-You can customize the editor from the menu Tools > Options > Xrm Tools. For example you can split the editor/preview horizontally or set the preview to run your query as you type.
+Use value parameters whenever possible. Fragment parameters are intentionally more flexible, so callers are responsible for supplying valid FetchXML structure.
 
-## Customizing Code Generation
+## Pass settings to a custom template
 
-Just like plugin code generation or entity code generation, FetchXML also uses Scriban templates for code generation. The name of the template file is "FetchXml.sbncs".
-
-## Providing Configuration in Queries
-
-If you want your custom code generation to work differently based on configuration passed from your queries you can send configuration values in key-value pairs to your code generation template. Your configurations should be written as XML comments, using the following format:
+Put template settings near the top of the query as XML comments:
 
 ```xml
-<!--fx.key : value-->
+<!--fx.return_mode : single-->
 ```
 
-Configurations should be written at the top of your queries. In your templates these configurations can be accessed from `settings.key`.
+The custom Scriban template reads this value through `settings.return_mode`.
 
-## Read Next:
+## Customize generation
 
-* [Plugin Code Generation](Plugin-Code-Generation)
+FetchXML uses `FetchXml.sbncs`. A file-specific template named after the query can override it, followed by project- and solution-level template locations.
+
+See [Customize code-generation templates](Customizing-Code-Generation-Templates).
+
+<!-- VIDEO PLACEHOLDER
+Title: Author, preview, and execute a FetchXML query
+Suggested length: 90–120 seconds
+Show: create a .fetch item, use table/column completion, save for preview, add a value parameter, and call the generated extension method.
+-->
+
+> [!TIP]
+> **Video placeholder — FetchXML from editor to C#.** Include both the live preview and the generated method signature.
+
+## Next steps
+
+- [Generated code reference](Generated-Code-Reference)
+- [Customize code-generation templates](Customizing-Code-Generation-Templates)
+- [Troubleshooting generated code](Troubleshooting#generated-code)

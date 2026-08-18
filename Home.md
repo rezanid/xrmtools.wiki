@@ -1,36 +1,54 @@
-Xrm Tools is a Visual Studio extension that simplifies plugin development for Microsoft Dataverse (Power Platform). It enhances developer productivity by offering:
+# Xrm Tools documentation
 
-- Attribute-driven plugin registration
-- Source-generated dependency injection
-- Integrated plugin and Custom API registration from within Visual Studio
-- Context-aware IntelliSense for Dataverse entities and messages and other metadata.
-- FetchXML editor with full IntelliSense support.
-- Automatic code generation for early-bound entities, messages, custom APIs and more.
-- Code analyzers to catch issues before deployment
-- Code fixers that correct human errors
+Xrm Tools makes Power Platform development feel native in Visual Studio. It keeps plugin and Custom API registration beside the code, adds Dataverse-aware IntelliSense, generates repetitive C# for you, and brings common deployment and solution tasks into the IDE.
 
-> [!Note]
->
-> Xrm Tools is a development-time tool. Your compiled plugin assemblies do not depend on it. You can build, deploy, and execute your plugins without Xrm Tools installed.
+Use this documentation if you build plugins, Custom APIs, FetchXML queries, early-bound entities, or Dataverse solutions with Xrm Tools. It describes the developer experience; it does not cover building the extension itself.
 
-Xrm Tools **does not impose any particular framework or base class** for your plugins – you can structure your code as you wish. The only requirement is to use certain attributes in your code to declaratively specify plugin registration details (and optionally to enable advanced features like dependency injection). These attributes are *design-time annotations* and have no effect on the actual runtime behavior of your plugin assemblies.
+## Choose where to start
 
-## 📖 Read  
+| I want to… | Start here |
+| --- | --- |
+| Install Xrm Tools and connect Visual Studio | [Getting started](Getting-Started) |
+| Create and deploy my first plugin | [Write a plugin](Writing-a-Plugin) |
+| Add Xrm Tools to existing plugins | [Migrate existing plugins](Migrate-plugins-to-Xrm-Tools) |
+| Build a Custom API in C# | [Write a Custom API](Writing-a-Custom-API) |
+| Write and preview FetchXML | [Write FetchXML queries](Writing-FetchXML-Queries) |
+| Generate early-bound table classes | [Generate typed entities](Typed-Entities) |
+| Work with a Dataverse solution project | [Dataverse solution projects](Dataverse-Solution-Projects) |
+| Build TypeScript or JavaScript web resources | [Build web resources](Building-Web-Resources) |
+| Understand generated files and dependencies | [How Xrm Tools works](How-Xrm-Tools-Works) |
 
-To get started, read the following wiki pages:
+## What Xrm Tools adds to Visual Studio
 
-* [Installation and Setup](installation-and-setup)
-* [Writing a Plugin](writing-a-plugin)
-* [Writing a Custom API](writing-a-custom-api)
-* [Registration Attributes](registration-attributes)
+- Registration-as-code for plugins, steps, images, and Custom APIs.
+- Environment-aware completion for messages, tables, columns, solutions, and APIs.
+- Developer-visible `.g.cs` code-behind files for plugins, APIs, FetchXML, and early-bound entities.
+- Reflection-free, generated dependency wiring for plugins.
+- File- or project-level plugin registration and project-level unregistration.
+- A FetchXML editor with metadata completion, schema validation, preview, and generated execution methods.
+- Project and item templates for common Power Platform development tasks.
+- Dataverse Explorer for browsing plugin registrations and table metadata.
+- `.cdsproj` creation and lifecycle commands backed by the Power Platform CLI.
+- MSBuild integration for npm-based TypeScript and JavaScript web resources.
+- Roslyn analyzers, code fixes, and refactorings for common mistakes and migration tasks.
 
-## 🎥 Watch
+## A good Visual Studio citizen
 
-You can also watch the videos in [Using Xrm Tools in Visual Studio](https://www.youtube.com/playlist?list=PLejZuRVoZE_InjLPQhjE2PV0f7z3Oa2RZ) playlist in YouTube.
+Xrm Tools is a development-time tool:
 
-## ❓ FAQ
+- It does not require administrator privileges or send telemetry.
+- It does not require a particular plugin base class or framework.
+- Generated code is visible in your project and can be reviewed in source control.
+- The attribute package contributes source to your compilation rather than a runtime assembly dependency.
+- Your compiled plugins continue to work if another developer does not have the extension installed.
 
-* Q: What happens if a developer who doesn't have Xrm Tools, opens the project I have written with the help of Xrm Tools?
-* A: Even if a developer doesn't have the Xrm Tools extension. They will be able to build and register plugins as usual using any other tool. However they will lose the productivity features that come with Xrm Tool.
-* Q: What happens to the projects I have written with Xrm Tools if I uninstall the extension?
-* A: If you uninstall Xrm Tools extension, you can still build and register your plugin using the traditional tools like Plugin Registration Tool. The code generated by the tool will remain as your code. However, you will lose the productivity features that come with Xrm Tools.
+> [!NOTE]
+> Developers without the extension can build the project and use another deployment tool. They will not receive Xrm Tools IntelliSense, on-save code generation, or Visual Studio registration commands.
+
+## Learn the model
+
+Xrm Tools treats source code as the intended state of plugin registration. The extension reads the attributes in your project, compares them with the selected Dataverse environment, and applies the required changes. See [How Xrm Tools works](How-Xrm-Tools-Works) before adopting Xrm Tools across an existing codebase.
+
+## Get help
+
+If a command or generated file does not behave as expected, start with [Troubleshooting](Troubleshooting). For defects and feature requests, [open an issue](https://github.com/rezanid/xrmtools/issues).
