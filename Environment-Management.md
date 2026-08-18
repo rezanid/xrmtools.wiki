@@ -17,7 +17,7 @@ To switch to another environment, you just need to click on the Environment drop
 <img src=".media/screenshots/xrmtools-environment-switch.gif" />
 
 <video width="640" height="360" controls>
-  <source src="path/to/video.mp4" type="video/mp4">
+  <source src=".media/screenshots/xrmtools-codegen-any-message.webm">
   Your browser does not support the video tag.
 </video>
 
