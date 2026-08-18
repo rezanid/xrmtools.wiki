@@ -39,8 +39,6 @@ The toolbar is the recommended way to manage environments.
 
 Xrm Tools uses Microsoft authentication and prompts you to sign in when interaction is required.
 
-<video controls><source src="path/to/video.mp4" type="video/mp4">Your browser does not support the video tag.</video>
-
 <!-- VIDEO PLACEHOLDER
 Title: Add and select a Dataverse environment
 Suggested length: 60–90 seconds

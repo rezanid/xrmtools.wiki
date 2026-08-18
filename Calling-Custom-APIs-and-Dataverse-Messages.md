@@ -63,14 +63,9 @@ var response = (CalculateDeliveryQuoteResponse)service.Execute(
 Money price = response.Price;
 ```
 
-<!-- VIDEO PLACEHOLDER
-Title: Generate and execute typed Dataverse message classes
-Suggested length: 90–120 seconds
-Show: use message-name completion, apply request and response refactorings, execute the typed request, then re-run after adding an API parameter.
--->
+The following video demonstrates creating proxy request and response types for a custom API (or action) called `test_Echo`  and creating an extension method for `IOrganizationService` to call it.
 
-> [!TIP]
-> **Video placeholder — Generate a typed message client.** Demonstrate both IntelliSense and safe regeneration after the API evolves.
+<video controls with=800><source src=".media/screenshots/xrmtools-customapi-proxy.mp4" type="video/mp4">Your browser does not support the video tag.</video>
 
 ## Next steps
 
