@@ -1,24 +1,47 @@
-Connection Strings in Xrm Tools are stored without encryption. In typical scenarios this is not an issue. In fact you can even opt to store them in the project file and check-in to your source repository. This way other developers or your CI/CD pipeline can benefit from them. But, you might need to rely on client secrets in circumstances that Single-Sign-On is not an option. For those scenarios, Xrm Tools supports reading values from environment variables and Windows Credential Manager.
+# Protect connection-string secrets
 
-## Using Environment Variables
-To use the value of an environment variable in your connection string just refer to its name by using `{env:variable-name}`. For example:
+Use environment-variable or Windows Credential Manager tokens when a Dataverse connection requires a client secret. Xrm Tools expands these tokens at connection time, so the secret does not need to appear in the stored connection string.
+
+## Environment variables
+
+Reference an environment variable with `{env:VARIABLE_NAME}`:
+
+```text
+Url=https://contoso-dev.crm4.dynamics.com;ClientId=00000000-0000-0000-0000-000000000000;ClientSecret={env:CONTOSO_DATAVERSE_SECRET}
 ```
-Url=https://myenvironment.crm4.dynamics.com;clientid=12345-12345-12345;clientsecret={env:CLIENT_ID_1}
-```
 
+The environment variable must be available to the Visual Studio process. Restart Visual Studio after creating or changing a user-level variable.
 
-## Using Credentials from Windows Credentials Manager
-Each entry in Windows Credentials Manager can have a username and a password value. You can use the following syntax to use either of them.
+## Windows Credential Manager
 
-| Token | Description |
+Reference the username or password of a Windows Credential Manager entry:
+
+| Token | Value read |
 | --- | --- |
-| {cred:credential-entry-name:username} | Reads the username part of the credential from Windows Credential Manager. |
-| {cred:credential—entry-name:password} | Reads the password part of the credential from Windows Credential Manager. |
-
-To add an entry to Windows Credential Manager, just search for “credential manager” from the start menu and in the Windows Credentials tab, add a new entry. Then provide a password and optionally a username.
+| `{cred:entry-name:username}` | Username field |
+| `{cred:entry-name:password}` | Password field |
 
 Example:
+
+```text
+Url=https://contoso-dev.crm4.dynamics.com;ClientId=00000000-0000-0000-0000-000000000000;ClientSecret={cred:ContosoDataverse:password}
 ```
-Url=https://myenvironment.crm4.dynamics.com;clientid=12345-12345-12345;clientsecret={cred:Env1Secret:password}
-```
-The above example reads the password part of a credential called Env1Secret.
+
+To create the entry:
+
+1. Open **Credential Manager** from Windows.
+2. Select **Windows Credentials**.
+3. Add a generic credential.
+4. Use the credential name in the token.
+
+## Safe team workflow
+
+- Store only the tokenized connection string in shared configuration.
+- Give each developer the variable or credential entry through an approved secure channel.
+- Use different secrets for development automation and personal interactive access.
+- Never commit the resolved secret or paste it into build logs.
+
+## Next steps
+
+- [Connection strings](Connection-Strings)
+- [Manage environments](Environment-Management)

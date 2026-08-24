@@ -1,52 +1,96 @@
-Xrm Tools is very easy to setup. You will be able to install and set it up in about a minute.
+# Getting started
 
-## 1. Install the Xrm Tools extension
+This guide installs Xrm Tools, connects Visual Studio to a development environment, and prepares a C# project for Xrm Tools metadata.
 
-In Visual Studio, open the **Extensions** > **Manage Extensions** menu. Search for “Xrm Tools” and install the extension (you may need to restart Visual Studio after installation).
+## Prerequisites
 
-![](./.media/screenshots/xrmtools-extensions.png)
+- Visual Studio 2022 version 17.14 or later.
+- A Dataverse development environment and permission to read metadata.
+- A C# plugin project that references the Microsoft Dataverse SDK, or permission to create one from the Xrm Tools project template.
 
-## 2. Setup Power Platform Environment
+> [!WARNING]
+> Select a development environment. Xrm Tools can register and remove Dataverse components, so it should not be pointed casually at production.
 
-1. Open Tools -> Options.... and scroll down to find **Xrm Tools** in the list of options. This is where you can configure the extension.
+## 1. Install the extension
 
-   <img src="./.media/screenshots/xrmtools-options-empty.png" width=650/>
+1. In Visual Studio, select **Extensions > Manage Extensions**.
+2. Search for **Xrm Tools**.
+3. Install the extension and restart Visual Studio when prompted.
 
-2. Select the **Environments** in the list. Click the “…” button to add a new environment. Provide a **Connection String** which can simply be your environment URL and give it a name. 
+![Xrm Tools in Manage Extensions](./.media/screenshots/xrmtools-extensions.png)
 
-   
+After the first solution opens, Visual Studio displays the **Xrm Tools** toolbar. If it is hidden, right-click the toolbar area and enable **Xrm Tools**.
 
-> [!Note] 
->
-> In most cases, you can **just enter the environment’s URL** (e.g. https://test-environment.crm.dynamics.com) as the connection string and give it a friendly name. When needed, Xrm Tools will ask you to authenticate and caches your authentication token using Microsoft's official and latest MSAL library securely on your machine. (Read more about [**Connection Strings**](connection-strings)).
+## 2. Add an environment from the toolbar
 
-3. **Choose scope for Current Environment**: Decide how Xrm Tools should store the URL of your “Current Environment”. By default, current environment is stored in your Visual Studio settings, but you can also store it at the solution or project level:
+The toolbar is the recommended way to manage environments.
 
-   - **Global (Visual Studio options)** – The environment selection is kept per user on that machine. This is not shared with others.
-   - **Solution (.sln) file** – The environment URL is saved in the solution, which can be checked into source control so the team uses the same environment.
-   - **Project (.csproj) file** – The environment URL is saved in a specific project file (useful if each project targets a different environment).
-   - **Solution User Options (.suo) file** – The selection is private to you (not shared, used for personal overrides).
+1. Open the environment dropdown in the **Xrm Tools** toolbar.
+2. Select **Manage Environments…**.
+3. Add an environment.
+4. Give it a recognizable name, such as `Contoso Development`.
+5. Enter the environment URL as the connection string, for example:
 
-   Choose the option that fits your workflow. For example, small teams can store the environment URL in the solution or the project so everyone can work in the same development environment. Set the **Current Environment** option accordingly in the Xrm Tools settings, then click **OK** to close the Options dialog.
+   ```text
+   https://contoso-dev.crm4.dynamics.com
+   ```
 
->  [!Note]
->
-> If you chose to keep the environment in the solution or project, only the environment’s URL is stored in those files (not any credentials).
+6. Test or save the connection, the environment will be marked as active as it's your only environment at this point.
 
-5. **Set environment in Solution/Project (if applicable)**: If you configured the Current Environment to be stored in the solution or project, you need to initialize that setting in the context of the solution/project. **Right-click** on the solution (or project) in Solution Explorer and select **Set environment…** from the context menu.
+Xrm Tools uses Microsoft authentication and prompts you to sign in when interaction is required.
 
-   <img src="./.media/screenshots/contextmenu-project-setenvironment.png" alt="Screenshot of Project context menu showing Set environment... highlighted in it." width=450 />
+<video controls><source src=".media/screenshots/xrmtools-environment-management-toolbar.mp4" type="video/mp4">Your browser does not support the video tag.</video>
 
-   This will write the environment’s URL into the .sln or .csproj file. Other developers who open the solution (or other projects in the solution) will be able to use that same environment from Visual Studio.
+The older **Tools > Options > Xrm Tools > General** page also exposes the environment collection. It remains available, but the toolbar dropdown and **Manage Environments…** provide the primary workflow.
 
-## 3. Adding XrmTools.Meta.Attribute NuGet Package
+For multiple environments, connection-string options, and storage scopes, see [Manage environments](Environment-Management) and [Connection strings](Connection-Strings).
 
-1. In your plugin project, add the NuGet package **XrmTools.Meta.Attributes**. This is a source-only package that contains the custom attributes (like [Plugin], [Step], etc.) used by Xrm Tools. Because it’s a source-only (development) package, it won’t add any assembly references to your project, but it will make the attributes available in your code.
+## 3. Prepare a project
 
-At this point, Xrm Tools is installed and configured with your environment. The extension will remember the Current Environment you set. Next, you can start creating plugins or custom APIs within this Visual Studio solution.
+Choose one of these paths.
 
-## Read Next
+### Create a new plugin project
 
-* [Writing a Plugin](writing-a-plugin)
-* [Writing a Custom API](writing-a-custom-api)
-* [Connection Strings](connection-strings)
+Use the Xrm Tools Power Platform plugin project template. It creates a project with the required SDK packages, the Xrm Tools attribute package, and a generated-code-enabled sample plugin.
+
+See [Project and item templates](Project-and-Item-Templates).
+
+### Add Xrm Tools to an existing project
+
+Install the NuGet package:
+
+```text
+XrmTools.Meta.Attributes
+```
+
+Use `PrivateAssets="all"` so it remains a development dependency. The package supplies attributes, dependency-scope support, analyzers, and FetchXML schema assets through source generation and build assets.
+
+```xml
+<PackageReference Include="XrmTools.Meta.Attributes" Version="1.2.0">
+  <PrivateAssets>all</PrivateAssets>
+  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+</PackageReference>
+```
+
+The exact current version can be selected through NuGet rather than copied from this example.
+
+## 4. Confirm the setup
+
+Create a C# file and enter:
+
+```csharp
+using XrmTools.Meta.Attributes;
+
+[Plugin]
+```
+
+The attribute should resolve. With an active environment, typing a `[Step("` argument should offer Dataverse message names.
+
+If the attributes do not resolve, restore and rebuild the project. If metadata completion is empty, verify the environment in the toolbar and review [Troubleshooting](Troubleshooting).
+
+## Next steps
+
+- [Write a plugin](Writing-a-Plugin)
+- [How Xrm Tools works](How-Xrm-Tools-Works)
+- [Manage environments](Environment-Management)
+- [Project and item templates](Project-and-Item-Templates)

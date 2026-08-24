@@ -1,9 +1,83 @@
-Xrm Tools is flexible and can adapt to different project structures or advanced requirements. Here are a couple of patterns and extensibility points for advanced users:
+# Use plugin base classes
 
-**1. Using Base Classes for Plugins**: You might have common logic that you want to reuse across multiple plugins. For example, you may create an abstract `PluginBase` class that implements `IPlugin.Execute`, does some initial common work (like obtaining services from the provider, or handling error logging uniformly), and then calls an abstract method that derived classes implement. Xrm Tools works well with this pattern:
+Xrm Tools does not require a base class. If your project already centralizes tracing, exception handling, or service providers in one, generated code can reuse inherited members instead of duplicating them.
 
-- You can still put `[Plugin]`, `[Step]`, etc., on the derived classes.
-- If PluginBase sets up some services (like a tracing service) and you want the derived classes to use that instead of creating their own, mark the base property as `[DependencyProvider]` (as shown in the [DI example](dependency-injection)). Derived plugins can then declare a `[Dependency]` on something that matches the type, and Xrm Tools will inject the base-provided instance.
-- Xrm Tools code generation will include base class properties in consideration. It won’t override your base class logic; You would call methods you need in the generated partial class.
-- **Pattern example**: Have `PluginBase` retrieve `IPluginExecutionContext` and `IOrganizationService` from IServiceProvider and maybe store them or wrap them in a context object. Then in your derived plugin’s Execute, you call into that context. Xrm Tools doesn’t mind this structure at all. The attributes still go on the derived class.
-- This pattern helps maintain DRY (Don’t Repeat Yourself) principles by putting shared setup or utilities in one place.
+## Keep registration on the concrete type
+
+Put `[Plugin]`, `[Step]`, `[Image]`, and `[CustomApi]` on the concrete plugin:
+
+```csharp
+public abstract class PluginBase : IPlugin
+{
+    public void Execute(IServiceProvider serviceProvider)
+    {
+        try
+        {
+            ExecuteCore(serviceProvider);
+        }
+        catch (InvalidPluginExecutionException)
+        {
+            throw;
+        }
+        catch (Exception exception)
+        {
+            throw new InvalidPluginExecutionException(
+                "The plugin could not complete.", exception);
+        }
+    }
+
+    protected abstract void ExecuteCore(IServiceProvider serviceProvider);
+}
+
+[Plugin]
+[Step("Update", "account", "name", Stages.PreOperation,
+    ExecutionMode.Synchronous)]
+public partial class NormalizeAccountName : PluginBase
+{
+    protected override void ExecuteCore(IServiceProvider serviceProvider)
+    {
+        using (CreateScope(serviceProvider))
+        {
+            Target.Name = Target.Name?.Trim();
+        }
+    }
+}
+```
+
+## Reuse dependency helpers
+
+If a base class already defines compatible `Require`, `TryGet`, `Set`, `SetAndTrack`, entity-conversion helpers, or `CreateScope`, the default template detects those methods and avoids generating duplicates.
+
+For per-concrete-plugin dependency scopes, a generic base class can expose helpers using its plugin type parameter. Compare generated output after changing signatures; the generator matches known method names and inheritance metadata.
+
+## Provide inherited dependencies
+
+Mark a base-class property with `[DependencyProvider]` when derived plugins should use the instance created by the base:
+
+```csharp
+public abstract class PluginBase : IPlugin
+{
+    [DependencyProvider]
+    protected ITracingService Tracing =>
+        TryGet<ITracingService>(out var existing)
+            ? existing
+            : throw new InvalidOperationException(
+                "The tracing service has not been initialized.");
+
+    // ...
+}
+```
+
+Provider properties can be inherited. Dependencies and constructors declared on the concrete plugin and its relevant base types are included in analysis.
+
+## Override scope creation intentionally
+
+When the base class has a virtual `CreateScope(IServiceProvider)` with a compatible return value, generated code can override it, call the base implementation, and add the concrete plugin’s registrations.
+
+Keep scope creation per execution and avoid storing services on a reused plugin instance. Dataverse may cache plugin instances and execute them concurrently.
+
+## Next steps
+
+- [Dependency injection](Dependency-Injection)
+- [Plugin code generation](Plugin-Code-Generation)
+- [Customize code-generation templates](Customizing-Code-Generation-Templates)

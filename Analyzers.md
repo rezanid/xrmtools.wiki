@@ -187,6 +187,8 @@ public sealed class MyPlugin : PluginBase
 
 If a helper method is reachable both inside and outside a scope, any dependency reads inside that helper will still be flagged because the access is not guaranteed to be scoped.
 
+<a id="xrmtools006---invalid-step-stage-and-mode"></a>
+
 ## `XrmTools006` - Invalid step stage and mode combination
 
 **Trigger**: A `[XrmTools.Meta.Attributes.Step]` attribute uses `ExecutionMode.Asynchronous` with `Stages.PreValidation` or `Stages.PreOperation`. This is checked across all supported `StepAttribute` constructor overloads, and also when `Mode` is overridden as a named argument.

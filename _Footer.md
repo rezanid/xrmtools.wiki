@@ -1,2 +1,1 @@
-Got questions or feature requests?  
-Feel free to [open an issue](https://github.com/rezanid/xrmtools/issues)
+Xrm Tools documentation · [Report a problem or request a feature](https://github.com/rezanid/xrmtools/issues)

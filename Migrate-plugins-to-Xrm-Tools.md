@@ -1,43 +1,65 @@
-You don't have to write plugins from scratch to enable features like code-generation or qucik registration. By adding registration attributes like `[Plugin]`, `[Step]`, `[Image]` and `[CustomApi]` to any plugin you can enable these features. However, it can be tedious to add these attributes when you already have several old plugins. There is also a chance to make errors or miss something like a filtering attribute, even with the code completion that comes with Xrm Tools. 
+# Migrate existing plugins to Xrm Tools
 
-To help you quickly and with virtually no error, add these attributes, Xrm Tools comes with two light bulb actions that generates them with one click.
+Existing Dataverse plugins do not need to be rewritten or moved to a particular base class. Add Xrm Tools metadata, import existing registration details with a refactoring, and opt into code generation only where it helps.
 
-* [Plugin Registration Refactoring Action](#Plugin-Registration-Refactoring-Action)
-* [Custom API Registration Refactoring Action](#Custom-API-Registration-Refactoring-Action)
+## Before you begin
 
-## Plugin Registration Refactoring Action
+- Install `XrmTools.Meta.Attributes` in the existing plugin project.
+- Select the environment where the current registrations exist.
+- Ensure the compiled type name matches the registered plugin type.
+- Commit or otherwise back up the project before applying bulk refactorings.
 
-To add all the missing registration attributes you just need to do the following.
+## Import a plugin registration
 
-1. Add `[Plugin]` attribute to an existing plugin
-2. Click on the light bulb :bulb: that appears or press <kbd>Ctrl</kbd> + <kbd>.</kbd>.
-3. Select **Expand `[Plugin]` attribute and add `[Step]` and `[Image]` attributes**
+1. Add `[Plugin]` to an existing plugin class.
+2. Put the caret on the attribute.
+3. Press <kbd>Ctrl</kbd>+<kbd>.</kbd> or open the light bulb.
+4. Select **Expand `[Plugin]` attribute and add `[Step]` and `[Image]` attributes**.
+5. Review the preview and apply it.
 
-You will see a preview first and when you apply:
+Xrm Tools reads the selected environment and adds the plugin metadata, steps, and images it finds. Values that can be inferred safely may be omitted.
 
-* The `[Plugin]` attribute will be expanded to include all the missing properties like Name, FriendlyName and Description if needed (e.g. if the name of the plugin is the same as the type, it won't be added).
-* `[Step]` and `[Image]` attributes will be added with all their necessary properties.
+![Import plugin attributes with a refactoring](./.media/screenshots/xrmtools-refactoring-plugin-attributes.gif)
 
-![Video of Plugin light bulb action, adding all the missing attributes to a plugin](./.media/screenshots/xrmtools-refactoring-plugin-attributes.gif)
+## Import a Custom API definition
 
+1. Add `[Plugin]` and `[CustomApi("publisher_ApiName")]` to the implementing class.
+2. Put the caret on `[CustomApi]`.
+3. Press <kbd>Ctrl</kbd>+<kbd>.</kbd>.
+4. Choose either:
+   - **Expand `[CustomApi]` attribute**.
+   - **Expand `[CustomApi]` and add Request/Response nested classes**.
+5. Review names, optionality, logical entity names, and types before applying.
 
+![Import Custom API metadata with a refactoring](./.media/screenshots/xrmtools-refactoring-customapi-attribute.png)
 
-## Custom API Registration Refactoring Action
+## Adopt code generation gradually
 
-Similar to the previous light bulb action, you to add (this time) two attributes, a `[Plugin]` and a `[CustomApi]` attribute, but the refactoring action is on the `[CustomApi]` attribute. Here's what you need to do:
+After registration attributes are correct:
 
-1. Add a `[Plugin]` and a `[CustomApi("logical name of the API")]` attribute. Don't forget the name of the API, the code completion lists all the existing APIs to help you pick the right one without fully typing it yourself. 
-2. On the `[CustomApi]` attribute, click on the :bulb: light bulb the apears or press <kbd>Ctrl</kbd> + <kbd>.</kbd>.
-3. Select either of the following refactoring actions:
-   * Expand [CustomApi] attribute.
-   * Expand [CustomApi] attribute and add Request / Response nested classes.
+1. Make the plugin class `partial`.
+2. Right-click the file and select **Plugin code generation**.
+3. Save and inspect the generated `.g.cs` file.
+4. Replace manual parameter access with generated members only where useful.
+5. Add generated dependency injection independently from registration.
 
-The refactoring actions will do exactly what they say.
+You can keep an existing base class and execution pattern. See [Use plugin base classes](Using-Base-Classes-for-Plugins).
 
-![Picture of Custom Api light bulb action, adding all the missing attributes to a plugin](./.media/screenshots/xrmtools-refactoring-customapi-attribute.png)
+## First deployment after migration
 
-## Read Next:
+Prefer file-level **Register Plugin(s)** while validating one migrated type at a time. Use project-level registration only after every type expected in that Dataverse assembly is represented by the compiled project.
 
-* [Plugin Code Generation](Plugin-Code-Generation)
-* [Dependency Injection](Dependency-Injection)
-* [Writing a Custom API](writing-a-custom-api)
+<!-- VIDEO PLACEHOLDER
+Title: Adopt Xrm Tools in an existing plugin project
+Suggested length: 90–150 seconds
+Show: add the package, import registration attributes, compare with Dataverse, enable code generation, and register only the migrated file.
+-->
+
+> [!TIP]
+> **Video placeholder — Retrofit an existing plugin.** Focus on preserving the existing architecture while importing registration metadata safely.
+
+## Next steps
+
+- [Register and unregister plugins](Registering-Plugins)
+- [Plugin code generation](Plugin-Code-Generation)
+- [Registration attributes](Registration-Attributes)
