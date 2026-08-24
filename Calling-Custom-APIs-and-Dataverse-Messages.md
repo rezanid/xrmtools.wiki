@@ -65,7 +65,7 @@ Money price = response.Price;
 
 The following video demonstrates creating proxy request and response types for a custom API (or action) called `test_Echo`  and creating an extension method for `IOrganizationService` to call it.
 
-<video controls with=800><source src=".media/screenshots/xrmtools-customapi-proxy.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+<video controls><source src=".media/screenshots/xrmtools-customapi-proxy.mp4" type="video/mp4">Your browser does not support the video tag.</video>
 
 ## Next steps
 

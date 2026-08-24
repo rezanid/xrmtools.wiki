@@ -39,14 +39,7 @@ The toolbar is the recommended way to manage environments.
 
 Xrm Tools uses Microsoft authentication and prompts you to sign in when interaction is required.
 
-<!-- VIDEO PLACEHOLDER
-Title: Add and select a Dataverse environment
-Suggested length: 60–90 seconds
-Show: reveal the Xrm Tools toolbar, choose Manage Environments, add a URL-only connection, test it, save it, and switch to it from the dropdown.
--->
-
-> [!TIP]
-> **Video placeholder — Add and select an environment.** Show the toolbar-first workflow from an empty environment list through a successful switch.
+<video controls><source src=".media/screenshots/xrmtools-environment-management-toolbar.mp4" type="video/mp4">Your browser does not support the video tag.</video>
 
 The older **Tools > Options > Xrm Tools > General** page also exposes the environment collection. It remains available, but the toolbar dropdown and **Manage Environments…** provide the primary workflow.
 

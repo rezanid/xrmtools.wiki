@@ -21,7 +21,7 @@ The main defaults are:
 | --- | --- |
 | Plugin and Custom API code-behind | `Plugin.sbncs` |
 | Early-bound entity definitions | `Entity.sbncs` |
-| Shared global option sets | `GlobalOptionSets.sbncs` |
+| Global OptionSets | `GlobalOptionSets.sbncs` |
 | FetchXML execution code | `FetchXml.sbncs` |
 
 Main templates include smaller templates for individual column types, targets, images, step inputs, and dependency injection.
@@ -71,14 +71,11 @@ Deleting an override makes Xrm Tools fall back to the next template scope.
 - Compare regenerated output before committing a new Xrm Tools version.
 - Avoid expensive template loops or repeated transformations because generation runs on save.
 
-<!-- VIDEO PLACEHOLDER
-Title: Override a Scriban template safely
-Suggested length: 120–180 seconds
-Show: create project templates, inspect a trace model, make one naming change, regenerate two files, and compare the diff before resetting.
--->
 
-> [!TIP]
-> **Video placeholder — Customize and upgrade a template.** Include the Git comparison workflow that keeps overrides maintainable.
+
+The following video demonstrates customizing plugin code generation template at project level.
+
+<video controls><source src=".media/screenshots/xrmtools-customize-plugin-template.mp4" type="video/mp4">Your browser does not support the video tag.</video>
 
 ## Next steps
 

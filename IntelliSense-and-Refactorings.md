@@ -44,7 +44,7 @@ See [Call Custom APIs and Dataverse messages](Calling-Custom-APIs-and-Dataverse-
 Completion and refactorings use the environment shown in the toolbar. If a newly created table, column, solution, or API is missing:
 
 1. Confirm the correct environment.
-2. Refresh Dataverse Explorer or switch away from and back to the environment.
+2. Switch away from and back to the environment.
 3. Reopen completion or the refactoring.
 4. Review the Xrm Tools Output pane if retrieval fails.
 

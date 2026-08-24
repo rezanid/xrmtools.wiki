@@ -74,17 +74,15 @@ If output appears stale, use **Run Custom Tool** on the input file or follow [Tr
 
 ## Generated files and source control
 
-Code-behind generation runs in Visual Studio, not during the normal build. Committing `.g.cs` files is therefore useful when:
+Code-behind generation runs in Visual Studio, not during the build. This mean you should commit `.g.cs` files just like other files. This also means that what you see is what will be built and deployed.
 
-- CI agents do not install the Visual Studio extension.
-- Teammates need builds to work before installing Xrm Tools.
-- Generated changes should be reviewed alongside registration changes.
-
-Regenerate and commit code-behind whenever its definition or relevant environment metadata changes.
+Regenerate (by saving the plugin code) and commit code-behind whenever its definition or relevant environment metadata changes.
 
 ## Customize the output
 
 The default output is produced by Scriban templates. You can override a single input file, a project, or a solution. See [Customize code-generation templates](Customizing-Code-Generation-Templates).
+
+<video controls><source src=".media/screenshots/xrmtools-plugin-codegen.mp4" type="video/mp4">Your browser does not support the video tag.</video>
 
 <!-- VIDEO PLACEHOLDER
 Title: Read a plugin code-behind file
