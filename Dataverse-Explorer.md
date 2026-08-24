@@ -48,14 +48,7 @@ Under **Tools > Options > Xrm Tools > General > Dataverse Explorer**:
 - **Synchronize with Solution Explorer** controls source navigation.
 - **Open the selected item in preview tab** controls whether matched files open as preview documents.
 
-<!-- VIDEO PLACEHOLDER
-Title: Inspect an environment with Dataverse Explorer
-Suggested length: 90–120 seconds
-Show: switch environment, inspect an assembly/step/image, jump to its source, inspect a table’s columns and relationships, and use search.
--->
-
-> [!TIP]
-> **Video placeholder — Dataverse Explorer tour.** Connect deployed registration details to the matching source and then inspect a table used by that plugin.
+<video controls><source src=".media/screenshots/xrmtools-dataverse-explorer.mp4" type="video/mp4">Your browser does not support the video tag.</video>
 
 ## Next steps
 
