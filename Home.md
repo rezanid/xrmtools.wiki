@@ -13,6 +13,7 @@ Use this documentation if you build plugins, Custom APIs, FetchXML queries, earl
 | Add Xrm Tools to existing plugins | [Migrate existing plugins](Migrate-plugins-to-Xrm-Tools) |
 | Build a Custom API in C# | [Write a Custom API](Writing-a-Custom-API) |
 | Write and preview FetchXML | [Write FetchXML queries](Writing-FetchXML-Queries) |
+| Inspect plug-in executions and exceptions | [Plugin Trace Explorer](Plugin-Trace-Explorer) |
 | Generate early-bound table classes | [Generate typed entities](Typed-Entities) |
 | Work with a Dataverse solution project | [Dataverse solution projects](Dataverse-Solution-Projects) |
 | Build TypeScript or JavaScript web resources | [Build web resources](Building-Web-Resources) |
@@ -28,6 +29,7 @@ Use this documentation if you build plugins, Custom APIs, FetchXML queries, earl
 - A FetchXML editor with metadata completion, schema validation, preview, and generated execution methods.
 - Project and item templates for common Power Platform development tasks.
 - Dataverse Explorer for browsing plugin registrations and table metadata.
+- Plugin Trace Explorer for filtering, inspecting, and navigating plug-in trace logs.
 - `.cdsproj` creation and lifecycle commands backed by the Power Platform CLI.
 - MSBuild integration for npm-based TypeScript and JavaScript web resources.
 - Roslyn analyzers, code fixes, and refactorings for common mistakes and migration tasks.

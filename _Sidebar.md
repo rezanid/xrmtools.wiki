@@ -35,6 +35,7 @@
 - [Dataverse solution projects](Dataverse-Solution-Projects)
 - [Build web resources](Building-Web-Resources)
 - [Dataverse Explorer](Dataverse-Explorer)
+- [Plugin Trace Explorer](Plugin-Trace-Explorer)
 - [IntelliSense and refactorings](IntelliSense-and-Refactorings)
 
 **Advanced development**
