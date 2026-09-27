@@ -12,7 +12,7 @@ The explorer uses the environment selected in the Xrm Tools toolbar. Its **Trace
 
 ## Find traces
 
-Choose a time window, such as **Last 30 minutes** or **Last hour**, then select **Apply** to load the matching trace records. Add any of these filters before applying:
+Choose a time window, such as **Last 30 minutes** or **Last hour**. The primary action reads **Apply** while filter edits are pending, **Refresh** once they are applied, and **Cancel** during a request. Add any of these filters before applying:
 
 - **Type contains** filters by the full or partial plug-in type name. Suggestions are populated from loaded traces.
 - **Errors only** limits results to failed executions.
@@ -34,7 +34,7 @@ Use **Find in current tab** to search the current detail content. Right-click a 
 
 ## Refresh safely
 
-Enable **Auto-refresh** and choose its interval to check for new traces in the background. Existing results and the current detail view are left in place until you select **Show updates**. Turn auto-refresh off at any time. During a manual request, **Refresh** becomes **Cancel**.
+Enable **Auto-refresh** and choose its interval to check for new traces in the background. Existing results and the current detail view are left in place until you select **Show updates**. Turn auto-refresh off at any time. When no results match, use **Last 24 hours** or **Clear filters** from the empty state; clearing keeps the current time window.
 
 ## Change Dataverse trace logging
 
