@@ -43,6 +43,44 @@ string displayName = $"{contact.FirstName} {contact.LastName}";
 
 The exact members depend on the default or customized template.
 
+## Party-list columns
+
+Party-list columns, such as an appointment's `organizer` or an email's `to`, expose a sequence of activity-party records.
+
+Declare `activityparty` alongside the activity table in the same entity definition file to generate a strongly typed property:
+
+```csharp
+[assembly: Entity("appointment", AttributeNames = "organizer")]
+[assembly: Entity("activityparty", AttributeNames = "partyid,addressused")]
+```
+
+With the default templates, `Appointment.Organizer` is `IEnumerable<ActivityParty>`. The template uses the generated activity-party class name, including any configured name changes. An activity-party class generated separately in another file or assembly is not detected.
+
+```csharp
+var appointment = new Appointment
+{
+    Organizer = new[]
+    {
+        new ActivityParty
+        {
+            PartyId = new EntityReference("systemuser", organizerId)
+        }
+    }
+};
+```
+
+If `activityparty` is not declared in the same generation model, the property is `IEnumerable<Microsoft.Xrm.Sdk.Entity>`. Its elements are activity-party records, rather than the referenced users or contacts:
+
+```csharp
+var party = new Entity("activityparty");
+party["partyid"] = new EntityReference("systemuser", organizerId);
+var appointment = new Appointment { Organizer = new[] { party } };
+```
+
+The getter reads the underlying SDK `EntityCollection` and converts its entities to the selected type. The setter wraps the supplied sequence in an `EntityCollection`; assigning `null` stores `null`, and an empty sequence stores an empty collection. A missing or null column returns `null`. Getters and setters follow the column's metadata permissions, and generated image properties remain read-only.
+
+This behavior is provided by `PartyList.sbncs`. If your project uses a local copy of the templates, update that file to use this behavior.
+
 ## Inherit from a custom base class
 
 Set `BaseType` for an entity that should inherit from your own generic or non-generic entity base:

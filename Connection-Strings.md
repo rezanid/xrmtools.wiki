@@ -1,65 +1,33 @@
-# Connection strings
+# Connect to Dataverse
 
-Each Xrm Tools environment has a friendly name and a Dataverse connection string. For normal interactive development, the connection string can be only the environment URL.
+For everyday development, open **Manage environments** in the **Xrm Tools** toolbar and enter an **Environment URL** such as `https://contoso-dev.crm4.dynamics.com`. Select **Interactive** and sign in with the account you use for Dataverse. You can leave the tenant and application IDs blank to use the defaults.
 
-## Recommended interactive connection
+## Choose a sign-in method
 
-Open **Manage Environments…** from the Xrm Tools toolbar and enter one of these equivalent forms:
+| Method in Visual Studio | When to use it |
+| --- | --- |
+| Interactive | Sign in as yourself. Use the browser or enable **Use Windows Account Manager (preview)** under **Tools > Options > Xrm Tools > General** for the Windows account picker. Xrm Tools can fall back to the browser if the picker is unavailable. |
+| Client secret | Connect using a Microsoft Entra application. Enter its application ID and a reference to the secret. |
+| Certificate | Connect using a Microsoft Entra application. Enter its application ID and the thumbprint of the certificate installed in a Windows personal certificate store that Xrm Tools can access. |
 
-```text
-https://contoso-dev.crm4.dynamics.com
-```
+For client-secret and certificate authentication, add the app as an application user in Dataverse and give it the security roles it needs. See [Protect credentials](Connection-String-Secrets) for secret references.
+
+## Use your own app for interactive sign-in
+
+If your organization requires its own app registration, enter its **Application (client) ID** in the environment profile. Add the Dynamics CRM delegated permission `user_impersonation` and grant consent as required by your tenant. Under **Mobile and desktop applications**, register `http://localhost` for browser sign-in. If you also use Windows Account Manager, register `ms-appx-web://Microsoft.AAD.BrokerPlugin/<client-id>` with the app’s actual client ID.
+
+## Bring over an existing connection string
+
+The **Connection string** section in **Manage environments** accepts compatible connection strings and converts them into local profiles. For example, an interactive connection can be entered as:
 
 ```text
 Url=https://contoso-dev.crm4.dynamics.com
 ```
 
-```text
-Url=https://contoso-dev.crm4.dynamics.com;Integrated Security=True
-```
+The editor accepts the organization URL, tenant and client IDs, client-secret references, and a Windows certificate thumbprint. Use the built-in browser or Windows sign-in flow for interactive profiles. Custom authority, scope, or redirect settings outside the supported defaults cannot be imported. Device-code login is available through the standalone CLI.
 
-When authentication is required, Xrm Tools opens the Microsoft sign-in experience and caches the resulting token securely for reuse.
-
-## Supported parameters
-
-Parameter names are case-insensitive.
-
-| Parameter | Purpose |
-| --- | --- |
-| `Url`, `Resource` | Dataverse environment URL. This is normally the only required value. |
-| `Integrated Security` | Uses interactive Microsoft identity authentication. It is the effective default when no application credentials are supplied. |
-| `TenantId`, `Tenant` | Optional Microsoft Entra tenant ID. If omitted, Xrm Tools discovers it from the environment. |
-| `ClientId` | Application/client ID for a Microsoft Entra app registration. |
-| `RedirectUri` | Redirect URI associated with a custom client ID. |
-| `ClientSecret` | Secret for application authentication. Use a secret token rather than storing the value directly. |
-| `Thumbprint` | Thumbprint of a client certificate installed for the current user. |
-
-Device-code authentication is not currently supported.
-
-## Application authentication
-
-For non-interactive access, create an app registration and a Dataverse application user with appropriate security roles. Supply `ClientId` and either `ClientSecret` or `Thumbprint`.
-
-Do not store a client secret directly in a solution or project file:
-
-```text
-Url=https://contoso-dev.crm4.dynamics.com;ClientId=00000000-0000-0000-0000-000000000000;ClientSecret={env:CONTOSO_DATAVERSE_SECRET}
-```
-
-See [Protect connection-string secrets](Connection-String-Secrets).
-
-## Storage and sharing
-
-Environment definitions are kept in Visual Studio settings. The active environment URL can also be stored at solution or project scope so a team shares the intended development target. Xrm Tools does not write credentials into those files.
-
-## Find the environment URL
-
-Open the environment in the Power Apps maker portal and view **Session details**.
-
-![Power Apps session details](./.media/screenshots/powerapps-sessiond-details.png)
-
-## Next steps
+## See also
 
 - [Manage environments](Environment-Management)
-- [Protect connection-string secrets](Connection-String-Secrets)
+- [Protect credentials](Connection-String-Secrets)
 - [Troubleshooting authentication](Troubleshooting#authentication-and-environments)

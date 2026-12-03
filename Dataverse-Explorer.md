@@ -23,6 +23,18 @@ Selecting a node exposes details in Visual Studio’s Properties window, includi
 
 When synchronization with Solution Explorer is enabled, selecting a deployed assembly, plugin type, or Custom API attempts to select the corresponding project or C# type. The file can optionally open in a preview tab.
 
+## Generate Custom API specifications
+
+Right-click a Custom API and select **Generate OpenAPI specification**. Xrm Tools reads its deployed definition and enriches it with matching source from the open solution when available. The JSON or YAML result opens as an unsaved document.
+
+To generate one contract for several APIs, right-click **Plugin Packages**, **Plugin Assemblies**, a package, or an assembly and choose **Generate OpenAPI specification…**. Search and check APIs in selection mode, then use the toolbar's **Generate** action. **Select matching items**, **Clear selection**, and assembly checkboxes help with larger selections. Checked APIs remain selected when hidden by a filter.
+
+Enable the Web-icon **Generate Scalar HTML documentation** toggle to also produce an HTML page. It starts off for every new selection session. Embedded HTML is the default and can be opened directly after saving; linked HTML reads a separate specification and requires HTTP hosting.
+
+**Cancel** or Escape returns to browsing and restores its search. Selection discovery reads the chosen scope independently of which browsing nodes are expanded.
+
+See [Generate OpenAPI specifications](Generating-OpenAPI-Specifications) for selection controls, settings, HTML modes, source generation, and function serialization.
+
 ## Browse table metadata
 
 Expand **Tables**, then a table, to inspect:
@@ -39,7 +51,7 @@ The selected node’s metadata appears in the Properties window.
 
 Use the tool-window search to find loaded nodes by name or description. The **Updated in last 3 hours** filter helps locate recently changed components.
 
-Search works over loaded tree data. Expand relevant nodes or refresh before assuming a component is absent.
+Browsing search works over loaded tree data. Expand relevant nodes or refresh before assuming a component is absent. In OpenAPI selection mode, search instead filters the discovered APIs and their assembly names. Use its dropdown for Match case and Updated in last 3 hours, or press Ctrl+F to focus the search box.
 
 ## Configure Solution Explorer synchronization
 

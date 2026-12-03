@@ -157,6 +157,10 @@ Show: add the item template, change the unique name, define request and response
 
 Add `[Plugin]` and a minimal `[CustomApi("unique_name")]`, then use <kbd>Ctrl</kbd>+<kbd>.</kbd> on `[CustomApi]`. Xrm Tools can expand the settings and create missing nested request and response classes from the active environment.
 
+## Generate an OpenAPI contract
+
+Use the class light bulb or the Custom API context menu in Dataverse Explorer to generate an unsaved JSON or YAML specification. Source enrichment documents supported entity classes, collections, enums, and attribute metadata. See [Generate OpenAPI specifications](Generating-OpenAPI-Specifications) for version choices, connectivity, and documentation tooling.
+
 ## Next steps
 
 - [Call Custom APIs and Dataverse messages](Calling-Custom-APIs-and-Dataverse-Messages)

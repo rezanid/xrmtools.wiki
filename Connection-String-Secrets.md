@@ -1,47 +1,27 @@
-# Protect connection-string secrets
+# Protect Dataverse credentials
 
-Use environment-variable or Windows Credential Manager tokens when a Dataverse connection requires a client secret. Xrm Tools expands these tokens at connection time, so the secret does not need to appear in the stored connection string.
+When a profile uses a client secret, enter a reference in the **Client secret** field in **Manage environments**. Xrm Tools saves the reference with the profile and reads the secret when it connects. The project or solution can share the Dataverse URL, and each developer keeps their profile and credential reference locally.
 
-## Environment variables
+## Use an environment variable
 
-Reference an environment variable with `{env:VARIABLE_NAME}`:
-
-```text
-Url=https://contoso-dev.crm4.dynamics.com;ClientId=00000000-0000-0000-0000-000000000000;ClientSecret={env:CONTOSO_DATAVERSE_SECRET}
-```
-
-The environment variable must be available to the Visual Studio process. Restart Visual Studio after creating or changing a user-level variable.
-
-## Windows Credential Manager
-
-Reference the username or password of a Windows Credential Manager entry:
-
-| Token | Value read |
-| --- | --- |
-| `{cred:entry-name:username}` | Username field |
-| `{cred:entry-name:password}` | Password field |
-
-Example:
+Enter a reference such as:
 
 ```text
-Url=https://contoso-dev.crm4.dynamics.com;ClientId=00000000-0000-0000-0000-000000000000;ClientSecret={cred:ContosoDataverse:password}
+{env:CONTOSO_DATAVERSE_SECRET}
 ```
 
-To create the entry:
+Set `CONTOSO_DATAVERSE_SECRET` to the secret value in the environment available to Visual Studio. Restart Visual Studio after creating or changing a user-level variable.
 
-1. Open **Credential Manager** from Windows.
-2. Select **Windows Credentials**.
-3. Add a generic credential.
-4. Use the credential name in the token.
+## Use Windows Credential Manager
 
-## Safe team workflow
+1. Open **Credential Manager** in Windows.
+2. Choose **Windows Credentials** and add a generic credential.
+3. Store the client secret in its password field.
+4. Enter a reference such as `{cred:ContosoDataverse:password}` in **Client secret**. Use the exact name you gave the credential.
 
-- Store only the tokenized connection string in shared configuration.
-- Give each developer the variable or credential entry through an approved secure channel.
-- Use different secrets for development automation and personal interactive access.
-- Never commit the resolved secret or paste it into build logs.
+A compatible older profile with a literal client secret is converted to a Windows Credential Manager reference when imported into the new profile store. Keep real secret values out of source control and build logs.
 
-## Next steps
+## See also
 
-- [Connection strings](Connection-Strings)
+- [Connect to Dataverse](Connection-Strings)
 - [Manage environments](Environment-Management)

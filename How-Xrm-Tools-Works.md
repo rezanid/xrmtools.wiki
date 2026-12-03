@@ -17,7 +17,9 @@ The generated attribute types are `internal` by default and do not add a runtime
 
 ### The Visual Studio extension
 
-The extension connects to the selected Dataverse environment and provides:
+The extension includes the Xrm Tools CLI, which handles Dataverse sign-in and connections and powers the OData language server. You use the Visual Studio toolbar to choose an environment.
+
+The extension provides:
 
 - Metadata-aware IntelliSense and refactorings.
 - Visual Studio commands, templates, and Dataverse Explorer.
@@ -57,7 +59,7 @@ Unlike the attribute source generator, code-behind generation happens in Visual 
 
 Completion, augmentation, preview, refactoring, and registration all use the environment selected in the Xrm Tools toolbar. Before saving generated code or registering anything, check the environment name in the dropdown.
 
-Environment URLs can be selected per Visual Studio user, solution, project, or user-specific solution/project setting. Credentials are not written into solution or project files. See [Manage environments](Environment-Management).
+Xrm Tools keeps profiles on your machine. Solution and project scopes can remember the environment URL in shared or user-specific settings. Credentials are not written into solution or project files. See [Manage environments](Environment-Management).
 
 ## Templates
 

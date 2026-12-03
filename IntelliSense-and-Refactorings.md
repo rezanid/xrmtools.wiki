@@ -39,6 +39,12 @@ Use refactorings on `[RequestProxy]` and `[ResponseProxy]` classes to add reques
 
 See [Call Custom APIs and Dataverse messages](Calling-Custom-APIs-and-Dataverse-Messages).
 
+## Generate OpenAPI from a Custom API class
+
+Place the caret on the class name or `[CustomApi]` attribute, press **Ctrl+.**, and choose **Generate OpenAPI specification from source**. The class must also have `[Plugin]`. The command describes source changes without requiring API deployment and opens an unsaved JSON or YAML document.
+
+See [Generate OpenAPI specifications](Generating-OpenAPI-Specifications) for environment requirements and version choices.
+
 ## Keep metadata current
 
 Completion and refactorings use the environment shown in the toolbar. If a newly created table, column, solution, or API is missing:

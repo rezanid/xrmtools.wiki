@@ -9,8 +9,8 @@
 **Environments**
 
 - [Manage environments](Environment-Management)
-- [Connection strings](Connection-Strings)
-- [Connection-string secrets](Connection-String-Secrets)
+- [Connect to Dataverse](Connection-Strings)
+- [Protect Dataverse credentials](Connection-String-Secrets)
 
 **Plugins**
 
@@ -23,10 +23,12 @@
 **Custom APIs and messages**
 
 - [Write a Custom API](Writing-a-Custom-API)
+- [Generate OpenAPI specifications](Generating-OpenAPI-Specifications)
 - [Call Dataverse messages](Calling-Custom-APIs-and-Dataverse-Messages)
 
 **Data access**
 
+- [Use the OData Editor](OData-Editor)
 - [Write FetchXML queries](Writing-FetchXML-Queries)
 - [Generate typed entities](Typed-Entities)
 

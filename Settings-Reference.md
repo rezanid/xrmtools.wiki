@@ -6,10 +6,15 @@ Xrm Tools settings are under **Tools > Options > Xrm Tools**. Day-to-day environ
 
 | Category | Setting | Default | Effect |
 | --- | --- | --- | --- |
+| OpenAPI Generation | Output Format | OpenAPI v3 JSON | Chooses JSON or YAML for specifications generated from Explorer or source. |
+| OpenAPI Generation | Specification Version | OpenAPI 3.0.4 (compatibility) | Selects 3.0.4 for older tooling or 3.2.1 for modern schemas and native serialized examples. See [Generate OpenAPI specifications](Generating-OpenAPI-Specifications). |
+| OpenAPI Generation | Group APIs by Assembly | On | Adds assembly tags to collection specifications so documentation viewers group operations by assembly. Does not change the selection tree. |
+| OpenAPI Generation | HTML Documentation Mode | Embedded specification | Embeds a JSON/YAML snapshot for direct browser opening, or links to the separate specification for HTTP hosting. Applies when the collection toolbar's Generate Scalar HTML documentation toggle is enabled; the toggle starts off for each new session. |
 | Logging | Logging Level | `Information` | Controls Xrm Tools Output detail. `Trace` also emits generation models and can reduce save performance. |
 | Power Platform Environments | Environments | Empty | Alternate, older editor for the environment collection. Prefer toolbar **Manage Environments…**. |
-| Power Platform Environments | Current Environment Scope | Visual Studio options | Chooses where the active environment URL is remembered. |
-| Power Platform Environments | Current Environment | None | Active environment only when scope is Visual Studio options. Prefer the toolbar selector. |
+| Power Platform Environments | Current Environment Scope | Visual Studio options | Chooses where the active selection is remembered. The default uses the current local profile. Solution and project scopes remember the environment URL. |
+| Authentication | Use Windows Account Manager (preview) | Off | Uses the Windows account picker for interactive sign-in when available. |
+| OData Editor | Preview location | Below | Chooses the default response pane position for newly opened OData documents. |
 | Dataverse Solution Projects | Project SDK | `AlbanianXrm.CDSProj.Sdk` | Project format used for newly created `.cdsproj` projects. |
 | Dataverse Explorer | Synchronize with Solution Explorer | On | Attempts to select source for assemblies, plugins, and Custom APIs. |
 | Dataverse Explorer | Open selected item in preview tab | Off | Opens matched source as a preview document when synchronization is enabled. |

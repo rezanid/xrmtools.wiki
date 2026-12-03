@@ -1,69 +1,45 @@
 # Manage Dataverse environments
 
-The environment dropdown in the Xrm Tools toolbar is the main place to add, edit, remove, test, and switch Dataverse connections.
+Use the **Xrm Tools** toolbar to add a Dataverse environment or switch to another one. The extension includes the connection tools it needs.
 
-## Open the environment manager
+## Add an environment
 
-1. Find the **Xrm Tools** toolbar.
-2. Open its environment dropdown.
-3. Select **Manage Environments…**.
+1. Open the environment dropdown in the **Xrm Tools** toolbar and select **Manage environments...**. If the toolbar is hidden, right-click the Visual Studio toolbar area and enable **Xrm Tools**.
+2. Add an environment. Enter a recognizable **Name** and the **Environment URL**, such as `https://contoso-dev.crm4.dynamics.com`. Use the organization’s HTTPS root URL.
+3. For personal sign-in, choose **Interactive**. Leave **Tenant ID** and **Application (client) ID** blank to use tenant discovery and the built-in application.
+4. Choose **Test connection** to check your sign-in and access to Dataverse. Choose **Save** to keep the profile.
+5. Select the profile in the toolbar before running requests, generating code, or deploying components.
 
-If the toolbar is not visible, right-click the Visual Studio toolbar area and enable **Xrm Tools**.
+For another sign-in method or app registration, see [Connect to Dataverse](Connection-Strings).
 
-In the manager you can:
+## Switch or disconnect
 
-- Add an environment.
-- Change its friendly name or connection string.
-- Test authentication and connectivity.
-- Remove an environment you no longer use.
-- Choose the active environment.
+Select another profile in the toolbar to change the Dataverse environment Xrm Tools uses. Switching keeps cached sign-ins available for later use.
 
-![Manage environments from the toolbar](.media/screenshots/xrmtools-environment-management.gif)
+Choose **Disconnect** in **Manage environments** to clear the saved sign-in for a profile. The next operation that needs it can prompt you to sign in again. Your Windows account and browser sign-in remain available.
 
-<video width="640" height="360" controls>
-  <source src=".media/screenshots/xrmtools-codegen-any-message.webm">
-  Your browser does not support the video tag.
-</video>
+## Choose where Xrm Tools remembers the selection
 
-Depending on the scope that you have selected for your environment management, the current environment will be stored the moment you choose a new environment from the list.
+**Tools > Options > Xrm Tools > General > Current Environment Scope** controls where the active selection is remembered.
 
-## Switch environments
+| Scope | What it stores |
+| --- | --- |
+| Visual Studio options | The current named profile in the local Xrm Tools profile store. The manager shows this scope as **Global**. |
+| Solution | The URL in shared solution settings. |
+| Solution user | The URL in your local settings for that solution. |
+| Project | The URL in the project file. |
+| Project user | The URL in your user settings for that project. |
 
-Open the toolbar dropdown and select another environment. The new selection immediately becomes the metadata and deployment target used by Xrm Tools.
+Profiles are stored locally under `%LOCALAPPDATA%\XrmTools\Cli\profiles` by default. A solution or project can share the environment URL. Each developer saves their own matching profile and signs in with their own account. When several profiles have the same URL, Xrm Tools uses the first match for a solution or project selection.
 
-![Switch the active environment](.media/screenshots/xrmtools-environment-switch.gif)
+If Visual Studio shows an information bar for an unfamiliar URL, choose **Add Environment**. The manager opens with that URL filled in. Enter a name, test the connection if needed, and save it.
 
-> [!WARNING]
-> Check the selected environment before generating metadata-dependent code, previewing FetchXML, registering plugins, or running Dataverse solution commands.
+## Upgrade from an earlier version
 
-## Choose where the selection is remembered
+Xrm Tools imports compatible profiles from the old Visual Studio settings once per Visual Studio settings instance. A notification lists profiles that were renamed to avoid a name conflict or that could not be imported. Review those names in **Manage environments** and recreate any missing profile you still use.
 
-The **Current Environment Scope** setting controls where Xrm Tools stores the URL of the active environment.
+## See also
 
-| Scope | Where the selection lives | Typical use |
-| --- | --- | --- |
-| Visual Studio options | Your Visual Studio profile | One private default across solutions |
-| Solution | Shared solution settings | Everyone working in a solution uses the same development URL |
-| Solution user | User-specific solution data | A private override for one solution |
-| Project | The project file | Different projects target different development environments |
-| Project user | User-specific project data | A private override for one project |
-
-Only the environment URL is stored with a solution or project. Authentication credentials and tokens are not written there.
-
-Configure the scope under **Tools > Options > Xrm Tools > General**, then choose the environment from the toolbar. For solution- or project-based scopes, **Set Dataverse Environment…** is also available from the relevant context menu.
-
-## Open a solution that names an unknown environment
-
-If a solution refers to an environment URL that is not in your local list, Xrm Tools displays an information bar. Select **Add Environment** to open the manager with the URL prefilled, then provide a friendly name and authenticate.
-
-![Add an environment detected from a solution](.media/screenshots/xrmtools-environment-detection.gif)
-
-## The Options-based editor
-
-The environment collection is also available under **Tools > Options > Xrm Tools > General > Environments**. This is the older entry point. Use it when already changing general settings; otherwise the toolbar workflow is faster and clearer.
-
-## Next steps
-
-- [Connection strings](Connection-Strings)
-- [Protect connection-string secrets](Connection-String-Secrets)
+- [Connect to Dataverse](Connection-Strings)
+- [Protect credentials](Connection-String-Secrets)
 - [Troubleshooting](Troubleshooting)

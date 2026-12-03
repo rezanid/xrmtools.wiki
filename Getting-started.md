@@ -29,21 +29,21 @@ The toolbar is the recommended way to manage environments.
 2. Select **Manage Environments…**.
 3. Add an environment.
 4. Give it a recognizable name, such as `Contoso Development`.
-5. Enter the environment URL as the connection string, for example:
+5. Enter the Dataverse URL in **Environment URL**. For example:
 
    ```text
    https://contoso-dev.crm4.dynamics.com
    ```
 
-6. Test or save the connection, the environment will be marked as active as it's your only environment at this point.
+6. Choose **Interactive**, select **Test connection**, then **Save**. Select the profile in the toolbar.
 
-Xrm Tools uses Microsoft authentication and prompts you to sign in when interaction is required.
+Xrm Tools uses Microsoft authentication and prompts you to sign in when interaction is required. To use the Windows account picker instead of the system browser, enable **Tools > Options > Xrm Tools > General > Use Windows Account Manager (preview)**.
 
 <video controls><source src=".media/screenshots/xrmtools-environment-management-toolbar.mp4" type="video/mp4">Your browser does not support the video tag.</video>
 
 The older **Tools > Options > Xrm Tools > General** page also exposes the environment collection. It remains available, but the toolbar dropdown and **Manage Environments…** provide the primary workflow.
 
-For multiple environments, connection-string options, and storage scopes, see [Manage environments](Environment-Management) and [Connection strings](Connection-Strings).
+For multiple environments, connection-string options, and storage scopes, see [Manage environments](Environment-Management) and [Connect to Dataverse](Connection-Strings).
 
 ## 3. Prepare a project
 

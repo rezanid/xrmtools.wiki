@@ -32,12 +32,29 @@ Open the toolbar dropdown and select an environment. If none exist, choose **Man
 
 1. Open **Manage Environments…** from the toolbar.
 2. Test the environment.
-3. Confirm the URL, tenant, client ID, and redirect URI when explicitly configured.
-4. Confirm an application user and security roles exist for client-secret or certificate authentication.
-5. Restart Visual Studio after changing an environment variable used by `{env:...}`.
-6. Confirm the Windows Credential Manager entry and token spelling for `{cred:...}`.
+3. Confirm the **Environment URL**, **Tenant ID**, and **Application (client) ID** in the profile. For an organization-owned app, check the redirect URIs in its Entra registration.
+4. For a custom interactive application, confirm that Dynamics CRM delegated `user_impersonation` has been configured and consented to by the tenant administrator if required.
+5. Confirm an application user and security roles exist for client-secret or certificate authentication.
+6. Restart Visual Studio after changing an environment variable used by `{env:...}`.
+7. Confirm the Windows Credential Manager entry and token spelling for `{cred:...}`.
 
-Use a URL-only connection for interactive development unless the organization requires application authentication.
+For personal sign-in, choose **Interactive** and enter the organization URL. Leave the optional IDs blank unless your organization requires specific values.
+
+### Windows Account Manager is unavailable
+
+Xrm Tools falls back to the system browser when Windows Account Manager cannot be used. For a custom client ID, ensure that the app registration is a public client and includes `ms-appx-web://Microsoft.AAD.BrokerPlugin/<client-id>` under **Mobile and desktop applications**. You can disable **Use Windows Account Manager (preview)** to use the browser directly.
+
+### Microsoft Entra says admin approval is required
+
+The tenant has not granted the custom application's requested Dataverse permission. Ask a tenant administrator to grant organization-wide consent for the app's Dynamics CRM delegated `user_impersonation` permission. Publisher verification can make the consent screen more trustworthy, but it does not remove an admin-consent requirement.
+
+### A profile is missing after upgrading
+
+Check the migration notification for profiles that changed names or could not be imported. Open **Manage environments** and recreate any missing profile you still use.
+
+### Xrm Tools cannot start its connection tools
+
+Install the current Xrm Tools extension for your Visual Studio installation and restart Visual Studio. The extension includes the connection tools it needs. Check the **Xrm Tools** Output pane if the error persists.
 
 ### A shared solution URL is unfamiliar
 

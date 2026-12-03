@@ -12,6 +12,7 @@ Use this documentation if you build plugins, Custom APIs, FetchXML queries, earl
 | Create and deploy my first plugin | [Write a plugin](Writing-a-Plugin) |
 | Add Xrm Tools to existing plugins | [Migrate existing plugins](Migrate-plugins-to-Xrm-Tools) |
 | Build a Custom API in C# | [Write a Custom API](Writing-a-Custom-API) |
+| Document Custom API HTTP contracts | [Generate OpenAPI specifications](Generating-OpenAPI-Specifications) |
 | Write and preview FetchXML | [Write FetchXML queries](Writing-FetchXML-Queries) |
 | Inspect plug-in executions and exceptions | [Plugin Trace Explorer](Plugin-Trace-Explorer) |
 | Generate early-bound table classes | [Generate typed entities](Typed-Entities) |
