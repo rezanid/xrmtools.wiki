@@ -10,9 +10,8 @@ The explorer loads data from the environment currently selected in the toolbar. 
 
 ## Browse plugin registrations
 
-Expand **Assemblies** to inspect:
+Expand **Plugin Packages** to browse assemblies inside packages, or **Plugin Assemblies** to browse standalone assemblies. Continue expanding nodes to inspect:
 
-- Plugin assemblies and packages.
 - Plugin types.
 - Processing steps.
 - Pre- and post-images.
@@ -49,9 +48,26 @@ The selected node’s metadata appears in the Properties window.
 
 ## Search and filter
 
-Use the tool-window search to find loaded nodes by name or description. The **Updated in last 3 hours** filter helps locate recently changed components.
+Press **Ctrl+F** to focus the Explorer search box. Plain text matches the name or description of loaded nodes. The search dropdown also offers **Match case** and **Updated in last 3 hours**.
 
-Browsing search works over loaded tree data. Expand relevant nodes or refresh before assuming a component is absent. In OpenAPI selection mode, search instead filters the discovered APIs and their assembly names. Use its dropdown for Match case and Updated in last 3 hours, or press Ctrl+F to focus the search box.
+Use qualifiers to search by component type or keep a matching table or package available for browsing.
+
+| Search | Results |
+| --- | --- |
+| `table: Question` or `entity: ber_question` | Matching tables and their children. Expand a table to browse its full column list. |
+| `column: Created On` or `field: createdon` | Matching columns in tables whose metadata is already loaded. Their parent tables stay visible. |
+| `table: Question column: Created On` | Matching columns within the matching tables. |
+| `pluginpackage: Questionnaire` | Matching packages and their children. Expand a package to browse its assemblies. |
+| `pluginassembly: Plugins` | Matching standalone assemblies and matching assemblies in packages you have already expanded. |
+| `pluginpackage: Questionnaire pluginassembly: Plugins` | Matching assemblies within the matching packages. |
+
+Table and column qualifiers match display and logical names. Use quotes for a multiword name if you want to separate it from other search text, for example `table:"Question Templates"`. To search columns in a table you have not opened yet, find and expand the table first. Clearing the search keeps the current result selected and scrolls it into view.
+
+In OpenAPI selection mode, search filters the discovered APIs and their assembly names. See [Generate OpenAPI specifications](Generating-OpenAPI-Specifications) for that workflow.
+
+## Build OData requests
+
+Right-click a table and choose **Generate OData request**, or drag a table, column, relationship, or alternate key into a `.odata` file. See [Build requests from Dataverse Explorer](OData-Editor#build-requests-from-dataverse-explorer) for drop locations and examples.
 
 ## Configure Solution Explorer synchronization
 
