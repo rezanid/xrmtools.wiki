@@ -39,7 +39,7 @@ Use your solution publisher prefix in the API unique name.
 
 ## FetchXML item template
 
-The FetchXML template creates a `.fetch` file associated with the Xrm Tools FetchXML generator. Save the query to preview it and generate its C# execution method.
+Choose **Power Platform FetchXML Query** to create a `.fetch` file with the **XrmTools FetchXML Generator** custom tool. Use **Execute query** or **Ctrl+Shift+E** to preview the current text. Save to generate its C# method.
 
 ## Add an item
 

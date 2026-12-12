@@ -26,9 +26,10 @@ Xrm Tools settings are under **Tools > Options > Xrm Tools**. Day-to-day environ
 | Setting | Default | Effect |
 | --- | --- | --- |
 | Enable FetchXML preview | On | Shows the query-result margin. |
-| Preview location | On the side | Places preview beside or below the document. |
+| Preview location | On the side | Places preview beside or below the document. Right-click the results pane to move it in the current tab. |
 | Query execution mode | When saved | Executes manually, on save, or whenever the query changes. |
-| Run query when document opens | Off | Executes the query when a `.fetch` document opens. |
+| Run query when document opens | Off | Executes the query when a FetchXML document opens. |
+| Default page size | 500 | Sets rows per page when the query runs. A query’s explicit `count` takes precedence. |
 
 ## Recommended team defaults
 

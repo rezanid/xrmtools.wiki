@@ -25,7 +25,7 @@ Comma-separated column arguments remain metadata-aware as you add values:
 
 ## FetchXML completion
 
-In `.fetch` files, completion uses Dataverse metadata to suggest tables, columns, relations, and values appropriate to the current XML location. The copied FetchXML schema validates the document and Xrm Tools parameter syntax.
+The editor checks XML and FetchXML syntax in `.fetch` and `.fetchxml` files offline. Select a Dataverse environment to get suggestions for table and column names, relationships, and choice values. For example, completion in a state condition shows labels and inserts the stored value. See [Write FetchXML queries](Writing-FetchXML-Queries#get-help-while-editing).
 
 ## Import existing plugin metadata
 

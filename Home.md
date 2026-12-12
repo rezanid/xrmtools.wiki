@@ -13,7 +13,7 @@ Use this documentation if you build plugins, Custom APIs, FetchXML queries, earl
 | Add Xrm Tools to existing plugins | [Migrate existing plugins](Migrate-plugins-to-Xrm-Tools) |
 | Build a Custom API in C# | [Write a Custom API](Writing-a-Custom-API) |
 | Document Custom API HTTP contracts | [Generate OpenAPI specifications](Generating-OpenAPI-Specifications) |
-| Write and preview FetchXML | [Write FetchXML queries](Writing-FetchXML-Queries) |
+| Write, run, and export FetchXML queries | [Write FetchXML queries](Writing-FetchXML-Queries) |
 | Inspect plug-in executions and exceptions | [Plugin Trace Explorer](Plugin-Trace-Explorer) |
 | Generate early-bound table classes | [Generate typed entities](Typed-Entities) |
 | Work with a Dataverse solution project | [Dataverse solution projects](Dataverse-Solution-Projects) |
@@ -27,7 +27,7 @@ Use this documentation if you build plugins, Custom APIs, FetchXML queries, earl
 - Developer-visible `.g.cs` code-behind files for plugins, APIs, FetchXML, and early-bound entities.
 - Reflection-free, generated dependency wiring for plugins.
 - File- or project-level plugin registration and project-level unregistration.
-- A FetchXML editor with metadata completion, schema validation, preview, and generated execution methods.
+- A FetchXML editor with offline validation, Dataverse completion, query preview, and export. Use the same query files from the CLI or generate C# execution methods.
 - Project and item templates for common Power Platform development tasks.
 - Dataverse Explorer for browsing plugin registrations and table metadata.
 - Plugin Trace Explorer for filtering, inspecting, and navigating plug-in trace logs.

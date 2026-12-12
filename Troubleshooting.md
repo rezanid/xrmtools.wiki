@@ -143,20 +143,19 @@ Unregistration is a project-level assembly or package operation. Select the plug
 
 ### Preview does not run
 
-Check **Tools > Options > Xrm Tools > FetchXML**:
+Select a signed-in environment in the Xrm Tools toolbar and click **Execute query** or press **Ctrl+Shift+E**. For automatic execution, check **Enable FetchXML preview** and **Query execution mode** under **Tools > Options > Xrm Tools > FetchXML**.
 
-- Preview must be enabled.
-- Manual mode requires the preview’s execute action.
-- On-save mode requires saving the document.
-- The active environment must be authenticated.
+### Completion or diagnostics are missing
 
-### XSD validation is missing
-
-Restore `XrmTools.Meta.Attributes` and build once so the package copies `.xrmtools/schemas/Fetch.xsd`. Confirm the query’s `xsi:noNamespaceSchemaLocation` points to the correct relative path.
+Open a `.fetch` or `.fetchxml` file in the Xrm Tools editor. XML and FetchXML diagnostics work offline. Dataverse suggestions for tables, columns, and choice values require a signed-in environment. Press **Ctrl+J** for completion. If the file opens in the generic XML editor, check its editor association before changing any schema reference.
 
 ### Parameter preview fails
 
-Give value parameters and `<param>` fragments valid defaults for preview, or use manual execution only after supplying a testable query shape.
+Use **Execute query** to open the parameter dialog and try specific values. Automatic runs use the defaults in the file. A scalar default looks like `{{city:Brussels}}`. For a fragment, supply valid XML inside `<param>` or enter it in the dialog.
+
+### A CLI row-count check fails
+
+Exit code `3` means the returned row count differs from `--expect-rows`. Check the profile, parameters, and any `top` limit in the query. See [Run from the CLI](Writing-FetchXML-Queries#run-from-the-cli).
 
 ## Dataverse Explorer
 

@@ -26,9 +26,9 @@ The `XrmTools.Meta.Attributes` source generator emits top-level types as `intern
 
 Use this only when another project must reference the generated attribute or support types. It does not change plugin or entity code-behind accessibility.
 
-## FetchXML schema location
+## Legacy FetchXML schema location
 
-The attribute package copies FetchXML schemas to `.xrmtools/schemas/` by default. Override or disable that build behavior:
+The FetchXML editor and CLI validate queries without an XSD. The attribute package still copies `Fetch.xsd` to `.xrmtools/schemas/` for projects that use the legacy XML editor or reference the schema directly. The following settings control that build behavior.
 
 ```xml
 <PropertyGroup>
@@ -37,7 +37,7 @@ The attribute package copies FetchXML schemas to `.xrmtools/schemas/` by default
 </PropertyGroup>
 ```
 
-Set `XrmToolsCopySchemas` to `false` only if the project maintains schema files another way. Update `xsi:noNamespaceSchemaLocation` in `.fetch` files when the location changes.
+Set `XrmToolsCopySchemas` to `false` if your project no longer uses the copied schema. If a legacy tool still reads the schema hint, update its relative path when you move the schema.
 
 ## Project detection
 

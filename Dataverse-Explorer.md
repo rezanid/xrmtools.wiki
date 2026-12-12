@@ -69,6 +69,10 @@ In OpenAPI selection mode, search filters the discovered APIs and their assembly
 
 Right-click a table and choose **Generate OData request**, or drag a table, column, relationship, or alternate key into a `.odata` file. See [Build requests from Dataverse Explorer](OData-Editor#build-requests-from-dataverse-explorer) for drop locations and examples.
 
+## Build FetchXML queries
+
+Right-click a table and choose **Generate FetchXML query** to get a starter query. Drop a column onto its table in the editor to select it, or onto a filter to add a condition. Drop a related table onto an entity to add a link. If several relationships are available, choose one from the menu. See [Build queries from Dataverse Explorer](Writing-FetchXML-Queries#build-queries-from-dataverse-explorer).
+
 ## Configure Solution Explorer synchronization
 
 Under **Tools > Options > Xrm Tools > General > Dataverse Explorer**:
