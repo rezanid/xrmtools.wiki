@@ -30,6 +30,7 @@
 
 - [Use the OData Editor](OData-Editor)
 - [Write FetchXML queries](Writing-FetchXML-Queries)
+- [Write Dataverse SQL queries](Writing-Dataverse-SQL-Queries)
 - [Generate typed entities](Typed-Entities)
 
 **Solutions and exploration**
